@@ -1,0 +1,73 @@
+name: One airbrush image model check
+on:
+  push:
+    branches: ['verify/airbrush-flare-20261130']
+    paths: ['.github/workflows/verify-airbrush-flare.yml']
+permissions:
+  contents: read
+jobs:
+  sample:
+    if: github.event.before == 'b557b5cf4171e138ef4a3c740c53af4cfcfb0c47' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Generate and verify one sample
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_IMAGE_MODEL: gpt-image-2.6-flare
+          OPENAI_IMAGE_QUALITY: low
+          OPENAI_IMAGE_FORMAT: png
+          OPENAI_IMAGE_VALIDATION_ATTEMPTS: '1'
+        run: |
+          node --import tsx --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import fs from "node:fs/promises";
+          import sharp from "sharp";
+          import { generateVisualImage } from "./src/lib/openaiImageProvider.ts";
+          import { inspectVisualImageFile } from "./src/lib/visualFileStatus.ts";
+          const item = JSON.parse(await fs.readFile("data/visuals/2026-11-28-poem.json","utf8"));
+          assert.ok(process.env.OPENAI_API_KEY && item.style_tags.includes("airbrush"));
+          const send = globalThis.fetch;
+          let sent = false;
+          globalThis.fetch = async (url, init) => {
+            assert.equal(String(url), "https://api.openai.com/v1/images/generations");
+            assert.equal(init.method, "POST");
+            const request = JSON.parse(init.body);
+            assert.equal(request.n, 1);
+            assert.equal(request.model, process.env.OPENAI_IMAGE_MODEL);
+            assert.ok(!sent, "Sample request limit reached");
+            sent = true;
+            const res = await send(url, {...init,redirect:"error"});
+            if (!res.ok) {
+              const info = await res.clone().json().catch(()=>({}));
+              console.log("Image API HTTP",res.status,"code",String(info.error?.code || "unknown").replace(/[^a-zA-Z0-9_-]/g,"").slice(0,60));
+            }
+            return res;
+          };
+          const result = await generateVisualImage(item,{force:true});
+          assert.ok(sent && result.provider === "openai" && result.image_path, "Sample failed validation or image generation");
+          const file = "public"+result.image_path;
+          const check = await inspectVisualImageFile(file);
+          assert.ok(check.usable);
+          const {width,height,format} = await sharp(file).metadata();
+          assert.ok(format === "png" && width*5 === height*4);
+          await fs.mkdir("sample-output");
+          await fs.copyFile(file,"sample-output/ucu-beden-airbrush.png");
+          console.log(JSON.stringify({model:result.model,quality:result.quality,width,height,bytes:(await fs.stat(file)).size,check}));
+          const preview = await sharp(file).resize(180,225).webp({quality:50}).toBuffer();
+          console.log("AIRBRUSH_PREVIEW="+preview.toString("base64"));
+          JS
+      - name: Save test image
+        uses: actions/upload-artifact@v4
+        with:
+          name: ucu-beden-airbrush-sample
+          path: sample-output/ucu-beden-airbrush.png
+          retention-days: 7
+          if-no-files-found: error
