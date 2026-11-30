@@ -57,8 +57,10 @@ npm run backfill:visuals -- --dry-run --kind=dream --limit=2
 npm run backfill:visuals -- --reviewed --dry-run --kind=poem --from=2026-11-28 --to=2026-11-28
 ```
 
-Automatic backfill selects OpenAI text with passing surface and language validation. Default behavior preserves existing real images and generates only missing/fallback records. `--images-only` skips records without metadata, `--from` limits dates, `--limit` caps API attempts, and `--delay-ms` controls the pause between requests.
+Automatic backfill selects OpenAI text with passing surface and language validation. Default behavior preserves existing real images and generates only missing/fallback records. `--images-only` skips records without metadata, `--from` limits dates, `--limit` caps the number of records attempted, and `--delay-ms` controls the pause between requests.
 
 For an explicitly reviewed published text, supply `--reviewed` with one kind and the same start and end date. This also accepts a surface warning when the language check passed. Backfill reuses the stored visual brief and makes no text generation calls.
 
 Scheduled morning and night workflows limit historical backfill to four attempts per run to avoid an unexpected cost burst.
+
+For a reviewed archive release, include `[publish-only]` in the merge commit message. The main push then builds and deploys the committed files without generating text or requesting more images.

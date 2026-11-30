@@ -4,18 +4,18 @@
   "aspect_ratio": "4:5",
   "source_id": "2026-11-12",
   "title": "dağılan artığı",
-  "generated_at": "2026-11-12T13:58:26.090Z",
-  "visual_prompt": "4:5 portrait aspect ratio; UCU BEDEN dream recorder residue; broken symbolic traces of hukuki dalgalar, gündelik cüzdan, bulanık anılar, şaka yankısı, şiir kalıntıları; unstable subconscious composition, fragmentary airbrush haze, low quality old digital wallpaper, soft blur, chromatic bleeding, scan noise, emotionally correct but logically impossible; no writing, no letters, no readable marks; keep the frame filled with abstract non-text forms and tactile visual noise",
+  "generated_at": "2026-11-30T17:35:49.529Z",
+  "visual_prompt": "4:5 portrait aspect ratio; UCU BEDEN dream recorder residue; broken symbolic traces of hukuki dalgalar, gündelik cüzdan; one displaced recognizable shape, a second shape dissolving into it, broad softly bleeding colors and a quiet shadow; no writing, no letters, no readable marks; let the remaining space carry the mood",
   "negative_prompt": "ultra sharp commercial illustration, clean corporate design, stock photo, sterile SaaS UI, glossy modern AI art, detailed 3D render, photorealism, literal scene, literal room scene, recognizable couch, recognizable bed, literal table, literal window, literal carpet, literal street scene, literal park scene, apartment interior scene, human silhouette, person silhouette, standing figure, face, portrait, humanoid figure, body outline, text, typography, letters, words, captions, subtitles, handwriting, signage, labels, logos, watermarks, blank image, empty gradient, plain background, featureless image, smooth gradient only, empty color field",
   "alt_text": "dağılan artığı rüyasından hukuki dalgalar, gündelik cüzdan, bulanık anılar taşıyan bulanık kayıt.",
-  "image_path": null,
-  "provider": "metadata-fallback",
-  "model": "gpt-image-1",
-  "size": "1024x1280",
+  "image_path": "/generated/visuals/2026-11-12-dream.webp",
+  "provider": "openai",
+  "model": "gpt-image-2.6-flare",
+  "size": "768x960",
   "quality": "low",
-  "output_format": "png",
-  "fallback": true,
-  "error": "The model 'gpt-image-1' does not exist.",
+  "output_format": "webp",
+  "fallback": false,
+  "error": null,
   "style_tags": [
     "airbrush",
     "soft blur",
@@ -23,8 +23,7 @@
     "dreamy haze",
     "grainy texture",
     "color bleeding",
-    "scan noise",
-    "compression artifacts",
+    "soft silhouette",
     "old digital wallpaper",
     "fragmentary",
     "subconscious"
@@ -35,7 +34,7 @@
     "#483d78"
   ],
   "fallback_seed": 3382286312,
-  "image_status": "failed",
-  "api_size": "1024x1536",
-  "prompt_hash": "57f3bd87604d0a8a9aeb179577e8072d5c0dc0587ff0d0609665a7c55002ed9a"
+  "image_status": "ready",
+  "api_size": "768x960",
+  "prompt_hash": "80f55cb71247df491d0f39b5f8da627d982457036efbc273cccec24e12a2e43a"
 }

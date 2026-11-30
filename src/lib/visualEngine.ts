@@ -89,7 +89,7 @@ export function createDreamVisual(dream: DreamRecord): VisualMetadata {
     source_id: dream.source_date,
     title: dream.title,
     generated_at: new Date().toISOString(),
-    visual_prompt: `4:5 portrait aspect ratio; UCU BEDEN dream recorder residue; broken symbolic traces of ${symbols.join(", ") || "a misplaced domestic object"}; one displaced recognizable shape, a second shape dissolving into it, broad softly bleeding colors and a quiet shadow; no writing, no letters, no readable marks; let the remaining space carry the mood`,
+    visual_prompt: `4:5 portrait aspect ratio; UCU BEDEN dream recorder residue; broken symbolic traces of ${symbols.join(", ") || "a misplaced domestic object"}; let the feeling of ${dream.mood_after} guide the hues; one displaced recognizable shape, a second shape dissolving into it, broad softly bleeding colors and a quiet shadow; no writing, no letters, no readable marks; let the remaining space carry the mood`,
     negative_prompt: negativePrompt,
     alt_text: `${dream.title} rüyasından ${symbols.slice(0, 3).join(", ") || "kırık semboller"} taşıyan bulanık kayıt.`,
     image_path: null,

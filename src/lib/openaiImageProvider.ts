@@ -65,9 +65,10 @@ function shortError(error: unknown): string {
 
 function promptFor(visual: VisualMetadata): string {
   return [
-    visual.visual_prompt,
-    kindExtensions[visual.type],
     sharedStyle,
+    kindExtensions[visual.type],
+    `Source for shapes and color: ${visual.visual_prompt}`,
+    "Crop tightly around one form from this source. Let it occupy an edge of the frame and let a second form dissolve into open color. Translate a room or landscape into the curve of a single object. No photographic lighting, furniture arrangement or rendered room.",
     "Absolute image rule: no visible text of any kind. Do not render letters, words, captions, subtitles, handwriting, signage, labels, logos, watermarks, UI text, or fake alphabets.",
     "Use a fully opaque 4:5 composition with a readable light-dark silhouette. Avoid hard outlines, busy scenery, scratches, individual particles and visible brush marks.",
     `Avoid: ${visual.negative_prompt}; no premium concept art, no hyperrealistic render, no text, no typography, no UI mockup inside the image.`,
@@ -181,7 +182,7 @@ export async function generateVisualImage(
   const hash = promptHash(prompt);
 
   if (await shouldSkip(visual, options.force ?? false)) {
-    return withImageStatus({ ...visual, fallback: false, error: null, prompt_hash: visual.prompt_hash }, "ready");
+    return withImageStatus({ ...visual, fallback: false, error: null }, "ready");
   }
 
   const staleInspection = visual.image_path ? await inspectVisualImagePath(visual.image_path) : null;

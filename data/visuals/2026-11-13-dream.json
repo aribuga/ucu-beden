@@ -4,18 +4,18 @@
   "aspect_ratio": "4:5",
   "source_id": "2026-11-13",
   "title": "bugünün kayması",
-  "generated_at": "2026-11-13T13:24:19.515Z",
-  "visual_prompt": "4:5 portrait aspect ratio; UCU BEDEN dream recorder residue; broken symbolic traces of şefkat, bastırılmış kalıntılar, politik kriz, gündelik cüzdan, kırık cümleler; unstable subconscious composition, fragmentary airbrush haze, low quality old digital wallpaper, soft blur, chromatic bleeding, scan noise, emotionally correct but logically impossible; no writing, no letters, no readable marks; keep the frame filled with abstract non-text forms and tactile visual noise",
+  "generated_at": "2026-11-30T17:35:56.889Z",
+  "visual_prompt": "4:5 portrait aspect ratio; UCU BEDEN dream recorder residue; broken symbolic traces of şefkat, bastırılmış kalıntılar; one displaced recognizable shape, a second shape dissolving into it, broad softly bleeding colors and a quiet shadow; no writing, no letters, no readable marks; let the remaining space carry the mood",
   "negative_prompt": "ultra sharp commercial illustration, clean corporate design, stock photo, sterile SaaS UI, glossy modern AI art, detailed 3D render, photorealism, literal scene, literal room scene, recognizable couch, recognizable bed, literal table, literal window, literal carpet, literal street scene, literal park scene, apartment interior scene, human silhouette, person silhouette, standing figure, face, portrait, humanoid figure, body outline, text, typography, letters, words, captions, subtitles, handwriting, signage, labels, logos, watermarks, blank image, empty gradient, plain background, featureless image, smooth gradient only, empty color field",
   "alt_text": "bugünün kayması rüyasından şefkat, bastırılmış kalıntılar, politik kriz taşıyan bulanık kayıt.",
-  "image_path": null,
-  "provider": "metadata-fallback",
-  "model": "gpt-image-1",
-  "size": "1024x1280",
+  "image_path": "/generated/visuals/2026-11-13-dream.webp",
+  "provider": "openai",
+  "model": "gpt-image-2.6-flare",
+  "size": "768x960",
   "quality": "low",
-  "output_format": "png",
-  "fallback": true,
-  "error": "The model 'gpt-image-1' does not exist.",
+  "output_format": "webp",
+  "fallback": false,
+  "error": null,
   "style_tags": [
     "airbrush",
     "soft blur",
@@ -23,8 +23,7 @@
     "dreamy haze",
     "grainy texture",
     "color bleeding",
-    "scan noise",
-    "compression artifacts",
+    "soft silhouette",
     "old digital wallpaper",
     "fragmentary",
     "subconscious"
@@ -35,7 +34,7 @@
     "#172b5b"
   ],
   "fallback_seed": 1639424385,
-  "image_status": "failed",
-  "api_size": "1024x1536",
-  "prompt_hash": "6ec5aaf954588b5ace745b8f6784d810366a2c89128218002b4bb13c0418ef10"
+  "image_status": "ready",
+  "api_size": "768x960",
+  "prompt_hash": "d86f0aec504c92b0b95d985041ee61a4254d830a750f7f6b1b82a2b68ec22cbc"
 }

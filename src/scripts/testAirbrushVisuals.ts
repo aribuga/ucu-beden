@@ -56,6 +56,18 @@ try {
   assert.equal(failed.image_path, null);
   assert.match(failed.error!, /blank_image/);
   assert.equal(requests.length, count + 2);
+  const rateLimited = () => Response.json({ error: { code: "rate_limit_exceeded" } }, { status: 429 });
+  reply = rateLimited;
+  assert.match((await generateVisualImage(missing)).error!, /rate_limit/);
+  assert.equal(requests.length, count + 5);
+  let retry = false;
+  reply = () => {
+    if (retry) return Response.json({ data: [{ b64_json: png.toString("base64") }] });
+    retry = true;
+    return rateLimited();
+  };
+  assert.equal((await generateVisualImage(missing)).provider, "openai");
+  assert.equal(requests.length, count + 7);
   await writeJsonFile("data/dreams/" + date + ".json", dream);
   const plan = (...args: string[]) => spawnSync(process.execPath, ["--import", path.join(repo, "node_modules/tsx/dist/loader.mjs"),
     path.join(repo, "src/scripts/backfillVisuals.ts"), "--dry-run", ...args], { cwd: dir, encoding: "utf8", env: testEnv });
