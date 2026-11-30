@@ -31,20 +31,15 @@ async function main(): Promise<void> {
     if (existingDream && existingDream.generation?.provider !== "mock") {
       const refreshedVisual = createDreamVisual(existingDream);
       const storedVisual = await readJsonFile<typeof refreshedVisual | null>(visualPath, null);
-      const preparedVisual = await reconcileVisualImagePath(
-        storedVisual
-          ? {
-              ...refreshedVisual,
-              ...storedVisual,
-              visual_prompt: refreshedVisual.visual_prompt,
-              negative_prompt: refreshedVisual.negative_prompt,
-              style_tags: refreshedVisual.style_tags
-            }
-          : refreshedVisual
-      );
+      const preparedVisual = await reconcileVisualImagePath(storedVisual ?? refreshedVisual);
       const visual = preparedVisual.hadUsableImage
         ? preparedVisual.visual
-        : await generateVisualImage(preparedVisual.visual);
+        : await generateVisualImage({
+            ...preparedVisual.visual,
+            visual_prompt: refreshedVisual.visual_prompt,
+            negative_prompt: refreshedVisual.negative_prompt,
+            style_tags: refreshedVisual.style_tags
+          });
       await writeJsonFile(visualPath, visual);
       console.log(
         JSON.stringify({

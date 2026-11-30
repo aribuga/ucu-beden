@@ -22,7 +22,7 @@ import { ensureSourceDigest } from "../lib/sourceDigestService";
 import { createWalkState } from "../lib/walkEngine";
 import { createDailyLife } from "../lib/worldEngine";
 import { analyzeRepetitionPressure } from "../lib/repetitionPressure";
-import { createPoemVisual, createPoemVisualFallback } from "../lib/visualEngine";
+import { createPoemVisual } from "../lib/visualEngine";
 import { reconcileVisualImagePath, visualImageStatus } from "../lib/visualFileStatus";
 import { maybeCreateYearlyReport } from "../lib/yearlyReport";
 import type { DailyPoem, GenerationContext, VisualMetadata } from "../lib/types";
@@ -63,7 +63,7 @@ async function main(): Promise<void> {
       const visual = storedPreparedVisual?.hadUsableImage
         ? storedPreparedVisual.visual
         : await (async () => {
-            const refreshedVisual = await createPoemVisual(existingPoem);
+            const refreshedVisual = createPoemVisual(existingPoem);
             const preparedVisual = await reconcileVisualImagePath(
               storedVisual
                 ? {
@@ -161,7 +161,7 @@ async function main(): Promise<void> {
       language_retry_count: poem.generation.language_retry_count
     })
   );
-  const preparedVisual = await reconcileVisualImagePath(poem.generation.provider === "mock" ? createPoemVisualFallback(poem) : await createPoemVisual(poem));
+  const preparedVisual = await reconcileVisualImagePath(createPoemVisual(poem));
   const visual = poem.generation.provider === "mock" || (preparedVisual.hadUsableImage && !args.force)
     ? preparedVisual.visual
     : await generateVisualImage(preparedVisual.visual, { force: args.force });

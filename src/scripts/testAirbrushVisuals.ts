@@ -15,7 +15,7 @@ const testEnv = { ...process.env, OPENAI_API_KEY: "offline-fixture" };
 process.chdir(dir);
 try {
   const { writeJsonFile } = await import("../lib/fileStorage");
-  const { createPoemVisualFallback, createDreamVisual } = await import("../lib/visualEngine");
+  const { createPoemVisual, createDreamVisual } = await import("../lib/visualEngine");
   const { generateVisualImage } = await import("../lib/openaiImageProvider");
   const { visualImageIsUsable } = await import("../lib/visualFileStatus");
   const poem: DailyPoem = JSON.parse(await fs.readFile(path.join(repo, "data/generated_poems", date + ".json"), "utf8"));
@@ -30,7 +30,7 @@ try {
     requests.push(JSON.parse(String(init?.body)));
     return reply();
   };
-  for (const visual of [createPoemVisualFallback(poem), createDreamVisual(dream)]) {
+  for (const visual of [createPoemVisual(poem), createDreamVisual(dream)]) {
     const count = requests.length;
     const ready = await generateVisualImage(visual);
     assert.equal(ready.error, null);
@@ -38,14 +38,21 @@ try {
     const { prompt, ...settings } = requests[count];
     assert.deepEqual(settings, { model: "gpt-image-2.6-flare", n: 1, size: "768x960", quality: "low", output_format: "png" });
     assert.match(String(prompt), /airbrushed pigment/);
-    assert.match(String(prompt), visual.type === "poem" ? /emotional tension/ : /outlines are being forgotten/);
+    const source = visual.type === "poem" ? poem.poem_text : dream.dream_text;
+    assert.ok(String(prompt).includes(source.trim()), "The image request must include the work being illustrated");
+    assert.doesNotMatch(String(prompt), /Günlük görsel brief|misplaced domestic object/i);
     assert.equal(await visualImageIsUsable(ready), true);
     const meta = await sharp(path.join(dir, "public", ready.image_path!)).metadata();
     assert.deepEqual([meta.format, meta.width, meta.height], ["webp", 768, 960]);
     assert.equal((await generateVisualImage(ready)).prompt_hash, ready.prompt_hash);
     assert.equal(requests.length, count + 1);
   }
-  const missing = { ...createPoemVisualFallback(poem), date: "2026-11-12" };
+  const changedPoem = { ...poem, poem_text: "Mor bir mendil suda ağır ağır çözülüyor." };
+  const changedDream = { ...dream, dream_text: "Kuşun gölgesi duvardan ayrıldı ve suyun dibine indi." };
+  assert.ok(createPoemVisual(changedPoem).visual_prompt.includes(changedPoem.poem_text));
+  assert.ok(createDreamVisual(changedDream).visual_prompt.includes(changedDream.dream_text));
+  assert.ok(!createDreamVisual(changedDream).visual_prompt.includes(dream.dream_text));
+  const missing = { ...createPoemVisual(poem), date: "2026-11-12" };
   const count = requests.length;
   reply = () => Response.json({ error: { code: "insufficient_quota" } }, { status: 429 });
   assert.match((await generateVisualImage(missing)).error!, /quota/);

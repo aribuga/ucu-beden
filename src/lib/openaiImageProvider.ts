@@ -35,13 +35,7 @@ const FINAL_HEIGHT = 960;
 const DEFAULT_VALIDATION_ATTEMPTS = 1;
 
 const sharedStyle =
-  "Soft airbrushed pigment in a small remembered image. One recognizable silhouette and one drifting shape. Broad fields of color bleed into each other with a narrow luminous halo. Keep some deep negative space. Choose the palette from this work. Keep surfaces smooth; fine grain is applied after rendering.";
-
-const kindExtensions = {
-  poem: "Let the main form carry the poem’s emotional tension. Use one small shift in light or movement.",
-  dream: "Allow the two forms to drift into one another as if their outlines are being forgotten."
-} as const;
-
+  "Soft airbrushed pigment, broad color transitions, narrow halos and low spatial detail. Let the source determine the palette, framing, number of forms and their relationship. Keep a readable silhouette or gesture. Fine grain is applied after rendering.";
 function imageFormat(value: string | undefined): ImageFormat {
   return value === "png" || value === "jpeg" ? value : "webp";
 }
@@ -65,14 +59,10 @@ function shortError(error: unknown): string {
 
 function promptFor(visual: VisualMetadata): string {
   return [
+    visual.visual_prompt,
     sharedStyle,
-    kindExtensions[visual.type],
-    `Source for shapes and color: ${visual.visual_prompt}`,
-    "Crop tightly around one form from this source. Let it occupy an edge of the frame and let a second form dissolve into open color. Translate a room or landscape into the curve of a single object. No photographic lighting, furniture arrangement or rendered room.",
-    "Absolute image rule: no visible text of any kind. Do not render letters, words, captions, subtitles, handwriting, signage, labels, logos, watermarks, UI text, or fake alphabets.",
-    "Use a fully opaque 4:5 composition with a readable light-dark silhouette. Avoid hard outlines, busy scenery, scratches, individual particles and visible brush marks.",
-    `Avoid: ${visual.negative_prompt}; no premium concept art, no hyperrealistic render, no text, no typography, no UI mockup inside the image.`,
-    "Compose for a 4:5 portrait crop. Keep important visual material away from the extreme top and bottom edges."
+    "Make a single opaque, edge-to-edge 4:5 still. Render the experience visually. Leave all source text, letters and captions outside the image.",
+    `Avoid: ${visual.negative_prompt}.`
   ].join("\n\n");
 }
 

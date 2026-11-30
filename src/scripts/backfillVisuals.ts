@@ -10,7 +10,7 @@ import {
 import { generateVisualImage } from "../lib/openaiImageProvider";
 import { todayInIstanbul } from "../lib/scheduler";
 import type { DailyPoem, DreamRecord, VisualKind, VisualMetadata } from "../lib/types";
-import { createDreamVisual, poemVisualMetadata } from "../lib/visualEngine";
+import { createDreamVisual, createPoemVisual } from "../lib/visualEngine";
 import { findExistingVisualImage, reconcileVisualImagePath, visualImageIsUsable } from "../lib/visualFileStatus";
 
 type BackfillStats = {
@@ -85,7 +85,8 @@ async function main(): Promise<void> {
   }
   const eligible = (record: DailyPoem | DreamRecord) => {
     const generation = record.generation;
-    return generation?.provider === "openai" && generation.language_validation_passed === true &&
+    const text = "poem_text" in record ? record.poem_text : record.dream_text;
+    return Boolean(text?.trim()) && generation?.provider === "openai" && generation.language_validation_passed === true &&
       (generation.surface_validation_passed === true || (reviewed && generation.surface_validation_status === "accepted_with_warning")) &&
       inRange(record.date, from, to);
   };
@@ -108,7 +109,7 @@ async function main(): Promise<void> {
     date: string;
     kind: VisualKind;
     visualPath: string;
-    createVisual: (stored: VisualMetadata | null) => VisualMetadata;
+    createVisual: () => VisualMetadata;
     stats: BackfillStats;
     updateDream?: (visual: VisualMetadata) => Promise<void>;
   }) => {
@@ -162,7 +163,7 @@ async function main(): Promise<void> {
         return;
       }
 
-      const refreshed = createVisual(stored);
+      const refreshed = createVisual();
       const visual = storedReconciled
         ? {
             ...refreshed,
@@ -203,7 +204,7 @@ async function main(): Promise<void> {
       date: poem.date,
       kind: "poem",
       visualPath: `${storagePaths.visuals}/${poem.date}-poem.json`,
-      createVisual: (stored) => poemVisualMetadata(poem, stored?.visual_brief ?? null, stored?.visual_brief_generation ?? null),
+      createVisual: () => createPoemVisual(poem),
       stats: poemStats
     });
   }

@@ -4,18 +4,18 @@
   "aspect_ratio": "4:5",
   "source_id": "2026-11-14",
   "title": "açığa tortusu",
-  "generated_at": "2026-11-30T17:36:05.564Z",
-  "visual_prompt": "4:5 portrait aspect ratio; UCU BEDEN dream recorder residue; broken symbolic traces of şaka, gizli arzular; one displaced recognizable shape, a second shape dissolving into it, broad softly bleeding colors and a quiet shadow; no writing, no letters, no readable marks; let the remaining space carry the mood",
+  "generated_at": "2026-11-14T12:28:23.106Z",
+  "visual_prompt": "4:5 portrait aspect ratio; UCU BEDEN dream recorder residue; broken symbolic traces of şaka, gizli arzular, güncel sanat, tarihsel bulgu, şefkat; unstable subconscious composition, fragmentary airbrush haze, low quality old digital wallpaper, soft blur, chromatic bleeding, scan noise, emotionally correct but logically impossible; no writing, no letters, no readable marks; keep the frame filled with abstract non-text forms and tactile visual noise",
   "negative_prompt": "ultra sharp commercial illustration, clean corporate design, stock photo, sterile SaaS UI, glossy modern AI art, detailed 3D render, photorealism, literal scene, literal room scene, recognizable couch, recognizable bed, literal table, literal window, literal carpet, literal street scene, literal park scene, apartment interior scene, human silhouette, person silhouette, standing figure, face, portrait, humanoid figure, body outline, text, typography, letters, words, captions, subtitles, handwriting, signage, labels, logos, watermarks, blank image, empty gradient, plain background, featureless image, smooth gradient only, empty color field",
   "alt_text": "açığa tortusu rüyasından şaka, gizli arzular, güncel sanat taşıyan bulanık kayıt.",
-  "image_path": "/generated/visuals/2026-11-14-dream.webp",
-  "provider": "openai",
-  "model": "gpt-image-2.6-flare",
-  "size": "768x960",
+  "image_path": null,
+  "provider": "metadata-fallback",
+  "model": "gpt-image-1",
+  "size": "1024x1280",
   "quality": "low",
-  "output_format": "webp",
-  "fallback": false,
-  "error": null,
+  "output_format": "png",
+  "fallback": true,
+  "error": "The model 'gpt-image-1' does not exist.",
   "style_tags": [
     "airbrush",
     "soft blur",
@@ -23,7 +23,8 @@
     "dreamy haze",
     "grainy texture",
     "color bleeding",
-    "soft silhouette",
+    "scan noise",
+    "compression artifacts",
     "old digital wallpaper",
     "fragmentary",
     "subconscious"
@@ -34,7 +35,7 @@
     "#483d78"
   ],
   "fallback_seed": 2384750102,
-  "image_status": "ready",
-  "api_size": "768x960",
-  "prompt_hash": "cd48a6b09daf8ba42c30c1304c4686c2a9bfb40da593e7c535cfdc03bad67bdf"
+  "image_status": "failed",
+  "api_size": "1024x1536",
+  "prompt_hash": "7fc651319de709c3191e9ed587de3848b12f25ac5a5f933a5127c0ec2dd81932"
 }

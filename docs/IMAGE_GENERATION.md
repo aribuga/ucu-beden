@@ -19,20 +19,7 @@ The default API request and final WebP are both 768×960. Sharp softens the imag
 
 Poem and dream image prompts are built separately from text-generation prompts.
 
-Poem visuals are abstract by design. The prompt should use:
-
-- mood sentence,
-- dominant mood,
-- selected memory residue that is safe to surface visually,
-- source digest cues related to esthetic tone, rhythm, attention, and sentence movement.
-
-Poem visuals should not literally illustrate the poem line by line. Direct home/place/walk surfaces such as room, couch, bed, table, window, rug, street, park, apartment, route, or neighborhood should not become the main motif. They may be translated into atmosphere, pressure, rhythm, fatigue, attention shift, or associative texture.
-
-Generated images must stay text-free. Poem titles, poem lines, captions, handwriting, labels, logos, watermarks, UI text, fake alphabets, and glyph-like marks are explicitly excluded from visual prompts and negative prompts.
-
-Use one recognizable silhouette, one secondary form and broad color transitions. Keep a quiet region and a readable contrast between the forms.
-
-Dream visuals can be stranger and more symbolic, but still avoid raw source text and direct reuse of poem surfaces.
+Poem images use the published poem itself. The image request asks for a visual interpretation of a specific image and emotional turn in the poem. Dream images use the published dream narrative and its waking feeling to depict an event, encounter or transformation from that dream. Both use the same airbrush surface. Each text determines its own framing and colors. All lettering stays outside the image.
 
 ## Files And Metadata
 
@@ -59,7 +46,7 @@ npm run backfill:visuals -- --reviewed --dry-run --kind=poem --from=2026-11-28 -
 
 Automatic backfill selects OpenAI text with passing surface and language validation. Default behavior preserves existing real images and generates only missing/fallback records. `--images-only` skips records without metadata, `--from` limits dates, `--limit` caps the number of records attempted, and `--delay-ms` controls the pause between requests.
 
-For an explicitly reviewed published text, supply `--reviewed` with one kind and the same start and end date. This also accepts a surface warning when the language check passed. Backfill reuses the stored visual brief and makes no text generation calls.
+For an explicitly reviewed published text, supply `--reviewed` with one kind and the same start and end date. This also accepts a surface warning when the language check passed. Backfill uses the published text and makes no text generation calls.
 
 Scheduled morning and night workflows limit historical backfill to four attempts per run to avoid an unexpected cost burst.
 
