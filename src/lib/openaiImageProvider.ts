@@ -1,3 +1,4 @@
+import { providerFailure, retryDelay } from "./providerFailure";
 import { createHash } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
@@ -17,7 +18,7 @@ import {
 
 type ImageFormat = "png" | "webp" | "jpeg";
 type ImageQuality = "low" | "medium" | "high";
-type OpenAIImageSize = "1024x1024" | "1024x1536" | "1536x1024";
+type OpenAIImageSize = "768x960" | "1024x1024" | "1024x1536" | "1536x1024";
 
 type GenerateVisualOptions = {
   force?: boolean;
@@ -29,21 +30,20 @@ type OpenAIImageResponse = {
 };
 
 const API_URL = "https://api.openai.com/v1/images/generations";
-const FINAL_WIDTH = 1024;
-const FINAL_HEIGHT = 1280;
-const RETRY_DELAYS_MS = [1_000, 3_000];
-const DEFAULT_VALIDATION_ATTEMPTS = 3;
+const FINAL_WIDTH = 768;
+const FINAL_HEIGHT = 960;
+const DEFAULT_VALIDATION_ATTEMPTS = 1;
 
 const sharedStyle =
-  "Airbrush, lo-fi low quality aesthetic, grainy texture, color bleeding, slight chromatic aberration, scan noise, compression artifact feeling, cheap old digital wallpaper, old postcard feeling, low-resolution image enlarged, soft glowing edges, nostalgic, slightly kitsch, poetic and surreal. Keep recognizable abstract forms and foreground shapes; do not let blur erase the composition.";
+  "Soft airbrushed pigment in a small remembered image. One recognizable silhouette and one drifting shape. Broad fields of color bleed into each other with a narrow luminous halo. Keep some deep negative space. Choose the palette from this work. Keep surfaces smooth; fine grain is applied after rendering.";
 
 const kindExtensions = {
-  poem: "Create a full-frame abstract collage for the poem. Do not illustrate the poem's objects literally; translate mood, memory pressure, rhythm, and attention shifts into visible non-text forms, color blocks, shadows, stains, and movement.",
-  dream: "Create full-frame abstract subconscious dream residue. Fragmented, unstable, hallucinatory, symbolic, less literal, never a direct illustration, but still filled with distinct non-text forms."
+  poem: "Let the main form carry the poem’s emotional tension. Use one small shift in light or movement.",
+  dream: "Allow the two forms to drift into one another as if their outlines are being forgotten."
 } as const;
 
 function imageFormat(value: string | undefined): ImageFormat {
-  return value === "webp" || value === "jpeg" ? value : "png";
+  return value === "png" || value === "jpeg" ? value : "webp";
 }
 
 function imageQuality(value: string | undefined): ImageQuality {
@@ -51,10 +51,11 @@ function imageQuality(value: string | undefined): ImageQuality {
 }
 
 function apiImageSize(value: string | undefined): OpenAIImageSize {
-  if (value === "1024x1024" || value === "1536x1024") {
+  if (value === "1024x1280") return "1024x1536"; // Legacy portrait configuration.
+  if (value === "1024x1536" || value === "1024x1024" || value === "1536x1024") {
     return value;
   }
-  return "1024x1536";
+  return "768x960";
 }
 
 function shortError(error: unknown): string {
@@ -68,8 +69,7 @@ function promptFor(visual: VisualMetadata): string {
     kindExtensions[visual.type],
     sharedStyle,
     "Absolute image rule: no visible text of any kind. Do not render letters, words, captions, subtitles, handwriting, signage, labels, logos, watermarks, UI text, or fake alphabets.",
-    "Technical visibility rule: the final image must be fully opaque and visibly filled. Do not create transparent pixels, alpha masks, empty gradients, or a nearly blank background.",
-    "Mandatory composition rule: include at least four distinct non-text visual elements, such as a dense stained surface, warped object fragment, folded textile-like shape, liquid mark, broken color mass, cloudy pressure field, deformed domestic surface, soft geometric residue, torn color blocks, stained paper texture, scratch/noise patterns, shadow layers, or glowing non-letter marks. The image should be visibly composed, not just a smooth background.",
+    "Use a fully opaque 4:5 composition with a readable light-dark silhouette. Avoid hard outlines, busy scenery, scratches, individual particles and visible brush marks.",
     `Avoid: ${visual.negative_prompt}; no premium concept art, no hyperrealistic render, no text, no typography, no UI mockup inside the image.`,
     "Compose for a 4:5 portrait crop. Keep important visual material away from the extreme top and bottom edges."
   ].join("\n\n");
@@ -109,38 +109,23 @@ function inspectionSummary(inspection: VisualImageInspection): string {
     .join("; ");
 }
 
-async function opaqueImagePipeline(rawImage: Buffer): Promise<sharp.Sharp> {
-  const metadata = await sharp(rawImage).metadata();
-  if (!metadata.hasAlpha) {
-    return sharp(rawImage).removeAlpha();
-  }
-
-  const { data, info } = await sharp(rawImage).raw().toBuffer({ resolveWithObject: true });
-  const rgb = Buffer.alloc(info.width * info.height * 3);
-  for (let source = 0, target = 0; source < data.length; source += info.channels, target += 3) {
-    if (info.channels === 1) {
-      rgb[target] = data[source];
-      rgb[target + 1] = data[source];
-      rgb[target + 2] = data[source];
-    } else if (info.channels === 2) {
-      rgb[target] = data[source];
-      rgb[target + 1] = data[source];
-      rgb[target + 2] = data[source];
-    } else {
-      rgb[target] = data[source];
-      rgb[target + 1] = data[source + 1];
-      rgb[target + 2] = data[source + 2];
+async function writeAirbrushImage(rawImage: Buffer, diskPath: string, format: ImageFormat, seed: number): Promise<void> {
+  // Smoothing at this working size removes material detail before the final grain.
+  const soft = await sharp(rawImage).flatten({ background: "#14172a" })
+    .resize(240, 300, { fit: "cover" }).blur(0.85).png().toBuffer();
+  const { data, info } = await sharp(soft).resize(FINAL_WIDTH, FINAL_HEIGHT, { kernel: "cubic" })
+    .modulate({ saturation: 1.08 }).toColourspace("srgb").removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  let state = seed >>> 0;
+  for (let i = 0; i < data.length; i += info.channels) {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    const grain = Math.round((((state >>> 24) + ((state >>> 16) & 255) + ((state >>> 8) & 255)) / 255 - 1.5) * 8);
+    for (let channel = 0; channel < 3; channel++) {
+      data[i + channel] = Math.max(0, Math.min(255, data[i + channel] + grain));
     }
   }
-  return sharp(rgb, { raw: { width: info.width, height: info.height, channels: 3 } });
-}
-
-async function writeOpaqueGeneratedImage(rawImage: Buffer, diskPath: string, format: ImageFormat): Promise<void> {
-  const pipeline = await opaqueImagePipeline(rawImage);
-  await pipeline
-    .resize(FINAL_WIDTH, FINAL_HEIGHT, { fit: "cover", position: "centre" })
-    .toFormat(format)
-    .toFile(diskPath);
+  const output = sharp(data, { raw: info });
+  if (format === "webp") await output.webp({ quality: 85, effort: 6 }).toFile(diskPath);
+  else await output.toFormat(format).toFile(diskPath);
 }
 
 async function requestImage(args: {
@@ -149,9 +134,8 @@ async function requestImage(args: {
   prompt: string;
   size: OpenAIImageSize;
   quality: ImageQuality;
-  format: ImageFormat;
 }): Promise<Buffer> {
-  for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt += 1) {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
     const response = await fetch(API_URL, {
       method: "POST",
       headers: {
@@ -164,7 +148,7 @@ async function requestImage(args: {
         n: 1,
         size: args.size,
         quality: args.quality,
-        output_format: args.format
+        output_format: "png"
       })
     });
     const body = (await response.json()) as OpenAIImageResponse;
@@ -173,12 +157,12 @@ async function requestImage(args: {
       return Buffer.from(encoded, "base64");
     }
 
-    const message = body.error?.message ?? `OpenAI image generation returned ${response.status}`;
-    const retryable = response.status === 429 || response.status >= 500;
-    if (!retryable || attempt === RETRY_DELAYS_MS.length) {
-      throw new Error(message);
+    const failure = response.ok ? "invalid_image_payload" : providerFailure(response.status, body);
+    const delay = retryDelay(response, failure, attempt + 1);
+    if (delay === null) {
+      throw new Error(`OpenAI image HTTP ${response.status} (${failure}): ${body.error?.message ?? "no image returned"}`);
     }
-    await new Promise((resolve) => setTimeout(resolve, RETRY_DELAYS_MS[attempt]));
+    await new Promise(resolve => setTimeout(resolve, delay));
   }
   throw new Error("OpenAI image generation ended without an image.");
 }
@@ -188,8 +172,8 @@ export async function generateVisualImage(
   options: GenerateVisualOptions = {}
 ): Promise<VisualMetadata> {
   const apiKey = process.env.OPENAI_API_KEY?.trim();
-  const model = process.env.OPENAI_IMAGE_MODEL?.trim() || "gpt-image-1";
-  const requestedSize = process.env.OPENAI_IMAGE_SIZE?.trim() || "1024x1280";
+  const model = process.env.OPENAI_IMAGE_MODEL?.trim() || "gpt-image-2.6-flare";
+  const requestedSize = process.env.OPENAI_IMAGE_SIZE?.trim() || "768x960";
   const apiSize = apiImageSize(requestedSize);
   const quality = imageQuality(process.env.OPENAI_IMAGE_QUALITY);
   const format = imageFormat(process.env.OPENAI_IMAGE_FORMAT);
@@ -197,7 +181,7 @@ export async function generateVisualImage(
   const hash = promptHash(prompt);
 
   if (await shouldSkip(visual, options.force ?? false)) {
-    return withImageStatus({ ...visual, fallback: false, error: null, prompt_hash: hash }, "ready");
+    return withImageStatus({ ...visual, fallback: false, error: null, prompt_hash: visual.prompt_hash }, "ready");
   }
 
   const staleInspection = visual.image_path ? await inspectVisualImagePath(visual.image_path) : null;
@@ -231,9 +215,9 @@ export async function generateVisualImage(
     let lastInspection: VisualImageInspection | null = null;
     const attempts = validationAttempts();
     for (let attempt = 1; attempt <= attempts; attempt += 1) {
-      const rawImage = await requestImage({ apiKey, model, prompt, size: apiSize, quality, format });
+      const rawImage = await requestImage({ apiKey, model, prompt, size: apiSize, quality });
       const tempPath = `${diskPath}.tmp-${process.pid}-${Date.now()}-${attempt}.${format}`;
-      await writeOpaqueGeneratedImage(rawImage, tempPath, format);
+      await writeAirbrushImage(rawImage, tempPath, format, visual.fallback_seed);
       const inspection = await inspectVisualImageFile(tempPath);
       if (inspection.usable) {
         await fs.rename(tempPath, diskPath);

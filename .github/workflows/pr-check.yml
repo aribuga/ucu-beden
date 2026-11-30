@@ -30,6 +30,9 @@ jobs:
       - name: Memory safety regression tests
         run: npm run test:memory-safety
 
+      - name: Visual regression tests
+        run: npm run test:visuals
+
       - name: Build
         env:
           NEXT_PUBLIC_BASE_PATH: /ucu-beden

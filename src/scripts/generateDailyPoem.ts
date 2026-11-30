@@ -22,7 +22,7 @@ import { ensureSourceDigest } from "../lib/sourceDigestService";
 import { createWalkState } from "../lib/walkEngine";
 import { createDailyLife } from "../lib/worldEngine";
 import { analyzeRepetitionPressure } from "../lib/repetitionPressure";
-import { createPoemVisual } from "../lib/visualEngine";
+import { createPoemVisual, createPoemVisualFallback } from "../lib/visualEngine";
 import { reconcileVisualImagePath, visualImageStatus } from "../lib/visualFileStatus";
 import { maybeCreateYearlyReport } from "../lib/yearlyReport";
 import type { DailyPoem, GenerationContext, VisualMetadata } from "../lib/types";
@@ -56,6 +56,7 @@ async function main(): Promise<void> {
       } else {
         console.log(JSON.stringify({ stage: "daily_life", status: "skipped", reason: "already exists", date }));
       }
+      if (existingPoem.generation?.provider === "mock") return;
       const visualPath = `${storagePaths.visuals}/${date}-poem.json`;
       const storedVisual = await readJsonFile<VisualMetadata | null>(visualPath, null);
       const storedPreparedVisual = storedVisual ? await reconcileVisualImagePath(storedVisual) : null;
@@ -160,8 +161,8 @@ async function main(): Promise<void> {
       language_retry_count: poem.generation.language_retry_count
     })
   );
-  const preparedVisual = await reconcileVisualImagePath(await createPoemVisual(poem));
-  const visual = preparedVisual.hadUsableImage && !args.force
+  const preparedVisual = await reconcileVisualImagePath(poem.generation.provider === "mock" ? createPoemVisualFallback(poem) : await createPoemVisual(poem));
+  const visual = poem.generation.provider === "mock" || (preparedVisual.hadUsableImage && !args.force)
     ? preparedVisual.visual
     : await generateVisualImage(preparedVisual.visual, { force: args.force });
   await writeJsonFile(`${storagePaths.visuals}/${date}-poem.json`, visual);

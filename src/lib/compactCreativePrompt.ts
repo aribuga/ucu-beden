@@ -349,9 +349,7 @@ export function buildCompactPoemVisualPrompt(poem: DailyPoem, visualBrief?: Visu
         "Günlük görsel brief: asıl içerik omurgası budur; aşağıdaki açıklamaları, başlıkları ve kelimeleri görselde yazı olarak üretme.",
         `Görsel subject: ${visualBrief.visual_subject}.`,
         `İçerik dayanağı: ${visualBrief.content_anchor}.`,
-        `Kompozisyon mantığı: ${visualBrief.composition_logic}.`,
-        `Malzeme mantığı: ${visualBrief.material_logic}.`,
-        `Hareket veya gerilim: ${visualBrief.movement_or_tension}.`,
+        `Bu iki iz arasındaki ilişki: ${visualBrief.movement_or_tension}.`,
         `Bugüne bağ: ${visualBrief.why_today}.`,
         visualBrief.avoid_repeating.length > 0 ? `Son günlerden tekrar etme: ${visualBrief.avoid_repeating.join(" / ")}.` : ""
       ]
@@ -375,9 +373,7 @@ export function buildCompactPoemVisualPrompt(poem: DailyPoem, visualBrief?: Visu
     "Şiirin başlığını veya herhangi bir kelimeyi görsele yazma; yazısız, harfsiz, tipografisiz, logosuz ve filigransız kalmalı.",
     ...briefLines,
     ...contextLines,
-    "Oda, koltuk, yatak, masa, pencere, halı, sokak, park, ekran ve apartman gibi ev/yer/yürüyüş izleri bugünkü veriden geliyorsa doğrudan sahne veya tanınır nesne olarak değil; iz, kalıntı, deformasyon, gölge, yüzey, leke, kırık form veya iç doku olarak dönüştür.",
-    "Gövde kelimesi geçiyorsa insan figürü veya beden konturu üretme; bunu yüzey ağırlığı, kütle baskısı, nesne hacmi veya deforme olmuş ev içi yüzey gibi yorumla.",
-    "Boş düz gradient yapma; çerçeveyi organik soyut formlar, katmanlı renk kütleleri, gölgeli dokular, bulanık yüzey izleri, deforme olmuş nesne kalıntıları, katmanlı lekeler ve lo-fi yüzey gürültüsüyle doldur.",
-    "Atmosferik, soyut, yumuşak, lo-fi; okunur duygu, belirgin görsel hareket, az literal detay."
+    "Günün bir nesnesini tek bir tanınabilir biçime indirge. Yanına duygu taşıyan ikinci bir iz yerleştir. Ev ve yürüyüşten kalanlar renk veya hareket olarak sezilsin.",
+    "Nesnenin ayrıntıları yumuşak renk sınırlarında erisin. Koyu bir boşluk bırak. Gövde izlerini yüzey ağırlığıyla anlat."
   ].filter(Boolean).join(" ");
 }

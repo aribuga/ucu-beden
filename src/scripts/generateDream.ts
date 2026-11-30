@@ -28,7 +28,7 @@ async function main(): Promise<void> {
 
   if (!args.force && (await pathExists(dreamPath))) {
     const existingDream = await readJsonFile<DreamRecord | null>(dreamPath, null);
-    if (existingDream) {
+    if (existingDream && existingDream.generation?.provider !== "mock") {
       const refreshedVisual = createDreamVisual(existingDream);
       const storedVisual = await readJsonFile<typeof refreshedVisual | null>(visualPath, null);
       const preparedVisual = await reconcileVisualImagePath(
@@ -97,7 +97,7 @@ async function main(): Promise<void> {
   };
   const dream = await generateDream({ date: sourceDate, poem, dailyLife, state, repetition, memorySelection: safeMemorySelection, sourceDigest });
   const preparedVisual = await reconcileVisualImagePath(createDreamVisual(dream));
-  const visual = preparedVisual.hadUsableImage && !args.force
+  const visual = dream.generation.provider === "mock" || (preparedVisual.hadUsableImage && !args.force)
     ? preparedVisual.visual
     : await generateVisualImage(preparedVisual.visual, { force: args.force });
   dream.visual_prompt = visual.visual_prompt;

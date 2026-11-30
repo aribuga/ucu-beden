@@ -10,8 +10,7 @@ const styleTags = [
   "dreamy haze",
   "grainy texture",
   "color bleeding",
-  "scan noise",
-  "compression artifacts",
+  "soft silhouette",
   "old digital wallpaper"
 ];
 
@@ -26,7 +25,7 @@ const palettes: Array<[string, string, string]> = [
 const negativePrompt =
   "ultra sharp commercial illustration, clean corporate design, stock photo, sterile SaaS UI, glossy modern AI art, detailed 3D render, photorealism, literal scene, literal room scene, recognizable couch, recognizable bed, literal table, literal window, literal carpet, literal street scene, literal park scene, apartment interior scene, human silhouette, person silhouette, standing figure, face, portrait, humanoid figure, body outline, text, typography, letters, words, captions, subtitles, handwriting, signage, labels, logos, watermarks, blank image, empty gradient, plain background, featureless image, smooth gradient only, empty color field";
 
-function poemVisualMetadata(
+export function poemVisualMetadata(
   poem: DailyPoem,
   visualBrief: VisualBrief | null,
   visualBriefGeneration: VisualBriefGenerationMeta | null
@@ -45,9 +44,9 @@ function poemVisualMetadata(
     image_path: null,
     provider: "metadata-fallback",
     model: null,
-    size: "1024x1280",
+    size: "768x960",
     quality: "low",
-    output_format: "png",
+    output_format: "webp",
     fallback: true,
     error: null,
     visual_brief: visualBrief,
@@ -82,7 +81,7 @@ export async function createPoemVisual(poem: DailyPoem): Promise<VisualMetadata>
 
 export function createDreamVisual(dream: DreamRecord): VisualMetadata {
   const palette = palettes[hashSeed(`${dream.date}:dream-visual`) % palettes.length];
-  const symbols = seededMany(dream.symbols, `${dream.date}:dream-symbols`, 5);
+  const symbols = seededMany(dream.symbols, `${dream.date}:dream-symbols`, 2);
   return {
     date: dream.date,
     type: "dream",
@@ -90,15 +89,15 @@ export function createDreamVisual(dream: DreamRecord): VisualMetadata {
     source_id: dream.source_date,
     title: dream.title,
     generated_at: new Date().toISOString(),
-    visual_prompt: `4:5 portrait aspect ratio; UCU BEDEN dream recorder residue; broken symbolic traces of ${symbols.join(", ") || "a misplaced domestic object"}; unstable subconscious composition, fragmentary airbrush haze, low quality old digital wallpaper, soft blur, chromatic bleeding, scan noise, emotionally correct but logically impossible; no writing, no letters, no readable marks; keep the frame filled with abstract non-text forms and tactile visual noise`,
+    visual_prompt: `4:5 portrait aspect ratio; UCU BEDEN dream recorder residue; broken symbolic traces of ${symbols.join(", ") || "a misplaced domestic object"}; one displaced recognizable shape, a second shape dissolving into it, broad softly bleeding colors and a quiet shadow; no writing, no letters, no readable marks; let the remaining space carry the mood`,
     negative_prompt: negativePrompt,
     alt_text: `${dream.title} rüyasından ${symbols.slice(0, 3).join(", ") || "kırık semboller"} taşıyan bulanık kayıt.`,
     image_path: null,
     provider: "metadata-fallback",
     model: null,
-    size: "1024x1280",
+    size: "768x960",
     quality: "low",
-    output_format: "png",
+    output_format: "webp",
     fallback: true,
     error: null,
     style_tags: [...styleTags, "fragmentary", "subconscious"],

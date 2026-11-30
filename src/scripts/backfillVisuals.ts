@@ -9,9 +9,9 @@ import {
 } from "../lib/fileStorage";
 import { generateVisualImage } from "../lib/openaiImageProvider";
 import { todayInIstanbul } from "../lib/scheduler";
-import type { DreamRecord, VisualKind, VisualMetadata } from "../lib/types";
-import { createDreamVisual, createPoemVisual } from "../lib/visualEngine";
-import { reconcileVisualImagePath, visualImageIsUsable } from "../lib/visualFileStatus";
+import type { DailyPoem, DreamRecord, VisualKind, VisualMetadata } from "../lib/types";
+import { createDreamVisual, poemVisualMetadata } from "../lib/visualEngine";
+import { findExistingVisualImage, reconcileVisualImagePath, visualImageIsUsable } from "../lib/visualFileStatus";
 
 type BackfillStats = {
   total: number;
@@ -65,10 +65,12 @@ async function wait(ms: number): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  await ensureDataDirs();
-
   const args = process.argv.slice(2);
-  const force = args.includes("--force");
+  const dryRun = args.includes("--dry-run");
+  const kindFilter = optionValue(args, "--kind");
+  if (kindFilter && !["poem", "dream"].includes(kindFilter)) throw new Error("Use --kind=poem or --kind=dream");
+  if (args.includes("--force")) throw new Error("Backfill only supports missing images");
+
   const imagesOnly = args.includes("--images-only");
   const from = optionValue(args, "--from");
   const to = optionValue(args, "--to");
@@ -77,8 +79,20 @@ async function main(): Promise<void> {
   const shouldDelay = Boolean(process.env.OPENAI_API_KEY?.trim());
   const localDate = todayInIstanbul();
   const [allPoems, allDreams] = await Promise.all([listGeneratedPoems(), listDreams()]);
-  const poems = allPoems.filter((poem) => inRange(poem.date, from, to)).sort((a, b) => b.date.localeCompare(a.date));
-  const dreams = allDreams.filter((dream) => inRange(dream.date, from, to)).sort((a, b) => b.date.localeCompare(a.date));
+  const reviewed = args.includes("--reviewed");
+  if (reviewed && (!kindFilter || !from || from !== to || !/^\d{4}-\d{2}-\d{2}$/.test(from))) {
+    throw new Error("--reviewed requires one exact date (--from=DATE --to=DATE) and --kind");
+  }
+  const eligible = (record: DailyPoem | DreamRecord) => {
+    const generation = record.generation;
+    return generation?.provider === "openai" && generation.language_validation_passed === true &&
+      (generation.surface_validation_passed === true || (reviewed && generation.surface_validation_status === "accepted_with_warning")) &&
+      inRange(record.date, from, to);
+  };
+  const poems = kindFilter === "dream" ? [] : allPoems.filter(eligible).reverse();
+  const dreams = kindFilter === "poem" ? [] : allDreams.filter(eligible).reverse();
+  if (reviewed && poems.length + dreams.length !== 1) throw new Error("Reviewed text missing or ineligible");
+  if (!dryRun) await ensureDataDirs();
   const poemStats = newStats(poems.length);
   const dreamStats = newStats(dreams.length);
   let attempted = 0;
@@ -94,7 +108,7 @@ async function main(): Promise<void> {
     date: string;
     kind: VisualKind;
     visualPath: string;
-    createVisual: () => VisualMetadata | Promise<VisualMetadata>;
+    createVisual: (stored: VisualMetadata | null) => VisualMetadata;
     stats: BackfillStats;
     updateDream?: (visual: VisualMetadata) => Promise<void>;
   }) => {
@@ -107,6 +121,21 @@ async function main(): Promise<void> {
       }
       const stored = exists ? await readJsonFile<VisualMetadata | null>(visualPath, null) : null;
       const storedReconciled = stored ? await reconcileVisualImagePath(stored) : null;
+      if (!stored && await findExistingVisualImage(date, kind)) {
+        stats.skipped += 1;
+        stats.skipped_dates.push(date);
+        return;
+      }
+      if (dryRun) {
+        if (storedReconciled?.hadUsableImage) {
+          stats.skipped += 1;
+          stats.skipped_dates.push(date);
+        } else {
+          attempted += 1;
+          console.log(JSON.stringify({ stage: "visual_backfill_item", status: "would_generate", type: kind, date }));
+        }
+        return;
+      }
       if (storedReconciled?.repaired) {
         await writeJsonFile(visualPath, storedReconciled.visual);
         await updateDream?.(storedReconciled.visual);
@@ -127,13 +156,13 @@ async function main(): Promise<void> {
         );
       }
 
-      if (storedReconciled && !force && (await visualImageIsUsable(storedReconciled.visual))) {
+      if (storedReconciled && (await visualImageIsUsable(storedReconciled.visual))) {
         stats.skipped += 1;
         stats.skipped_dates.push(date);
         return;
       }
 
-      const refreshed = await createVisual();
+      const refreshed = createVisual(stored);
       const visual = storedReconciled
         ? {
             ...refreshed,
@@ -147,7 +176,7 @@ async function main(): Promise<void> {
         : refreshed;
       if (!stored) stats.metadata_created += 1;
 
-      const generated = await generateVisualImage(visual, { force });
+      const generated = await generateVisualImage(visual);
       await writeJsonFile(visualPath, generated);
       await updateDream?.(generated);
       attempted += 1;
@@ -174,7 +203,7 @@ async function main(): Promise<void> {
       date: poem.date,
       kind: "poem",
       visualPath: `${storagePaths.visuals}/${poem.date}-poem.json`,
-      createVisual: () => createPoemVisual(poem),
+      createVisual: (stored) => poemVisualMetadata(poem, stored?.visual_brief ?? null, stored?.visual_brief_generation ?? null),
       stats: poemStats
     });
   }
@@ -188,17 +217,19 @@ async function main(): Promise<void> {
       createVisual: () => createDreamVisual(dream),
       stats: dreamStats,
       updateDream: async (visual) => {
+        if (dream.image_path === visual.image_path) return;
         const updatedDream: DreamRecord = { ...dream, image_path: visual.image_path };
         await writeJsonFile(`${storagePaths.dreams}/${dream.date}.json`, updatedDream);
       }
     });
   }
 
+  if (reviewed && poemStats.errors + dreamStats.errors > 0) process.exitCode = 1;
   console.log(
     JSON.stringify(
       {
         status: poemStats.errors + dreamStats.errors ? "completed_with_failures" : "completed",
-        force,
+        dry_run: dryRun,
         images_only: imagesOnly,
         from: from ?? null,
         to: to ?? null,
