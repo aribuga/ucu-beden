@@ -1,0 +1,65 @@
+name: Preview 30 November poem and dream
+on:
+  push:
+    branches: ['render/text-grounded-preview-20261130']
+    paths: ['.github/workflows/render-text-grounded-preview.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event.before == '3cd12734051b56a7c4811f7cc5056207abc5744e' && github.run_attempt == 1
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Verify both reviewed source texts are missing images
+        run: |
+          for kind in poem dream; do
+            node --import tsx src/scripts/backfillVisuals.ts --reviewed --dry-run --kind="$kind" --from=2026-11-30 --to=2026-11-30 > "$kind-plan"
+            grep -F '"status":"would_generate"' "$kind-plan"
+          done
+      - name: Render the two previews
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_IMAGE_VALIDATION_ATTEMPTS: '1'
+        run: |
+          mkdir -p previews
+          for kind in poem dream; do
+            node --import tsx src/scripts/backfillVisuals.ts --reviewed --kind="$kind" --from=2026-11-30 --to=2026-11-30
+            cp "public/generated/visuals/2026-11-30-$kind.webp" previews/
+          done
+      - name: Inspect and show each preview
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          import sharp from "sharp";
+          import {readFileSync,existsSync} from "node:fs";
+          import assert from "node:assert/strict";
+          for (const kind of ["poem","dream"]) {
+            const stem = "2026-11-30-" + kind;
+            const file = "previews/" + stem + ".webp";
+            if (!existsSync(file)) continue;
+            const image = JSON.parse(readFileSync("data/visuals/" + stem + ".json","utf8"));
+            const text = JSON.parse(readFileSync("data/" + (kind === "poem" ? "generated_poems" : "dreams") + "/2026-11-30.json","utf8"))[kind + "_text"];
+            assert.ok(image.visual_prompt.includes(text.trim()));
+            const {width,height,format} = await sharp(file).metadata();
+            assert.deepEqual([image.image_status,width,height,format],["ready",768,960,"webp"]);
+            const preview = await sharp(file).resize(288,360).webp({quality:68}).toBuffer();
+            console.log("VERIFIED",kind,width,height,image.model);
+            console.log("FRAME_" + kind + "=" + preview.toString("base64"));
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 30-kasim-siir-ve-ruya
+          path: previews/*.webp
+          if-no-files-found: warn
+          retention-days: 7
