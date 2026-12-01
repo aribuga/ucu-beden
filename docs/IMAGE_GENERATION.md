@@ -19,7 +19,7 @@ The default API request and final WebP are both 768×960. Sharp softens the imag
 
 Poem and dream image prompts are built separately from text-generation prompts.
 
-A poem supplies rhythm and an emotional change between its opening and ending. A dream supplies the relationship between the feeling within the dream and the feeling on waking. The image model reads the published text and expresses that relationship through spacing, color, opacity and overlapping pigment in a nonfigurative airbrush painting. Faces, recognizable objects, scenes and lettering are excluded from the image request.
+A poem supplies rhythm and an emotional change between its opening and ending. A dream supplies the relationship between the feeling within the dream and the feeling on waking. The Images edit endpoint receives the published text and the approved 30 November dream painting as a WebP surface reference from `data/settings/airbrush-reference.webp`. Each work supplies its own partly recognizable motif, palette and composition. Grain, color bleed and soft depth carry across the series in a 4:5 frame. Portraits, photographic settings and lettering are excluded.
 
 ## Files And Metadata
 

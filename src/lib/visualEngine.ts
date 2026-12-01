@@ -9,7 +9,7 @@ const styleTags = [
   "dreamy haze",
   "grainy texture",
   "color bleeding",
-  "nonfigurative",
+  "dream still",
   "old digital wallpaper"
 ];
 
@@ -21,7 +21,7 @@ const palettes: Array<[string, string, string]> = [
   ["#cf7ac8", "#8dd3e7", "#4b315f"]
 ];
 
-const negativePrompt = "faces, human figures, portraits, silhouettes of people, recognizable objects, architecture, landscapes, staged scenes, photographic lighting, glossy 3D, typography, logos, watermarks";
+const negativePrompt = "faces, human figures, portraits, silhouettes of people, literal room scenes, photographic lighting, clean vector gradients, crisp outlines, glossy 3D, typography, logos, watermarks";
 
 export function createPoemVisual(poem: DailyPoem): VisualMetadata {
   const palette = palettes[hashSeed(`${poem.date}:poem-visual`) % palettes.length];
@@ -63,7 +63,7 @@ export function createDreamVisual(dream: DreamRecord): VisualMetadata {
     visual_prompt: [
       "Rüyayı içinden oku. Rüya sürerken hissedilen şeyle uyanınca geriye kalan his arasındaki farkı bul. Bu ikisinin ilişkisini renk katmanlarının geçirgenliği, birbirine değmesi veya aralarındaki mesafeyle kur. Yüzeyin neresinin belirgin kalacağına bu rüyadan karar ver.",
       `Uyanırken kalan his: ${dream.mood_after}`,
-      "Anlatıyı yalnızca duygusunu anlamak için oku. Rüyadaki kişileri, olayları ve mekânı resmetme.",
+      "Uyanınca yarım hatırlanan bir biçim seç. Rüyanın hissi bu izin belirip dağılmasıyla okunsun.",
       visualSourceText(dream.dream_text)
     ].join("\n\n"),
     negative_prompt: negativePrompt,
