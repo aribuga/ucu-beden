@@ -1,4 +1,4 @@
-name: Render approved 4x5 pilot
+name: Render approved 4x5 remaining
 on:
   push:
     branches: ['render/november-approved-4x5-20261201']
@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   render:
-    if: github.event.before == '50aa8660d0540f1d5dcf40e20b7d18681dba68ba' && github.run_attempt == 1
+    if: github.event.before == '05f16acd35742a9d8adbbc44e19ff9f9ca7344a6' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -23,7 +23,7 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_IMAGE_VALIDATION_ATTEMPTS: "1"
-        run: node --import tsx .airbrush-review/render.ts pilot
+        run: node --import tsx .airbrush-review/render.ts remaining
       - name: Preserve validated outputs on the review branch
         if: always() && hashFiles('.airbrush-review/ready-paths.txt') != ''
         env:
@@ -33,6 +33,6 @@ jobs:
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
           git add --pathspec-from-file=.airbrush-review/ready-paths.txt
-          git commit -m 'Save validated pilot portrait outputs'
+          git commit -m 'Save validated remaining portrait outputs'
           gh auth setup-git
           git push origin HEAD:refs/heads/render/november-approved-4x5-20261201
