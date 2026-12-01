@@ -537,6 +537,7 @@ export type VisualMetadata = {
   quality?: "low" | "medium" | "high";
   output_format?: "png" | "webp" | "jpeg";
   prompt_hash?: string;
+  feeling?: { text: string; source_hash: string };
   fallback?: boolean;
   error?: string | null;
   visual_brief?: VisualBrief | null;

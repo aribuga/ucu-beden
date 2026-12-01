@@ -1,5 +1,4 @@
 import { hashSeed } from "./random";
-import { buildCompactPoemVisualPrompt, visualSourceText } from "./compactCreativePrompt";
 import type { DailyPoem, DreamRecord, VisualMetadata } from "./types";
 
 const styleTags = [
@@ -23,6 +22,10 @@ const palettes: Array<[string, string, string]> = [
 
 const negativePrompt = "faces, human figures, portraits, silhouettes of people, literal room scenes, photographic lighting, clean vector gradients, crisp outlines, glossy 3D, typography, logos, watermarks";
 
+export const airbrushStyle =
+  "Create a dreamlike airbrush painting on matte paper in a vertical 4:5 frame. Build up color in thin layers of sprayed pigment. Let some edges come into focus while others dissolve into the surrounding color, the way a detail lingers as a dream fades. Keep the fine grain of the paper visible through the softest gradients. Let the feeling guide the palette, the light, and the space between forms." +
+  ` Avoid ${negativePrompt}.`;
+
 export function createPoemVisual(poem: DailyPoem): VisualMetadata {
   const palette = palettes[hashSeed(`${poem.date}:poem-visual`) % palettes.length];
   return {
@@ -32,7 +35,7 @@ export function createPoemVisual(poem: DailyPoem): VisualMetadata {
     source_id: poem.date,
     title: poem.title,
     generated_at: new Date().toISOString(),
-    visual_prompt: buildCompactPoemVisualPrompt(poem),
+    visual_prompt: "",
     negative_prompt: negativePrompt,
     alt_text: `${poem.title} şiirinin duygusal iklimini ve hafıza basıncını taşıyan soyut lo-fi görsel.`,
     image_path: null,
@@ -60,12 +63,7 @@ export function createDreamVisual(dream: DreamRecord): VisualMetadata {
     source_id: dream.source_date,
     title: dream.title,
     generated_at: new Date().toISOString(),
-    visual_prompt: [
-      "Rüyayı içinden oku. Rüya sürerken hissedilen şeyle uyanınca geriye kalan his arasındaki farkı bul. Kadrajın hareketi ve görsel ağırlığı bu ilişkiden doğsun.",
-      `Uyanırken kalan his: ${dream.mood_after}`,
-      "Görselin çıkış noktasını bu rüyadan uyanınca akılda kalacak bir ayrıntıdan al.",
-      visualSourceText(dream.dream_text)
-    ].join("\n\n"),
+    visual_prompt: "",
     negative_prompt: negativePrompt,
     alt_text: `${dream.title} rüyasından uyanırken kalan hissin soyut airbrush yorumu.`,
     image_path: null,

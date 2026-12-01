@@ -15,7 +15,7 @@ const testEnv = { ...process.env, OPENAI_API_KEY: "offline-fixture" };
 process.chdir(dir);
 try {
   const { writeJsonFile } = await import("../lib/fileStorage");
-  const { createPoemVisual, createDreamVisual } = await import("../lib/visualEngine");
+  const { createPoemVisual, createDreamVisual, airbrushStyle } = await import("../lib/visualEngine");
   const { generateVisualImage } = await import("../lib/openaiImageProvider");
   const { visualImageIsUsable } = await import("../lib/visualFileStatus");
   const poem: DailyPoem = JSON.parse(await fs.readFile(path.join(repo, "data/generated_poems", date + ".json"), "utf8"));
@@ -24,54 +24,91 @@ try {
   process.env.OPENAI_API_KEY = testEnv.OPENAI_API_KEY;
   const png = await sharp(sample).png().toBuffer();
   const requests: Record<string, unknown>[] = [];
+  const readings: { input: string; instructions: string }[] = [];
+  const feelings = {
+    poem: "Impatience gives way to an uneasy tenderness.",
+    dream: "Brief relief slips away before it can settle."
+  };
+  const readingFor = (feeling: string) => Response.json({
+    status: "completed",
+    output: [{ content: [{ type: "output_text", text: JSON.stringify({ feeling }) }] }]
+  });
+  let read = (input: string) => readingFor(input === poem.poem_text.trim() ? feelings.poem : feelings.dream);
   let reply = () => Response.json({ data: [{ b64_json: png.toString("base64") }] });
   globalThis.fetch = async (url, init) => {
-    assert.equal(String(url), "https://api.openai.com/v1/images/generations");
     assert.equal(init?.method, "POST");
     assert.equal(new Headers(init?.headers).get("content-type"), "application/json");
     assert.equal(typeof init?.body, "string");
-    requests.push(JSON.parse(String(init?.body)));
+    const payload = JSON.parse(String(init?.body));
+    if (String(url) === "https://api.openai.com/v1/responses") {
+      readings.push(payload);
+      return read(payload.input);
+    }
+    assert.equal(String(url), "https://api.openai.com/v1/images/generations");
+    requests.push(payload);
     return reply();
   };
   for (const visual of [createPoemVisual(poem), createDreamVisual(dream)]) {
     const count = requests.length;
-    const ready = await generateVisualImage(visual);
+    const source = visual.type === "poem" ? poem.poem_text : dream.dream_text;
+    const before = readings.length;
+    const ready = await generateVisualImage(visual, source);
+    assert.equal(readings.length, before + 1);
+    assert.equal(readings[before].input, source.trim());
+    assert.match(readings[before].instructions, visual.type === "poem" ? /last line/ : /on waking/);
     assert.equal(ready.error, null);
     assert.equal(requests.length, count + 1);
     const { prompt, ...settings } = requests[count];
     assert.deepEqual(settings, { model: "gpt-image-2.6-flare", n: 1, size: "768x960", quality: "low", output_format: "png" });
     assert.match(String(prompt), /dreamlike airbrush painting/i);
-    assert.match(String(prompt), visual.type === "poem" ? /Dizelerin ritmi/ : /uyanınca geriye kalan his/);
+    assert.equal(prompt, `FEELING\n${feelings[visual.type]}\n\nSTYLE\n${airbrushStyle}`);
+    assert.equal(ready.visual_prompt, prompt);
+    assert.equal(ready.feeling?.text, feelings[visual.type]);
     assert.doesNotMatch(String(prompt), /attached pigment swatch|data:image\//i);
     assert.match(String(prompt), /vertical 4:5 frame/i);
-    const source = visual.type === "poem" ? poem.poem_text : dream.dream_text;
-    assert.ok(String(prompt).includes(source.trim()), "The image request must include the work whose feeling is being interpreted");
+    assert.ok(!String(prompt).includes(source.trim()));
     assert.doesNotMatch(String(prompt), /Günlük görsel brief|misplaced domestic object|readable silhouette|duyusal olayı görüntünün merkezine al/i);
     assert.equal(await visualImageIsUsable(ready), true);
     const meta = await sharp(path.join(dir, "public", ready.image_path!)).metadata();
     assert.deepEqual([meta.format, meta.width, meta.height], ["webp", 768, 960]);
-    assert.equal((await generateVisualImage(ready)).prompt_hash, ready.prompt_hash);
+    assert.equal((await generateVisualImage(ready, source)).prompt_hash, ready.prompt_hash);
     assert.equal(requests.length, count + 1);
+    assert.equal(readings.length, before + 1);
   }
-  const changedPoem = { ...poem, poem_text: "Mor bir mendil suda ağır ağır çözülüyor." };
-  const changedDream = { ...dream, dream_text: "Kuşun gölgesi duvardan ayrıldı ve suyun dibine indi." };
-  assert.ok(createPoemVisual(changedPoem).visual_prompt.includes(changedPoem.poem_text));
-  assert.ok(createDreamVisual(changedDream).visual_prompt.includes(changedDream.dream_text));
-  assert.ok(!createDreamVisual(changedDream).visual_prompt.includes(dream.dream_text));
-  const missing = { ...createPoemVisual(poem), date: "2026-11-12" };
+  const missing = { ...createPoemVisual(poem), date: "2026-11-12", visual_prompt: "Archived prompt from a previous generation" };
+  const longSource = "Kırmızı şemsiyemi ayakkabılığa bıraktım. ".repeat(370) + "Sabaha bir nefes kaldı.";
+  const imageCount = requests.length;
+  read = () => Response.json({ error: { code: "insufficient_quota" } }, { status: 429 });
+  const beforeQuota = readings.length;
+  assert.match((await generateVisualImage(missing, longSource)).error!, /Feeling extraction.*quota/);
+  assert.equal(readings.length, beforeQuota + 1);
+  for (const invalid of ["", longSource, "word ".repeat(61)]) {
+    read = () => readingFor(invalid);
+    const failed = await generateVisualImage(missing, longSource);
+    assert.match(failed.error!, /Feeling extraction/);
+    assert.equal(failed.feeling, undefined);
+    assert.equal(failed.visual_prompt, "");
+  }
+  assert.equal(requests.length, imageCount);
+  const revisedFeeling = "An old certainty loosens into a reluctant sense of relief.";
+  read = () => readingFor(revisedFeeling);
   const count = requests.length;
   reply = () => Response.json({ error: { code: "insufficient_quota" } }, { status: 429 });
-  assert.match((await generateVisualImage(missing)).error!, /quota/);
+  const saved = await generateVisualImage(missing, longSource);
+  assert.match(saved.error!, /quota/);
+  assert.equal(readings.at(-1)?.input, longSource);
+  assert.equal(requests[count].prompt, `FEELING\n${revisedFeeling}\n\nSTYLE\n${airbrushStyle}`);
+  const cachedCount = readings.length;
   assert.equal(requests.length, count + 1);
   const blank = await sharp({ create: { width: 200, height: 250, channels: 3, background: "white" } }).png().toBuffer();
   reply = () => Response.json({ data: [{ b64_json: blank.toString("base64") }] });
-  const failed = await generateVisualImage(missing);
+  const failed = await generateVisualImage(saved, longSource);
   assert.equal(failed.image_path, null);
   assert.match(failed.error!, /blank_image/);
   assert.equal(requests.length, count + 2);
   const rateLimited = () => Response.json({ error: { code: "rate_limit_exceeded" } }, { status: 429 });
   reply = rateLimited;
-  assert.match((await generateVisualImage(missing)).error!, /rate_limit/);
+  assert.match((await generateVisualImage(saved, longSource)).error!, /rate_limit/);
   assert.equal(requests.length, count + 5);
   let retry = false;
   reply = () => {
@@ -79,8 +116,16 @@ try {
     retry = true;
     return rateLimited();
   };
-  assert.equal((await generateVisualImage(missing)).provider, "openai");
+  assert.equal((await generateVisualImage(saved, longSource)).provider, "openai");
   assert.equal(requests.length, count + 7);
+  assert.equal(readings.length, cachedCount, "Image retries reuse the feeling for the same text");
+  const revisedSource = "Son dize bu kez başka bir yerde bitiyor.";
+  read = () => readingFor(feelings.poem);
+  const revised = await generateVisualImage(saved, revisedSource);
+  assert.equal(revised.error, null);
+  assert.equal(readings.length, cachedCount + 1);
+  assert.equal(readings.at(-1)?.input, revisedSource);
+  assert.equal(requests.at(-1)?.prompt, `FEELING\n${feelings.poem}\n\nSTYLE\n${airbrushStyle}`);
   await writeJsonFile("data/dreams/" + date + ".json", dream);
   const plan = (...args: string[]) => spawnSync(process.execPath, ["--import", path.join(repo, "node_modules/tsx/dist/loader.mjs"),
     path.join(repo, "src/scripts/backfillVisuals.ts"), "--dry-run", ...args], { cwd: dir, encoding: "utf8", env: testEnv });

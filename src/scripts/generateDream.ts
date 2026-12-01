@@ -39,7 +39,7 @@ async function main(): Promise<void> {
             visual_prompt: refreshedVisual.visual_prompt,
             negative_prompt: refreshedVisual.negative_prompt,
             style_tags: refreshedVisual.style_tags
-          });
+          }, existingDream.dream_text);
       await writeJsonFile(visualPath, visual);
       console.log(
         JSON.stringify({
@@ -94,7 +94,7 @@ async function main(): Promise<void> {
   const preparedVisual = await reconcileVisualImagePath(createDreamVisual(dream));
   const visual = dream.generation.provider === "mock" || (preparedVisual.hadUsableImage && !args.force)
     ? preparedVisual.visual
-    : await generateVisualImage(preparedVisual.visual, { force: args.force });
+    : await generateVisualImage(preparedVisual.visual, dream.dream_text, { force: args.force });
   dream.visual_prompt = visual.visual_prompt;
   dream.image_path = visual.image_path;
   await writeJsonFile(dreamPath, dream);

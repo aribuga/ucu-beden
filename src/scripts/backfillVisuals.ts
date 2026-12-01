@@ -103,6 +103,7 @@ async function main(): Promise<void> {
     kind,
     visualPath,
     createVisual,
+    sourceText,
     stats,
     updateDream
   }: {
@@ -110,6 +111,7 @@ async function main(): Promise<void> {
     kind: VisualKind;
     visualPath: string;
     createVisual: () => VisualMetadata;
+    sourceText: string;
     stats: BackfillStats;
     updateDream?: (visual: VisualMetadata) => Promise<void>;
   }) => {
@@ -177,7 +179,7 @@ async function main(): Promise<void> {
         : refreshed;
       if (!stored) stats.metadata_created += 1;
 
-      const generated = await generateVisualImage(visual);
+      const generated = await generateVisualImage(visual, sourceText);
       await writeJsonFile(visualPath, generated);
       await updateDream?.(generated);
       attempted += 1;
@@ -205,6 +207,7 @@ async function main(): Promise<void> {
       kind: "poem",
       visualPath: `${storagePaths.visuals}/${poem.date}-poem.json`,
       createVisual: () => createPoemVisual(poem),
+      sourceText: poem.poem_text,
       stats: poemStats
     });
   }
@@ -216,6 +219,7 @@ async function main(): Promise<void> {
       kind: "dream",
       visualPath: `${storagePaths.visuals}/${dream.date}-dream.json`,
       createVisual: () => createDreamVisual(dream),
+      sourceText: dream.dream_text,
       stats: dreamStats,
       updateDream: async (visual) => {
         if (dream.image_path === visual.image_path) return;

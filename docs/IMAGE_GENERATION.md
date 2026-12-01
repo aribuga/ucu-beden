@@ -19,7 +19,7 @@ The default API request and final WebP are both 768×960. Sharp softens the imag
 
 Poem and dream image prompts are built separately from text-generation prompts.
 
-A poem supplies rhythm and an emotional change between its opening and ending. A dream supplies the relationship between the feeling within the dream and the feeling on waking. The Images generation endpoint receives a text-only JSON request. The prompt combines the published work in its original Turkish, an instruction specific to the poem or dream, and a shared English airbrush style prompt. Each work supplies the subject, palette, lighting and composition. The shared prompt describes sprayed pigment, soft edges and fine grain in a 4:5 frame. Portraits, photographic settings and lettering are excluded.
+A text model first reads the complete published Turkish poem or dream. For a poem it follows rhythm and emotional shifts. For a dream it follows the feeling that lingers on waking. It returns one or two short English sentences about the feeling. The image prompt contains only this reading and the shared English airbrush style in a 4:5 frame. The style describes sprayed pigment, soft edges and fine paper grain. The image provider receives no original text or reference picture. If the reading fails, the image request is skipped.
 
 ## Files And Metadata
 
@@ -30,7 +30,7 @@ public/generated/visuals/YYYY-MM-DD-poem.webp
 public/generated/visuals/YYYY-MM-DD-dream.webp
 ```
 
-Their metadata remains under `data/visuals/`. It records `image_path`, provider, model, API size, final size, quality, format, prompt hash, fallback state, and a short error when needed.
+Their metadata remains under `data/visuals/`. It records `image_path`, provider, model, API size, final size, quality, format, prompt hash, fallback state, and a short error when needed. A completed reading is saved with a hash of its source so an image retry can reuse it.
 
 If the API key is missing or image generation fails, poem and dream generation continue. The metadata fallback remains visible and the workflow logs `fallback kept`.
 
@@ -46,7 +46,7 @@ npm run backfill:visuals -- --reviewed --dry-run --kind=poem --from=2026-11-28 -
 
 Automatic backfill selects OpenAI text with passing surface and language validation. Default behavior preserves existing real images and generates only missing/fallback records. `--images-only` skips records without metadata, `--from` limits dates, `--limit` caps the number of records attempted, and `--delay-ms` controls the pause between requests.
 
-For an explicitly reviewed published text, supply `--reviewed` with one kind and the same start and end date. This also accepts a surface warning when the language check passed. Backfill uses the published text and makes no text generation calls.
+For an explicitly reviewed published text, supply `--reviewed` with one kind and the same start and end date. This also accepts a surface warning when the language check passed. Backfill reads the published text to extract its feeling when a matching reading is missing. A dry run makes no provider calls.
 
 Scheduled morning and night workflows limit historical backfill to four attempts per run to avoid an unexpected cost burst.
 

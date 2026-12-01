@@ -5,6 +5,8 @@ import path from "node:path";
 
 import sharp from "sharp";
 
+import { airbrushStyle } from "./visualEngine";
+import { readVisualFeeling } from "./visualFeeling";
 import { resolvePath } from "./fileStorage";
 import type { VisualMetadata } from "./types";
 import {
@@ -34,9 +36,6 @@ const FINAL_WIDTH = 768;
 const FINAL_HEIGHT = 960;
 const DEFAULT_VALIDATION_ATTEMPTS = 1;
 
-const sharedStyle =
-  "Create a dreamlike airbrush painting on matte paper in a vertical 4:5 frame. Build up color in thin layers of sprayed pigment. Let some edges come into focus while others dissolve into the surrounding color, the way a detail lingers as a dream fades. Keep the fine grain of the paper visible through the softest gradients. Let the rhythm of the text and the feeling it leaves behind guide the palette, the light, and the space between forms.";
-
 function imageFormat(value: string | undefined): ImageFormat {
   return value === "png" || value === "jpeg" ? value : "webp";
 }
@@ -56,14 +55,6 @@ function apiImageSize(value: string | undefined): OpenAIImageSize {
 function shortError(error: unknown): string {
   const message = error instanceof Error ? error.message : String(error);
   return message.replace(/\s+/g, " ").slice(0, 240);
-}
-
-function promptFor(visual: VisualMetadata): string {
-  return [
-    visual.visual_prompt,
-    sharedStyle,
-    `Avoid: ${visual.negative_prompt}.`
-  ].join("\n\n");
 }
 
 function promptHash(prompt: string): string {
@@ -162,6 +153,7 @@ async function requestImage(args: {
 
 export async function generateVisualImage(
   visual: VisualMetadata,
+  sourceText: string,
   options: GenerateVisualOptions = {}
 ): Promise<VisualMetadata> {
   const apiKey = process.env.OPENAI_API_KEY?.trim();
@@ -170,8 +162,6 @@ export async function generateVisualImage(
   const apiSize = apiImageSize(requestedSize);
   const quality = imageQuality(process.env.OPENAI_IMAGE_QUALITY);
   const format = imageFormat(process.env.OPENAI_IMAGE_FORMAT);
-  const prompt = promptFor(visual);
-  const hash = promptHash(prompt);
 
   if (await shouldSkip(visual, options.force ?? false)) {
     return withImageStatus({ ...visual, fallback: false, error: null }, "ready");
@@ -180,26 +170,18 @@ export async function generateVisualImage(
   const staleInspection = visual.image_path ? await inspectVisualImagePath(visual.image_path) : null;
   const staleImageIssue = staleInspection && !staleInspection.usable ? inspectionSummary(staleInspection) : null;
 
-  if (!apiKey) {
-    return withImageStatus({
-      ...visual,
-      aspect_ratio: "4:5",
-      image_path: null,
-      provider: "metadata-fallback",
-      model,
-      size: `${FINAL_WIDTH}x${FINAL_HEIGHT}`,
-      api_size: apiSize,
-      quality,
-      output_format: format,
-      prompt_hash: hash,
-      fallback: true,
-      error: staleImageIssue
-        ? `OPENAI_API_KEY is not configured and stored image is not usable: ${staleImageIssue}`
-        : "OPENAI_API_KEY is not configured."
-    }, "failed");
-  }
+  const source = sourceText?.trim() ?? "";
+  const sourceHash = promptHash(visual.type + "\n" + source);
+  let feeling = visual.feeling?.source_hash === sourceHash ? visual.feeling : undefined;
+  let prompt = "";
 
   try {
+    if (!apiKey) throw new Error("OPENAI_API_KEY is not configured.");
+    if (!source) throw new Error("Feeling extraction requires the published text.");
+    if (!feeling?.text) {
+      feeling = { text: await readVisualFeeling(apiKey, visual.type, source), source_hash: sourceHash };
+    }
+    prompt = `FEELING\n${feeling.text}\n\nSTYLE\n${airbrushStyle}`;
     const fileName = `${visual.date}-${visual.type}.${format}`;
     const publicPath = publicVisualImagePath(visual.date, visual.type, format);
     const diskPath = resolvePath(`public/generated/visuals/${fileName}`);
@@ -253,7 +235,9 @@ export async function generateVisualImage(
       api_size: apiSize,
       quality,
       output_format: format,
-      prompt_hash: hash,
+      feeling,
+      visual_prompt: prompt,
+      prompt_hash: promptHash(prompt),
       fallback: false,
       error: null
     }, "ready");
@@ -268,7 +252,9 @@ export async function generateVisualImage(
       api_size: apiSize,
       quality,
       output_format: format,
-      prompt_hash: hash,
+      feeling,
+      visual_prompt: prompt,
+      prompt_hash: prompt ? promptHash(prompt) : undefined,
       fallback: true,
       error: staleImageIssue
         ? `${shortError(error)}; stored image is not usable: ${staleImageIssue}`

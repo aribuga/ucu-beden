@@ -314,21 +314,3 @@ export function buildOrganicFallbackTitle(input: GenerationContextPacketInput, t
   ]);
   return seededMany(options.length > 0 ? options : [first, second].filter(Boolean), seed, 1)[0] ?? "adsız tortu";
 }
-
-// Preserve the opening, turn and ending of unusually long published pieces.
-export function visualSourceText(value: string): string {
-  const text = value.trim();
-  const words = text.split(/\s+/u);
-  if (words.length <= 320) return text;
-  const middle = Math.floor(words.length / 2);
-  return [words.slice(0, 120), words.slice(middle - 40, middle + 40), words.slice(-120)]
-    .map(section => section.join(" ")).join("\n…\n");
-}
-
-export function buildCompactPoemVisualPrompt(poem: DailyPoem): string {
-  return [
-    "Şiiri içinden oku. İlk dizeden son nefese kadar hissin nerede değiştiğini bul. Dizelerin ritmi ve aralarındaki gerilim kompozisyona yön versin.",
-    "Görselin çıkış noktasını bu şiirde o duyguyu taşıyan bir ayrıntıdan al.",
-    visualSourceText(poem.poem_text)
-  ].join("\n\n");
-}
