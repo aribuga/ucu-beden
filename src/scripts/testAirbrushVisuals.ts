@@ -22,6 +22,10 @@ try {
   const dream: DreamRecord = JSON.parse(await fs.readFile(path.join(repo, "data/dreams", date + ".json"), "utf8"));
   for (const key of Object.keys(process.env)) if (key.startsWith("OPENAI_IMAGE_")) delete process.env[key];
   process.env.OPENAI_API_KEY = testEnv.OPENAI_API_KEY;
+  const settingsDir = path.join(dir, "data/settings");
+  await fs.mkdir(settingsDir, { recursive: true });
+  const reference = await fs.readFile(path.join(repo, "data/settings/airbrush-reference.webp"));
+  await fs.writeFile(path.join(settingsDir, "airbrush-reference.webp"), reference);
   const png = await sharp(sample).png().toBuffer();
   const requests: Record<string, unknown>[] = [];
   const readings: { input: string; instructions: string }[] = [];
@@ -37,15 +41,24 @@ try {
   let reply = () => Response.json({ data: [{ b64_json: png.toString("base64") }] });
   globalThis.fetch = async (url, init) => {
     assert.equal(init?.method, "POST");
-    assert.equal(new Headers(init?.headers).get("content-type"), "application/json");
-    assert.equal(typeof init?.body, "string");
-    const payload = JSON.parse(String(init?.body));
     if (String(url) === "https://api.openai.com/v1/responses") {
+      assert.equal(new Headers(init?.headers).get("content-type"), "application/json");
+      const payload = JSON.parse(String(init?.body));
       readings.push(payload);
       return read(payload.input);
     }
-    assert.equal(String(url), "https://api.openai.com/v1/images/generations");
-    requests.push(payload);
+    assert.equal(String(url), "https://api.openai.com/v1/images/edits");
+    const form = init?.body;
+    assert.ok(form instanceof FormData);
+    const images = form.getAll("image");
+    assert.equal(images.length, 1);
+    const image = images[0];
+    assert.ok(image instanceof Blob);
+    assert.equal(image.type, "image/webp");
+    assert.deepEqual(Buffer.from(await image.arrayBuffer()), reference);
+    const fields = Object.fromEntries(form.entries());
+    delete fields.image;
+    requests.push(fields);
     return reply();
   };
   for (const visual of [createPoemVisual(poem), createDreamVisual(dream)]) {
@@ -59,8 +72,8 @@ try {
     assert.equal(ready.error, null);
     assert.equal(requests.length, count + 1);
     const { prompt, ...settings } = requests[count];
-    assert.deepEqual(settings, { model: "gpt-image-2.6-flare", n: 1, size: "768x960", quality: "low", output_format: "png" });
-    assert.match(String(prompt), /dreamlike airbrush painting/i);
+    assert.deepEqual(settings, { model: "gpt-image-2.6-flare", n: "1", size: "768x960", quality: "low", output_format: "png" });
+    assert.match(String(prompt), /dreamlike digital airbrush illustration/i);
     assert.equal(prompt, `FEELING\n${feelings[visual.type]}\n\nSTYLE\n${airbrushStyle}`);
     assert.equal(ready.visual_prompt, prompt);
     assert.equal(ready.feeling?.text, feelings[visual.type]);

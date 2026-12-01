@@ -13,13 +13,13 @@ OPENAI_IMAGE_FORMAT=webp
 OPENAI_IMAGE_DELAY_MS=1200
 ```
 
-The default API request and final WebP are both 768×960. Sharp softens the image at 240×300, restores its portrait dimensions, then applies fine monochrome grain.
+The default API request and final WebP are both 768×960. Sharp fits the returned image to the final portrait size, preserving the contrast between soft shading and a few sharply defined details.
 
 ## Prompt Shape
 
 Poem and dream image prompts are built separately from text-generation prompts.
 
-A text model first reads the complete published Turkish poem or dream. For a poem it follows rhythm and emotional shifts. For a dream it follows the feeling that lingers on waking. It returns one or two short English sentences about the feeling. The image prompt contains only this reading and the shared English airbrush style in a 4:5 frame. The style describes sprayed pigment, soft edges and fine paper grain. The image provider receives no original text or reference picture. If the reading fails, the image request is skipped.
+A text model first reads the complete published Turkish poem or dream. For a poem it follows rhythm and emotional shifts. For a dream it follows the feeling that lingers on waking. It returns one or two short English sentences about the feeling. The image prompt contains only this reading and the shared English airbrush style in a 4:5 frame. The image edits endpoint also receives one WebP board of twelve close-cropped edge, shading and highlight samples. The style uses these for paint handling and asks the model to draw the subject, palette and composition from the feeling. The original literary text is sent only to the reading model. If the reading fails, the image request is skipped.
 
 ## Files And Metadata
 

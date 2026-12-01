@@ -4,12 +4,12 @@ import type { DailyPoem, DreamRecord, VisualMetadata } from "./types";
 const styleTags = [
   "airbrush",
   "soft blur",
-  "low-resolution",
+  "digital illustration",
   "dreamy haze",
-  "grainy texture",
+  "selective focus",
   "color bleeding",
   "dream still",
-  "old digital wallpaper"
+  "soft shading"
 ];
 
 const palettes: Array<[string, string, string]> = [
@@ -20,10 +20,10 @@ const palettes: Array<[string, string, string]> = [
   ["#cf7ac8", "#8dd3e7", "#4b315f"]
 ];
 
-const negativePrompt = "faces, human figures, portraits, silhouettes of people, literal room scenes, photographic lighting, clean vector gradients, crisp outlines, glossy 3D, typography, logos, watermarks";
+const negativePrompt = "literal retellings, photographic lighting, typography, logos, watermarks, grid layouts";
 
 export const airbrushStyle =
-  "Create a dreamlike airbrush painting on matte paper in a vertical 4:5 frame. Build up color in thin layers of sprayed pigment. Let some edges come into focus while others dissolve into the surrounding color, the way a detail lingers as a dream fades. Keep the fine grain of the paper visible through the softest gradients. Let the feeling guide the palette, the light, and the space between forms." +
+  "Make a dreamlike digital airbrush illustration in a vertical 4:5 frame. Let the feeling suggest a gesture, an object, or an odd encounter. Give the forms simple, readable silhouettes, with an occasional awkward angle. Inside those edges, model volume with a large soft airbrush: broad pools of color, blurred shadows, and sparse surface detail. Choose one small detail to bring sharply into focus. Let an unexpected color bleed softly into a nearby surface. Draw the palette and the crop from the feeling of this particular piece. The attached board contains twelve isolated details of paint handling. Take only their edges, shading and highlights. Invent the subject, palette and composition from the feeling. Fill one continuous frame." +
   ` Avoid ${negativePrompt}.`;
 
 export function createPoemVisual(poem: DailyPoem): VisualMetadata {
@@ -37,7 +37,7 @@ export function createPoemVisual(poem: DailyPoem): VisualMetadata {
     generated_at: new Date().toISOString(),
     visual_prompt: "",
     negative_prompt: negativePrompt,
-    alt_text: `${poem.title} şiirinin duygusal iklimini ve hafıza basıncını taşıyan soyut lo-fi görsel.`,
+    alt_text: `${poem.title} şiirinin duygusal iklimini ve hafıza basıncını taşıyan airbrush yorumu.`,
     image_path: null,
     provider: "metadata-fallback",
     model: null,
@@ -65,7 +65,7 @@ export function createDreamVisual(dream: DreamRecord): VisualMetadata {
     generated_at: new Date().toISOString(),
     visual_prompt: "",
     negative_prompt: negativePrompt,
-    alt_text: `${dream.title} rüyasından uyanırken kalan hissin soyut airbrush yorumu.`,
+    alt_text: `${dream.title} rüyasından uyanırken kalan hissin airbrush yorumu.`,
     image_path: null,
     provider: "metadata-fallback",
     model: null,

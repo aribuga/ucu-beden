@@ -31,7 +31,8 @@ type OpenAIImageResponse = {
   error?: { message?: string };
 };
 
-const API_URL = "https://api.openai.com/v1/images/generations";
+const API_URL = "https://api.openai.com/v1/images/edits";
+const STYLE_REFERENCE = "data/settings/airbrush-reference.webp";
 const FINAL_WIDTH = 768;
 const FINAL_HEIGHT = 960;
 const DEFAULT_VALIDATION_ATTEMPTS = 1;
@@ -91,21 +92,8 @@ function inspectionSummary(inspection: VisualImageInspection): string {
     .join("; ");
 }
 
-async function writeAirbrushImage(rawImage: Buffer, diskPath: string, format: ImageFormat, seed: number): Promise<void> {
-  // Smoothing at this working size removes material detail before the final grain.
-  const soft = await sharp(rawImage).flatten({ background: "#14172a" })
-    .resize(240, 300, { fit: "cover" }).blur(0.85).png().toBuffer();
-  const { data, info } = await sharp(soft).resize(FINAL_WIDTH, FINAL_HEIGHT, { kernel: "cubic" })
-    .modulate({ saturation: 1.08 }).toColourspace("srgb").removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  let state = seed >>> 0;
-  for (let i = 0; i < data.length; i += info.channels) {
-    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-    const grain = Math.round((((state >>> 24) + ((state >>> 16) & 255) + ((state >>> 8) & 255)) / 255 - 1.5) * 8);
-    for (let channel = 0; channel < 3; channel++) {
-      data[i + channel] = Math.max(0, Math.min(255, data[i + channel] + grain));
-    }
-  }
-  const output = sharp(data, { raw: info });
+async function writeAirbrushImage(rawImage: Buffer, diskPath: string, format: ImageFormat): Promise<void> {
+  const output = sharp(rawImage).flatten({ background: "#14172a" }).resize(FINAL_WIDTH, FINAL_HEIGHT, { fit: "cover" });
   if (format === "webp") await output.webp({ quality: 85, effort: 6 }).toFile(diskPath);
   else await output.toFormat(format).toFile(diskPath);
 }
@@ -117,23 +105,21 @@ async function requestImage(args: {
   size: OpenAIImageSize;
   quality: ImageQuality;
 }): Promise<Buffer> {
-  const payload = JSON.stringify({
-    model: args.model,
-    prompt: args.prompt,
-    n: 1,
-    size: args.size,
-    quality: args.quality,
-    output_format: "png"
-  });
+  const reference = await fs.readFile(resolvePath(STYLE_REFERENCE));
+  const form = new FormData();
+  form.set("image", new Blob([new Uint8Array(reference)], { type: "image/webp" }), "style-reference.webp");
+  form.set("model", args.model);
+  form.set("prompt", args.prompt);
+  form.set("n", "1");
+  form.set("size", args.size);
+  form.set("quality", args.quality);
+  form.set("output_format", "png");
 
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const response = await fetch(API_URL, {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${args.apiKey}`,
-        "Content-Type": "application/json"
-      },
-      body: payload
+      headers: { Authorization: `Bearer ${args.apiKey}` },
+      body: form
     });
     const body = (await response.json()) as OpenAIImageResponse;
     const encoded = body.data?.[0]?.b64_json;
@@ -192,7 +178,7 @@ export async function generateVisualImage(
     for (let attempt = 1; attempt <= attempts; attempt += 1) {
       const rawImage = await requestImage({ apiKey, model, prompt, size: apiSize, quality });
       const tempPath = `${diskPath}.tmp-${process.pid}-${Date.now()}-${attempt}.${format}`;
-      await writeAirbrushImage(rawImage, tempPath, format, visual.fallback_seed);
+      await writeAirbrushImage(rawImage, tempPath, format);
       const inspection = await inspectVisualImageFile(tempPath);
       if (inspection.usable) {
         await fs.rename(tempPath, diskPath);
