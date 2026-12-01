@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "built_through": "2026-11-30",
-  "trace_count": 2281,
+  "built_through": "2026-12-02",
+  "trace_count": 2294,
   "climate": {
     "pressure": {
-      "value": 0.583,
+      "value": 0.584,
       "trace_ids": [
         "mem_2026-06-05_contact_residue_legacy_inferred_03866585788a",
         "mem_2026-06-05_daily_life_avoidance_32cc4d464dd3",
@@ -19,28 +19,28 @@
         "mem_2026-06-07_contact_residue_legacy_inferred_1a00637be758",
         "mem_2026-06-07_daily_life_avoidance_7339d4b54db1"
       ],
-      "summary": "pressure: 509 iz, ortalama 58."
+      "summary": "pressure: 514 iz, ortalama 58."
     },
     "clarity": {
-      "value": 0.193,
+      "value": 0.187,
       "trace_ids": [
         "mem_2026-11-11_contact_residue_external_pressure_c0439e7fd90a",
-        "mem_2026-11-11_contact_residue_external_pressure_cbdbb397fedb",
         "mem_2026-11-12_contact_residue_external_pressure_12c69876f7b7",
         "mem_2026-11-12_contact_residue_external_pressure_93668e56fb1a",
-        "mem_2026-11-13_contact_residue_external_pressure_82fa4be04d1d",
         "mem_2026-11-14_contact_residue_external_pressure_96cc73771ec9",
         "mem_2026-11-15_contact_residue_external_pressure_7ae2b19eb734",
         "mem_2026-11-16_contact_residue_external_pressure_36eb2be6e711",
         "mem_2026-11-17_contact_residue_external_pressure_e2577b3147be",
         "mem_2026-11-17_contact_residue_external_pressure_e3b9818a6213",
-        "mem_2026-11-17_poem_episodic_394c91b434ab",
-        "mem_2026-11-17_walk_route_d5974387a8b4"
+        "mem_2026-11-18_contact_residue_external_pressure_b10ad6451048",
+        "mem_2026-11-18_contact_residue_external_pressure_ddbf6a40f67f",
+        "mem_2026-11-18_poem_episodic_5d758bceea31",
+        "mem_2026-11-18_source_external_pressure_87f5b14b1ab3"
       ],
-      "summary": "clarity: 83 iz, ortalama 19."
+      "summary": "clarity: 84 iz, ortalama 19."
     },
     "leakage": {
-      "value": 0.508,
+      "value": 0.509,
       "trace_ids": [
         "mem_2026-06-04_source_external_pressure_0c8745a5f315",
         "mem_2026-06-04_source_external_pressure_82ef95426c48",
@@ -55,10 +55,10 @@
         "mem_2026-06-06_source_external_pressure_15f46c7532d1",
         "mem_2026-06-06_source_external_pressure_1ed4c2ea18fb"
       ],
-      "summary": "leakage: 1111 iz, ortalama 51."
+      "summary": "leakage: 1118 iz, ortalama 51."
     },
     "decay": {
-      "value": 0.648,
+      "value": 0.656,
       "trace_ids": [
         "mem_2026-06-04_daily_life_attention_379f81945234",
         "mem_2026-06-04_daily_life_avoidance_051abe89a021",
@@ -73,66 +73,68 @@
         "mem_2026-06-04_walk_route_2d9934c80a2b",
         "mem_2026-06-05_contact_residue_legacy_inferred_03866585788a"
       ],
-      "summary": "decay: 1492 iz, ortalama 65."
+      "summary": "decay: 1515 iz, ortalama 66."
     },
     "repression": {
       "value": 0.274,
       "trace_ids": [
         "mem_2026-11-29_daily_life_avoidance_c65b0a89b23a",
-        "mem_2026-11-30_daily_life_avoidance_24b2d33e3196"
+        "mem_2026-11-30_daily_life_avoidance_24b2d33e3196",
+        "mem_2026-12-02_daily_life_avoidance_c5d98e898fe2"
       ],
-      "summary": "repression: 2 iz, ortalama 27."
+      "summary": "repression: 3 iz, ortalama 27."
     },
     "recallability": {
-      "value": 0.494,
+      "value": 0.492,
       "trace_ids": [
         "mem_2026-11-11_contact_residue_external_pressure_c0439e7fd90a",
-        "mem_2026-11-11_contact_residue_external_pressure_cbdbb397fedb",
         "mem_2026-11-12_contact_residue_external_pressure_12c69876f7b7",
         "mem_2026-11-12_contact_residue_external_pressure_93668e56fb1a",
-        "mem_2026-11-13_contact_residue_external_pressure_82fa4be04d1d",
         "mem_2026-11-14_contact_residue_external_pressure_96cc73771ec9",
         "mem_2026-11-15_contact_residue_external_pressure_7ae2b19eb734",
         "mem_2026-11-16_contact_residue_external_pressure_36eb2be6e711",
         "mem_2026-11-17_contact_residue_external_pressure_e2577b3147be",
         "mem_2026-11-17_contact_residue_external_pressure_e3b9818a6213",
-        "mem_2026-11-17_poem_episodic_394c91b434ab",
-        "mem_2026-11-17_walk_route_d5974387a8b4"
+        "mem_2026-11-18_contact_residue_external_pressure_b10ad6451048",
+        "mem_2026-11-18_contact_residue_external_pressure_ddbf6a40f67f",
+        "mem_2026-11-18_poem_episodic_5d758bceea31",
+        "mem_2026-11-18_source_external_pressure_87f5b14b1ab3"
       ],
-      "summary": "recallability: 83 iz, ortalama 49."
+      "summary": "recallability: 84 iz, ortalama 49."
     }
   },
   "easily_recalled": [
+    "mem_2026-12-01_contact_residue_external_pressure_ce6742c1840b",
     "mem_2026-11-30_contact_residue_external_pressure_2bac6eea8944",
     "mem_2026-11-29_contact_residue_external_pressure_e1c21b4d49c2",
     "mem_2026-11-28_contact_residue_external_pressure_8fdb2489fb07",
+    "mem_2026-12-01_contact_residue_external_pressure_2a238d13ad1c",
+    "mem_2026-12-01_contact_residue_external_pressure_71dbe4527d1e",
     "mem_2026-11-27_contact_residue_external_pressure_f0be4c1780c1",
-    "mem_2026-11-30_contact_residue_external_pressure_ccbc865f34f3",
     "mem_2026-11-30_contact_residue_external_pressure_cc0ef82ed453",
+    "mem_2026-11-30_contact_residue_external_pressure_ccbc865f34f3",
     "mem_2026-11-26_contact_residue_external_pressure_12ba45d740e2",
     "mem_2026-11-29_contact_residue_external_pressure_fff139b02701",
-    "mem_2026-11-29_contact_residue_external_pressure_6e984815b202",
-    "mem_2026-11-25_contact_residue_external_pressure_c6ba00c2d74b",
-    "mem_2026-11-28_contact_residue_external_pressure_b4532217aef8",
-    "mem_2026-11-24_contact_residue_external_pressure_97f4578364ef"
+    "mem_2026-11-29_contact_residue_external_pressure_6e984815b202"
   ],
   "suppressed": [
     "mem_2026-11-29_daily_life_avoidance_c65b0a89b23a",
-    "mem_2026-11-30_daily_life_avoidance_24b2d33e3196"
+    "mem_2026-11-30_daily_life_avoidance_24b2d33e3196",
+    "mem_2026-12-02_daily_life_avoidance_c5d98e898fe2"
   ],
   "external_leakage": [
-    "mem_2026-11-29_contact_residue_external_pressure_fff139b02701",
-    "mem_2026-11-29_source_external_pressure_2131d292ea58",
-    "mem_2026-11-29_source_external_pressure_24eab62371f0",
-    "mem_2026-11-29_source_external_pressure_b6685eb01d84",
-    "mem_2026-11-29_source_external_pressure_dd58d9d75fbf",
-    "mem_2026-11-30_contact_residue_external_pressure_2bac6eea8944",
-    "mem_2026-11-30_contact_residue_external_pressure_cc0ef82ed453",
     "mem_2026-11-30_contact_residue_external_pressure_ccbc865f34f3",
     "mem_2026-11-30_source_external_pressure_54c0b298911c",
     "mem_2026-11-30_source_external_pressure_5cb1733b77a7",
     "mem_2026-11-30_source_external_pressure_9da2d96c3829",
-    "mem_2026-11-30_source_external_pressure_c3ddf9694e9c"
+    "mem_2026-11-30_source_external_pressure_c3ddf9694e9c",
+    "mem_2026-12-01_contact_residue_external_pressure_2a238d13ad1c",
+    "mem_2026-12-01_contact_residue_external_pressure_71dbe4527d1e",
+    "mem_2026-12-01_contact_residue_external_pressure_ce6742c1840b",
+    "mem_2026-12-02_source_external_pressure_507b1cc5587c",
+    "mem_2026-12-02_source_external_pressure_6b84911e0903",
+    "mem_2026-12-02_source_external_pressure_dce8fd02081b",
+    "mem_2026-12-02_source_external_pressure_e9706cc57d08"
   ],
   "dream_returns": [
     "mem_2026-11-24_dream_dream_return_1711cda208a1",
