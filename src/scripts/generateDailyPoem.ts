@@ -77,7 +77,7 @@ async function main(): Promise<void> {
                   }
                 : refreshedVisual
             );
-            return generateVisualImage(preparedVisual.visual);
+            return generateVisualImage(preparedVisual.visual, existingPoem.poem_text);
           })();
       await writeJsonFile(visualPath, visual);
       console.log(
@@ -164,7 +164,7 @@ async function main(): Promise<void> {
   const preparedVisual = await reconcileVisualImagePath(createPoemVisual(poem));
   const visual = poem.generation.provider === "mock" || (preparedVisual.hadUsableImage && !args.force)
     ? preparedVisual.visual
-    : await generateVisualImage(preparedVisual.visual, { force: args.force });
+    : await generateVisualImage(preparedVisual.visual, poem.poem_text, { force: args.force });
   await writeJsonFile(`${storagePaths.visuals}/${date}-poem.json`, visual);
   console.log(JSON.stringify({ stage: "poem_visual", status: visualImageStatus(visual) === "ready" ? "generated" : "failed", date, provider: visual.provider, image_status: visualImageStatus(visual), error: visual.error ?? null }));
   const updatedState = await updateMemoryAfterPoem({ previousState, inputAnalysis });

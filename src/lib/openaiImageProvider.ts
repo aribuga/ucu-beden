@@ -5,6 +5,8 @@ import path from "node:path";
 
 import sharp from "sharp";
 
+import { airbrushStyle } from "./visualEngine";
+import { readVisualFeeling } from "./visualFeeling";
 import { resolvePath } from "./fileStorage";
 import type { VisualMetadata } from "./types";
 import {
@@ -35,8 +37,6 @@ const FINAL_WIDTH = 768;
 const FINAL_HEIGHT = 960;
 const DEFAULT_VALIDATION_ATTEMPTS = 1;
 
-const sharedStyle =
-  "The attached pigment swatch is a close crop from an approved painting. Use its grain and soft bleeding edge as a surface reference. Start a fresh composition from the text. Make an original, half-remembered dream still: soft airbrushed pigment, imperfect bleeding edges, visible fine grain and low spatial detail. Choose one partly recognizable shape suggested by this particular work. Translate its emotional turn into depth, scale, or disappearance. Invent a fresh palette, motif and composition for this work. Use a horizon only when distance is integral to this work.";
 function imageFormat(value: string | undefined): ImageFormat {
   return value === "png" || value === "jpeg" ? value : "webp";
 }
@@ -56,15 +56,6 @@ function apiImageSize(value: string | undefined): OpenAIImageSize {
 function shortError(error: unknown): string {
   const message = error instanceof Error ? error.message : String(error);
   return message.replace(/\s+/g, " ").slice(0, 240);
-}
-
-function promptFor(visual: VisualMetadata): string {
-  return [
-    visual.visual_prompt,
-    sharedStyle,
-    "Compose a single opaque, edge-to-edge 4:5 portrait still. Let one motif almost come into focus. No faces, human figures, photographic rooms, illustrative story scenes, lettering, borders or device.",
-    `Avoid: ${visual.negative_prompt}.`
-  ].join("\n\n");
 }
 
 function promptHash(prompt: string): string {
@@ -101,21 +92,8 @@ function inspectionSummary(inspection: VisualImageInspection): string {
     .join("; ");
 }
 
-async function writeAirbrushImage(rawImage: Buffer, diskPath: string, format: ImageFormat, seed: number): Promise<void> {
-  // Smoothing at this working size removes material detail before the final grain.
-  const soft = await sharp(rawImage).flatten({ background: "#14172a" })
-    .resize(240, 300, { fit: "cover" }).blur(0.85).png().toBuffer();
-  const { data, info } = await sharp(soft).resize(FINAL_WIDTH, FINAL_HEIGHT, { kernel: "cubic" })
-    .modulate({ saturation: 1.08 }).toColourspace("srgb").removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  let state = seed >>> 0;
-  for (let i = 0; i < data.length; i += info.channels) {
-    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-    const grain = Math.round((((state >>> 24) + ((state >>> 16) & 255) + ((state >>> 8) & 255)) / 255 - 1.5) * 8);
-    for (let channel = 0; channel < 3; channel++) {
-      data[i + channel] = Math.max(0, Math.min(255, data[i + channel] + grain));
-    }
-  }
-  const output = sharp(data, { raw: info });
+async function writeAirbrushImage(rawImage: Buffer, diskPath: string, format: ImageFormat): Promise<void> {
+  const output = sharp(rawImage).flatten({ background: "#14172a" }).resize(FINAL_WIDTH, FINAL_HEIGHT, { fit: "cover" });
   if (format === "webp") await output.webp({ quality: 85, effort: 6 }).toFile(diskPath);
   else await output.toFormat(format).toFile(diskPath);
 }
@@ -161,6 +139,7 @@ async function requestImage(args: {
 
 export async function generateVisualImage(
   visual: VisualMetadata,
+  sourceText: string,
   options: GenerateVisualOptions = {}
 ): Promise<VisualMetadata> {
   const apiKey = process.env.OPENAI_API_KEY?.trim();
@@ -169,8 +148,6 @@ export async function generateVisualImage(
   const apiSize = apiImageSize(requestedSize);
   const quality = imageQuality(process.env.OPENAI_IMAGE_QUALITY);
   const format = imageFormat(process.env.OPENAI_IMAGE_FORMAT);
-  const prompt = promptFor(visual);
-  const hash = promptHash(prompt);
 
   if (await shouldSkip(visual, options.force ?? false)) {
     return withImageStatus({ ...visual, fallback: false, error: null }, "ready");
@@ -179,26 +156,18 @@ export async function generateVisualImage(
   const staleInspection = visual.image_path ? await inspectVisualImagePath(visual.image_path) : null;
   const staleImageIssue = staleInspection && !staleInspection.usable ? inspectionSummary(staleInspection) : null;
 
-  if (!apiKey) {
-    return withImageStatus({
-      ...visual,
-      aspect_ratio: "4:5",
-      image_path: null,
-      provider: "metadata-fallback",
-      model,
-      size: `${FINAL_WIDTH}x${FINAL_HEIGHT}`,
-      api_size: apiSize,
-      quality,
-      output_format: format,
-      prompt_hash: hash,
-      fallback: true,
-      error: staleImageIssue
-        ? `OPENAI_API_KEY is not configured and stored image is not usable: ${staleImageIssue}`
-        : "OPENAI_API_KEY is not configured."
-    }, "failed");
-  }
+  const source = sourceText?.trim() ?? "";
+  const sourceHash = promptHash(visual.type + "\n" + source);
+  let feeling = visual.feeling?.source_hash === sourceHash ? visual.feeling : undefined;
+  let prompt = "";
 
   try {
+    if (!apiKey) throw new Error("OPENAI_API_KEY is not configured.");
+    if (!source) throw new Error("Feeling extraction requires the published text.");
+    if (!feeling?.text) {
+      feeling = { text: await readVisualFeeling(apiKey, visual.type, source), source_hash: sourceHash };
+    }
+    prompt = `FEELING\n${feeling.text}\n\nSTYLE\n${airbrushStyle}`;
     const fileName = `${visual.date}-${visual.type}.${format}`;
     const publicPath = publicVisualImagePath(visual.date, visual.type, format);
     const diskPath = resolvePath(`public/generated/visuals/${fileName}`);
@@ -209,7 +178,7 @@ export async function generateVisualImage(
     for (let attempt = 1; attempt <= attempts; attempt += 1) {
       const rawImage = await requestImage({ apiKey, model, prompt, size: apiSize, quality });
       const tempPath = `${diskPath}.tmp-${process.pid}-${Date.now()}-${attempt}.${format}`;
-      await writeAirbrushImage(rawImage, tempPath, format, visual.fallback_seed);
+      await writeAirbrushImage(rawImage, tempPath, format);
       const inspection = await inspectVisualImageFile(tempPath);
       if (inspection.usable) {
         await fs.rename(tempPath, diskPath);
@@ -252,7 +221,9 @@ export async function generateVisualImage(
       api_size: apiSize,
       quality,
       output_format: format,
-      prompt_hash: hash,
+      feeling,
+      visual_prompt: prompt,
+      prompt_hash: promptHash(prompt),
       fallback: false,
       error: null
     }, "ready");
@@ -267,7 +238,9 @@ export async function generateVisualImage(
       api_size: apiSize,
       quality,
       output_format: format,
-      prompt_hash: hash,
+      feeling,
+      visual_prompt: prompt,
+      prompt_hash: prompt ? promptHash(prompt) : undefined,
       fallback: true,
       error: staleImageIssue
         ? `${shortError(error)}; stored image is not usable: ${staleImageIssue}`
