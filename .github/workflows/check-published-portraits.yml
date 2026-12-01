@@ -1,0 +1,24 @@
+name: Verify released November pages
+on:
+  push:
+    branches: ['render/november-approved-4x5-20261201']
+    paths: ['.github/workflows/check-published-portraits.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.before == 'f3ee75526571c5c65b3d2e2d8c09d52543fbc4cd' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .airbrush-review/check-live.py
+            .airbrush-review/live-expected.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Read all 24 live pages and compare the served WebP bytes
+        env:
+          RELEASE: '114f43380729033c0a87949c822df0bb713b6855'
+        run: python3 -u .airbrush-review/check-live.py
