@@ -1,0 +1,33 @@
+name: Finish and inspect reviewed images
+on:
+  push:
+    branches: ['render/november-approved-4x5-20261201']
+    paths: ['.github/workflows/finish-approved-portraits.yml']
+permissions:
+  contents: write
+jobs:
+  finish:
+    if: github.event.before == 'f26060fd1e120d67e35224ee6a410aebc685a974' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Finish compositions offline and inspect every image
+        run: node --import tsx .airbrush-review/finish.ts
+      - run: npm run typecheck && npm run test:visuals
+      - name: Save the verified archive files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add --pathspec-from-file=.airbrush-review/ready-paths.txt
+          git commit -m 'Finish individual archive compositions and isolate pigment in the style reference'
+          gh auth setup-git
+          git push origin HEAD:refs/heads/render/november-approved-4x5-20261201

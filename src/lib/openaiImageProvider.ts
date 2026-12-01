@@ -36,7 +36,7 @@ const FINAL_HEIGHT = 960;
 const DEFAULT_VALIDATION_ATTEMPTS = 1;
 
 const sharedStyle =
-  "The attached approved painting is a surface reference. Make an original, half-remembered dream still: soft airbrushed pigment, imperfect bleeding edges, visible fine grain and low spatial detail. Choose one partly recognizable shape suggested by this particular work. Translate its emotional turn into depth, scale, or disappearance. Invent a fresh palette, motif and composition for this work. Leave the reference painting’s ridges, folds and coral accent behind unless this text calls for them.";
+  "The attached pigment swatch is a close crop from an approved painting. Use its grain and soft bleeding edge as a surface reference. Start a fresh composition from the text. Make an original, half-remembered dream still: soft airbrushed pigment, imperfect bleeding edges, visible fine grain and low spatial detail. Choose one partly recognizable shape suggested by this particular work. Translate its emotional turn into depth, scale, or disappearance. Invent a fresh palette, motif and composition for this work. Use a horizon only when distance is integral to this work.";
 function imageFormat(value: string | undefined): ImageFormat {
   return value === "png" || value === "jpeg" ? value : "webp";
 }

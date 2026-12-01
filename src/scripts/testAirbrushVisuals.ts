@@ -52,7 +52,7 @@ try {
     assert.match(String(prompt), /soft airbrushed pigment/);
     assert.match(String(prompt), /No faces, human figures, photographic rooms/);
     assert.match(String(prompt), visual.type === "poem" ? /Dizelerin ritmi/ : /uyanınca geriye kalan his/);
-    assert.match(String(prompt), /attached approved painting is a surface reference/);
+    assert.match(String(prompt), /attached pigment swatch is a close crop from an approved painting/);
     assert.match(String(prompt), /4:5 portrait/);
     const source = visual.type === "poem" ? poem.poem_text : dream.dream_text;
     assert.ok(String(prompt).includes(source.trim()), "The image request must include the work whose feeling is being interpreted");
