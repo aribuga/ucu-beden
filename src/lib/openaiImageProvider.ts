@@ -35,7 +35,7 @@ const FINAL_HEIGHT = 960;
 const DEFAULT_VALIDATION_ATTEMPTS = 1;
 
 const sharedStyle =
-  "Dikey 4:5 kadrajda rüyamsı bir airbrush resmi yap. Pigment kâğıda ince katlar hâlinde püskürtülmüş gibi dursun. Bazı kenarlar hafifçe seçilsin, bazıları komşu rengin içinde erisin. En yumuşak renk geçişlerinde bile kâğıdın ince greni görünsün. Renkleri, ışığı ve kadrajdaki boşluğu metnin ritmine ve bıraktığı hisse göre seç.";
+  "Create a dreamlike airbrush painting on matte paper in a vertical 4:5 frame. Build up color in thin layers of sprayed pigment. Let some edges come into focus while others dissolve into the surrounding color, the way a detail lingers as a dream fades. Keep the fine grain of the paper visible through the softest gradients. Let the rhythm of the text and the feeling it leaves behind guide the palette, the light, and the space between forms.";
 
 function imageFormat(value: string | undefined): ImageFormat {
   return value === "png" || value === "jpeg" ? value : "webp";

@@ -40,10 +40,10 @@ try {
     assert.equal(requests.length, count + 1);
     const { prompt, ...settings } = requests[count];
     assert.deepEqual(settings, { model: "gpt-image-2.6-flare", n: 1, size: "768x960", quality: "low", output_format: "png" });
-    assert.match(String(prompt), /rüyamsı bir airbrush/i);
+    assert.match(String(prompt), /dreamlike airbrush painting/i);
     assert.match(String(prompt), visual.type === "poem" ? /Dizelerin ritmi/ : /uyanınca geriye kalan his/);
     assert.doesNotMatch(String(prompt), /attached pigment swatch|data:image\//i);
-    assert.match(String(prompt), /dikey 4:5 kadraj/i);
+    assert.match(String(prompt), /vertical 4:5 frame/i);
     const source = visual.type === "poem" ? poem.poem_text : dream.dream_text;
     assert.ok(String(prompt).includes(source.trim()), "The image request must include the work whose feeling is being interpreted");
     assert.doesNotMatch(String(prompt), /Günlük görsel brief|misplaced domestic object|readable silhouette|duyusal olayı görüntünün merkezine al/i);
