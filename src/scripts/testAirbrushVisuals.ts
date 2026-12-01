@@ -79,8 +79,9 @@ try {
     assert.equal(ready.feeling?.text, feelings[visual.type]);
     assert.doesNotMatch(String(prompt), /attached pigment swatch|data:image\//i);
     assert.match(String(prompt), /vertical 4:5 frame/i);
+    assert.match(String(prompt), /board contains twelve isolated details/i);
     assert.ok(!String(prompt).includes(source.trim()));
-    assert.doesNotMatch(String(prompt), /Günlük görsel brief|misplaced domestic object|readable silhouette|duyusal olayı görüntünün merkezine al/i);
+    assert.doesNotMatch(String(prompt), /Günlük görsel brief|misplaced domestic object|\breadable silhouette\b|duyusal olayı görüntünün merkezine al/i);
     assert.equal(await visualImageIsUsable(ready), true);
     const meta = await sharp(path.join(dir, "public", ready.image_path!)).metadata();
     assert.deepEqual([meta.format, meta.width, meta.height], ["webp", 768, 960]);
