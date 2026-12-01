@@ -9,7 +9,7 @@ const styleTags = [
   "dreamy haze",
   "grainy texture",
   "color bleeding",
-  "soft silhouette",
+  "nonfigurative",
   "old digital wallpaper"
 ];
 
@@ -21,7 +21,7 @@ const palettes: Array<[string, string, string]> = [
   ["#cf7ac8", "#8dd3e7", "#4b315f"]
 ];
 
-const negativePrompt = "stock photography, photorealistic lighting, commercial illustration, glossy 3D, hard outlines, typography, signage, logos, watermarks";
+const negativePrompt = "faces, human figures, portraits, silhouettes of people, recognizable objects, architecture, landscapes, staged scenes, photographic lighting, glossy 3D, typography, logos, watermarks";
 
 export function createPoemVisual(poem: DailyPoem): VisualMetadata {
   const palette = palettes[hashSeed(`${poem.date}:poem-visual`) % palettes.length];
@@ -61,13 +61,13 @@ export function createDreamVisual(dream: DreamRecord): VisualMetadata {
     title: dream.title,
     generated_at: new Date().toISOString(),
     visual_prompt: [
-      "Rüyanın anlatısını oku. Gerçekleşen en belirgin dönüşümü, karşılaşmayı veya duyusal olayı görüntünün merkezine al. Neyin neye dönüştüğünü, kaydığını, göründüğünü veya kaybolduğunu bu rüyadan seç. Rüyanın kendi mekânı ve mantığı kompozisyonu belirlesin.",
+      "Rüyayı içinden oku. Rüya sürerken hissedilen şeyle uyanınca geriye kalan his arasındaki farkı bul. Bu ikisinin ilişkisini renk katmanlarının geçirgenliği, birbirine değmesi veya aralarındaki mesafeyle kur. Yüzeyin neresinin belirgin kalacağına bu rüyadan karar ver.",
       `Uyanırken kalan his: ${dream.mood_after}`,
-      "Aşağıdaki yayımlanmış rüya görsel yorumun kaynağıdır. Görüntüde yazı kullanma.",
+      "Anlatıyı yalnızca duygusunu anlamak için oku. Rüyadaki kişileri, olayları ve mekânı resmetme.",
       visualSourceText(dream.dream_text)
     ].join("\n\n"),
     negative_prompt: negativePrompt,
-    alt_text: `${dream.title} rüyasındaki bir anın airbrush yorumu.`,
+    alt_text: `${dream.title} rüyasından uyanırken kalan hissin soyut airbrush yorumu.`,
     image_path: null,
     provider: "metadata-fallback",
     model: null,

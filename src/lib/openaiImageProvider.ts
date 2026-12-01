@@ -35,7 +35,7 @@ const FINAL_HEIGHT = 960;
 const DEFAULT_VALIDATION_ATTEMPTS = 1;
 
 const sharedStyle =
-  "Soft airbrushed pigment, broad color transitions, narrow halos and low spatial detail. Let the source determine the palette, framing, number of forms and their relationship. Keep a readable silhouette or gesture. Fine grain is applied after rendering.";
+  "Paint a nonfigurative image using soft airbrushed pigment on a flat picture plane. Work with overlapping fields of color, a few soft edges and open space. Give the composition one perceptible change in pressure, distance, opacity or rhythm that belongs to this particular text. Choose its colors from that feeling. Fine grain is applied after rendering.";
 function imageFormat(value: string | undefined): ImageFormat {
   return value === "png" || value === "jpeg" ? value : "webp";
 }
@@ -61,7 +61,7 @@ function promptFor(visual: VisualMetadata): string {
   return [
     visual.visual_prompt,
     sharedStyle,
-    "Make a single opaque, edge-to-edge 4:5 still. Render the experience visually. Leave all source text, letters and captions outside the image.",
+    "Make a single opaque, edge-to-edge 4:5 color-field painting. Keep every mark abstract. No faces, figures, recognizable objects, depicted locations, narrative scenes or lettering.",
     `Avoid: ${visual.negative_prompt}.`
   ].join("\n\n");
 }

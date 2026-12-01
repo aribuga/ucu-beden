@@ -268,7 +268,7 @@ Next phase ideas:
 
 Poem and dream visuals use separate prompt rules and a `4:5` portrait aspect ratio. With `OPENAI_API_KEY`, the Image API generates a native 4:5 portrait and `sharp` softens its contours and adds fine grain to the final `768x960` image. Files are stored under `public/generated/visuals/`; metadata under `data/visuals/` records the public `image_path`, provider, model, API size, final size, quality, format, prompt hash, fallback state, and any short error.
 
-Poem visuals interpret an image and emotional shift in the published poem. Dream visuals depict a moment or transformation in the dream narrative. Both use the same soft airbrush treatment.
+Poem visuals follow the rhythm and emotional shift of the published poem. Dream visuals take their direction from the feeling that lingers on waking. Both use soft, nonfigurative airbrush compositions built from color, space and movement.
 
 The default model is `gpt-image-2.6-flare`, quality is `low`, and format is `webp`. These can be changed with the image environment variables above. If the key is missing or the API fails, poem and dream generation continue and the existing deterministic lo-fi metadata fallback remains visible.
 

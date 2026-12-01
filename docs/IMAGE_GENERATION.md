@@ -19,7 +19,7 @@ The default API request and final WebP are both 768×960. Sharp softens the imag
 
 Poem and dream image prompts are built separately from text-generation prompts.
 
-Poem images use the published poem itself. The image request asks for a visual interpretation of a specific image and emotional turn in the poem. Dream images use the published dream narrative and its waking feeling to depict an event, encounter or transformation from that dream. Both use the same airbrush surface. Each text determines its own framing and colors. All lettering stays outside the image.
+A poem supplies rhythm and an emotional change between its opening and ending. A dream supplies the relationship between the feeling within the dream and the feeling on waking. The image model reads the published text and expresses that relationship through spacing, color, opacity and overlapping pigment in a nonfigurative airbrush painting. Faces, recognizable objects, scenes and lettering are excluded from the image request.
 
 ## Files And Metadata
 

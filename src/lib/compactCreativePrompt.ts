@@ -327,8 +327,8 @@ export function visualSourceText(value: string): string {
 
 export function buildCompactPoemVisualPrompt(poem: DailyPoem): string {
   return [
-    "Şiiri oku. Hissin değiştiği anı bul ve o ana şiirdeki bir imgeyle görsel biçim ver. İki dize arasında gerilim varsa kompozisyonda hissedilsin. Renk, açıklık, mesafe ve hareket bu şiirden doğsun.",
-    "Aşağıdaki yayımlanmış şiir yalnızca görsel yorumun kaynağıdır. Görüntüde yazı kullanma.",
+    "Şiiri içinden oku. İlk dizeden son nefese kadar hissin nerede değiştiğini bul. Bu değişimi renk alanları arasındaki tek bir ilişkiyle anlat. Dizelerin ritmi, boşluğun nerede daraldığını, genişlediğini veya duraksadığını belirlesin.",
+    "Şiiri yalnızca duygusunu ve ritmini anlamak için oku. Metinde adı geçen kişileri, nesneleri ve yerleri çizme.",
     visualSourceText(poem.poem_text)
   ].join("\n\n");
 }

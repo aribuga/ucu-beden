@@ -37,10 +37,12 @@ try {
     assert.equal(requests.length, count + 1);
     const { prompt, ...settings } = requests[count];
     assert.deepEqual(settings, { model: "gpt-image-2.6-flare", n: 1, size: "768x960", quality: "low", output_format: "png" });
-    assert.match(String(prompt), /airbrushed pigment/);
+    assert.match(String(prompt), /nonfigurative image using soft airbrushed pigment/);
+    assert.match(String(prompt), /No faces, figures, recognizable objects, depicted locations, narrative scenes/);
+    assert.match(String(prompt), visual.type === "poem" ? /Dizelerin ritmi/ : /uyanınca geriye kalan his/);
     const source = visual.type === "poem" ? poem.poem_text : dream.dream_text;
-    assert.ok(String(prompt).includes(source.trim()), "The image request must include the work being illustrated");
-    assert.doesNotMatch(String(prompt), /Günlük görsel brief|misplaced domestic object/i);
+    assert.ok(String(prompt).includes(source.trim()), "The image request must include the work whose feeling is being interpreted");
+    assert.doesNotMatch(String(prompt), /Günlük görsel brief|misplaced domestic object|readable silhouette|duyusal olayı görüntünün merkezine al/i);
     assert.equal(await visualImageIsUsable(ready), true);
     const meta = await sharp(path.join(dir, "public", ready.image_path!)).metadata();
     assert.deepEqual([meta.format, meta.width, meta.height], ["webp", 768, 960]);
