@@ -19,10 +19,10 @@ Copy `.env.example` to `.env.local` if you want live services.
 ```txt
 OPENAI_API_KEY=
 OPENAI_MODEL=
-OPENAI_IMAGE_MODEL=gpt-image-1
-OPENAI_IMAGE_SIZE=1024x1280
+OPENAI_IMAGE_MODEL=gpt-image-2.6-flare
+OPENAI_IMAGE_SIZE=768x960
 OPENAI_IMAGE_QUALITY=low
-OPENAI_IMAGE_FORMAT=png
+OPENAI_IMAGE_FORMAT=webp
 OPENAI_IMAGE_DELAY_MS=1200
 NEWS_API_KEY=
 WEATHER_API_KEY=
@@ -266,11 +266,11 @@ Next phase ideas:
 
 ## Visual Generation
 
-Poem and dream visuals use separate prompt rules and a `4:5` portrait aspect ratio. With `OPENAI_API_KEY`, the Image API generates the nearest supported portrait size and `sharp` crops it to a final `1024x1280` image. Files are stored under `public/generated/visuals/`; metadata under `data/visuals/` records the public `image_path`, provider, model, API size, final size, quality, format, prompt hash, fallback state, and any short error.
+Poem and dream visuals use separate prompt rules and a `4:5` portrait aspect ratio. With `OPENAI_API_KEY`, the Image API generates a native 4:5 portrait and `sharp` softens its contours and adds fine grain to the final `768x960` image. Files are stored under `public/generated/visuals/`; metadata under `data/visuals/` records the public `image_path`, provider, model, API size, final size, quality, format, prompt hash, fallback state, and any short error.
 
-Poem visual prompts are intentionally abstract. They visualize emotional climate, memory pressure, rhythm, attention shifts, and associative residue instead of literally illustrating room, couch, bed, table, window, street, park, or walk details from the poem.
+Poem visuals follow the rhythm and emotional shift of the published poem. Dream visuals take their direction from the feeling that lingers on waking. Both use the approved visual reference for soft airbrush texture and 4:5 framing. Each work supplies its own motif and palette.
 
-The default model is `gpt-image-1`, quality is `low`, and format is `png`. These can be changed with the image environment variables above. If the key is missing or the API fails, poem and dream generation continue and the existing deterministic lo-fi metadata fallback remains visible.
+The default model is `gpt-image-2.6-flare`, quality is `low`, and format is `webp`. These can be changed with the image environment variables above. If the key is missing or the API fails, poem and dream generation continue and the existing deterministic lo-fi metadata fallback remains visible.
 
 Generate missing historical metadata and images sequentially:
 
@@ -279,10 +279,10 @@ npm run backfill:visuals
 npm run backfill:visuals -- --from=2026-06-01
 npm run backfill:visuals -- --from=2026-06-01 --to=2026-06-11
 npm run backfill:visuals -- --images-only
-npm run backfill:visuals -- --force --limit=2 --delay-ms=2000
+npm run backfill:visuals -- --dry-run --limit=2
 ```
 
-Default backfill preserves existing real images. `--force` regenerates them, `--images-only` does not create missing metadata, `--from` limits dates, `--limit` caps API attempts, and `--delay-ms` controls the pause between attempts. Use a limit for cost-sensitive tests.
+Backfill preserves existing usable images. Use `--dry-run` to preview selected records, `--images-only` to require existing metadata, `--from` and `--to` to limit dates, and `--limit` to cap the number of records attempted. Use a limit for cost-sensitive tests.
 
 ## Yearly Reports
 

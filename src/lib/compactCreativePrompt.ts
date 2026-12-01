@@ -13,8 +13,7 @@ import type {
   RepetitionPressure,
   SourceDigestRecord,
   SurfaceValidationReport,
-  UcuBedenState,
-  VisualBrief
+  UcuBedenState
 } from "./types";
 
 export type CompactRetryHint = {
@@ -69,12 +68,6 @@ const sourceCueStopTerms = new Set(
       "cümle hareketi dikkat bakışı hafifçe değiştirsin çalışsın kayabilsin arka planda kalsın",
       "safe terms influence category source provider items weights mood"
     ].join(" ")
-  )
-);
-
-const visualSurfaceStopTerms = new Set(
-  tokenize(
-    "şiir rüya hafıza dikkat ritim basınç kavramsal estetik çağrışım genel soyut atmosfer görev subject content anchor visual"
   )
 );
 
@@ -322,62 +315,20 @@ export function buildOrganicFallbackTitle(input: GenerationContextPacketInput, t
   return seededMany(options.length > 0 ? options : [first, second].filter(Boolean), seed, 1)[0] ?? "adsız tortu";
 }
 
-function visualCueValue(value: string): string {
-  if (!value || technicalFragment.test(value) || analyzeGeneratedLanguage(value).severe) return "";
-  const terms = distinct(
-    tokenize(value)
-      .filter((term) => term.length >= 4)
-      .filter((term) => !visualSurfaceStopTerms.has(term) && !avoidStopTerms.has(term) && !sourceCueStopTerms.has(term))
-      .filter((term) => !analyzeGeneratedLanguage(term).severe)
-  );
-  return terms.slice(0, 6).join(", ");
+// Preserve the opening, turn and ending of unusually long published pieces.
+export function visualSourceText(value: string): string {
+  const text = value.trim();
+  const words = text.split(/\s+/u);
+  if (words.length <= 320) return text;
+  const middle = Math.floor(words.length / 2);
+  return [words.slice(0, 120), words.slice(middle - 40, middle + 40), words.slice(-120)]
+    .map(section => section.join(" ")).join("\n…\n");
 }
 
-function visualCueList(values: string[], limit: number): string[] {
-  return distinct(values.map(visualCueValue).filter(Boolean)).slice(0, limit);
-}
-
-export function buildCompactPoemVisualPrompt(poem: DailyPoem, visualBrief?: VisualBrief | null): string {
-  const moods = dominantMood(poem.mood, 3).join(", ");
-  const memoryEffects = visualCueList(poem.memory_selection?.memory_prompt_fragments ?? poem.memory_fragments, 3);
-  const sourceEffectsForImage = visualCueList(
-    poem.influences.filter((value) => /estetik|ritim|dikkat|cümle|imge|ton/iu.test(value)),
-    3
-  );
-  const briefLines = visualBrief
-    ? [
-        "Günlük görsel brief: asıl içerik omurgası budur; aşağıdaki açıklamaları, başlıkları ve kelimeleri görselde yazı olarak üretme.",
-        `Görsel subject: ${visualBrief.visual_subject}.`,
-        `İçerik dayanağı: ${visualBrief.content_anchor}.`,
-        `Kompozisyon mantığı: ${visualBrief.composition_logic}.`,
-        `Malzeme mantığı: ${visualBrief.material_logic}.`,
-        `Hareket veya gerilim: ${visualBrief.movement_or_tension}.`,
-        `Bugüne bağ: ${visualBrief.why_today}.`,
-        visualBrief.avoid_repeating.length > 0 ? `Son günlerden tekrar etme: ${visualBrief.avoid_repeating.join(" / ")}.` : ""
-      ]
-    : [
-        "Bugünün şiirinden, mood cümlesinden, hafıza ve kaynak izlerinden tek bir içerik dayanağı çıkar; genel soyut atmosferle yetinme."
-      ];
-  const contextLines = visualBrief
-    ? [
-        `Mood yalnızca renk basıncı ve hareket gerilimini ayarlasın: ${moods}.`,
-        memoryEffects.length > 0 ? `Brief'i gölgelemeyen küçük yüzey notları: ${memoryEffects.join(" / ")}.` : "",
-        sourceEffectsForImage.length > 0 ? `Kaynak etkileri yalnızca doku ve ritim ayrıntısı olarak kalsın: ${sourceEffectsForImage.join(" / ")}.` : ""
-      ]
-    : [
-        `Duygusal iklim: ${moods}; ${truncateWords(poem.mood_sentence, 18)}.`,
-        memoryEffects.length > 0 ? `Yüzeye çıkmayan hafıza etkileri: ${memoryEffects.join(" / ")}.` : "",
-        sourceEffectsForImage.length > 0 ? `Kaynaklardan kalan estetik, ritim ve dikkat etkisi: ${sourceEffectsForImage.join(" / ")}.` : ""
-      ];
+export function buildCompactPoemVisualPrompt(poem: DailyPoem): string {
   return [
-    "4:5 portrait aspect ratio.",
-    "Soyut UCU BEDEN şiir görseli; şiiri literal olarak illüstre etme.",
-    "Şiirin başlığını veya herhangi bir kelimeyi görsele yazma; yazısız, harfsiz, tipografisiz, logosuz ve filigransız kalmalı.",
-    ...briefLines,
-    ...contextLines,
-    "Oda, koltuk, yatak, masa, pencere, halı, sokak, park, ekran ve apartman gibi ev/yer/yürüyüş izleri bugünkü veriden geliyorsa doğrudan sahne veya tanınır nesne olarak değil; iz, kalıntı, deformasyon, gölge, yüzey, leke, kırık form veya iç doku olarak dönüştür.",
-    "Gövde kelimesi geçiyorsa insan figürü veya beden konturu üretme; bunu yüzey ağırlığı, kütle baskısı, nesne hacmi veya deforme olmuş ev içi yüzey gibi yorumla.",
-    "Boş düz gradient yapma; çerçeveyi organik soyut formlar, katmanlı renk kütleleri, gölgeli dokular, bulanık yüzey izleri, deforme olmuş nesne kalıntıları, katmanlı lekeler ve lo-fi yüzey gürültüsüyle doldur.",
-    "Atmosferik, soyut, yumuşak, lo-fi; okunur duygu, belirgin görsel hareket, az literal detay."
-  ].filter(Boolean).join(" ");
+    "Şiiri içinden oku. İlk dizeden son nefese kadar hissin nerede değiştiğini bul. Bu değişimi renk alanları arasındaki tek bir ilişkiyle anlat. Dizelerin ritmi, boşluğun nerede daraldığını, genişlediğini veya duraksadığını belirlesin.",
+    "Şiirin hissini taşıyabilecek tek bir biçim seç. Bir ucunu seçilir bırak, öbürünü boyanın içinde erit.",
+    visualSourceText(poem.poem_text)
+  ].join("\n\n");
 }

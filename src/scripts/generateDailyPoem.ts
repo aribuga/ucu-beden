@@ -56,13 +56,14 @@ async function main(): Promise<void> {
       } else {
         console.log(JSON.stringify({ stage: "daily_life", status: "skipped", reason: "already exists", date }));
       }
+      if (existingPoem.generation?.provider === "mock") return;
       const visualPath = `${storagePaths.visuals}/${date}-poem.json`;
       const storedVisual = await readJsonFile<VisualMetadata | null>(visualPath, null);
       const storedPreparedVisual = storedVisual ? await reconcileVisualImagePath(storedVisual) : null;
       const visual = storedPreparedVisual?.hadUsableImage
         ? storedPreparedVisual.visual
         : await (async () => {
-            const refreshedVisual = await createPoemVisual(existingPoem);
+            const refreshedVisual = createPoemVisual(existingPoem);
             const preparedVisual = await reconcileVisualImagePath(
               storedVisual
                 ? {
@@ -160,8 +161,8 @@ async function main(): Promise<void> {
       language_retry_count: poem.generation.language_retry_count
     })
   );
-  const preparedVisual = await reconcileVisualImagePath(await createPoemVisual(poem));
-  const visual = preparedVisual.hadUsableImage && !args.force
+  const preparedVisual = await reconcileVisualImagePath(createPoemVisual(poem));
+  const visual = poem.generation.provider === "mock" || (preparedVisual.hadUsableImage && !args.force)
     ? preparedVisual.visual
     : await generateVisualImage(preparedVisual.visual, { force: args.force });
   await writeJsonFile(`${storagePaths.visuals}/${date}-poem.json`, visual);

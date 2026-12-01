@@ -4,18 +4,18 @@
   "aspect_ratio": "4:5",
   "source_id": "2026-11-18",
   "title": "şaka tortusu",
-  "generated_at": "2026-11-18T14:31:00.907Z",
-  "visual_prompt": "4:5 portrait aspect ratio; UCU BEDEN dream recorder residue; broken symbolic traces of açıklama, kırık cümleler, politika, yorgunluk, şaka; unstable subconscious composition, fragmentary airbrush haze, low quality old digital wallpaper, soft blur, chromatic bleeding, scan noise, emotionally correct but logically impossible; no writing, no letters, no readable marks; keep the frame filled with abstract non-text forms and tactile visual noise",
-  "negative_prompt": "ultra sharp commercial illustration, clean corporate design, stock photo, sterile SaaS UI, glossy modern AI art, detailed 3D render, photorealism, literal scene, literal room scene, recognizable couch, recognizable bed, literal table, literal window, literal carpet, literal street scene, literal park scene, apartment interior scene, human silhouette, person silhouette, standing figure, face, portrait, humanoid figure, body outline, text, typography, letters, words, captions, subtitles, handwriting, signage, labels, logos, watermarks, blank image, empty gradient, plain background, featureless image, smooth gradient only, empty color field",
-  "alt_text": "şaka tortusu rüyasından açıklama, kırık cümleler, politika taşıyan bulanık kayıt.",
-  "image_path": null,
-  "provider": "metadata-fallback",
-  "model": "gpt-image-1",
-  "size": "1024x1280",
+  "generated_at": "2026-12-01T07:47:58.814Z",
+  "visual_prompt": "Rüyayı içinden oku. Rüya sürerken hissedilen şeyle uyanınca geriye kalan his arasındaki farkı bul. Bu ikisinin ilişkisini renk katmanlarının geçirgenliği, birbirine değmesi veya aralarındaki mesafeyle kur. Yüzeyin neresinin belirgin kalacağına bu rüyadan karar ver.\n\nUyanırken kalan his: hafif yorgun, düşünceli ve karmaşık duygularla dolu\n\nUyanınca yarım hatırlanan bir biçim seç. Rüyanın hissi bu izin belirip dağılmasıyla okunsun.\n\nÇiçeği anımsamadan kokusu dolaşıyor rüyada; kırık cümleler birer yankı gibi boğuk, şaka ve açıklama arasında sarkıyor. Hafıza, günün açıklama arzusunu kırıntılarla getirirken, politik gürültünün gölgesinde sanata doğru kıvrılarak, unutulmuş bir şiirin izlerine dokunuyor. Yorgunluğun ve şefkatin kırık nazarında, dalgın karmaşalar içinde, ne tam şaka ne tam açıklama; sözcükler hafifçe kırılmış, kaynak şiirin yüzeyini anımsatır halde duruyor.\n\nDirection for this work: A pale lilac spiral of scent almost touches a warm brown crumb suspended near the bottom of a soft peach fog. A broken curl repeats farther back. No bouquet.",
+  "negative_prompt": "faces, human figures, portraits, silhouettes of people, literal room scenes, photographic lighting, clean vector gradients, crisp outlines, glossy 3D, typography, logos, watermarks",
+  "alt_text": "şaka tortusu rüyasından uyanırken kalan hissin soyut airbrush yorumu.",
+  "image_path": "/generated/visuals/2026-11-18-dream.webp",
+  "provider": "openai",
+  "model": "gpt-image-2.6-flare",
+  "size": "768x960",
   "quality": "low",
-  "output_format": "png",
-  "fallback": true,
-  "error": "The model 'gpt-image-1' does not exist.",
+  "output_format": "webp",
+  "fallback": false,
+  "error": null,
   "style_tags": [
     "airbrush",
     "soft blur",
@@ -23,8 +23,7 @@
     "dreamy haze",
     "grainy texture",
     "color bleeding",
-    "scan noise",
-    "compression artifacts",
+    "dream still",
     "old digital wallpaper",
     "fragmentary",
     "subconscious"
@@ -35,7 +34,19 @@
     "#483d78"
   ],
   "fallback_seed": 1390203762,
-  "image_status": "failed",
-  "api_size": "1024x1536",
-  "prompt_hash": "e49dfbcd04752a4bf9b9f69b314e9ffec0bd0fb5ebbdcd540ba340c2cde4d1ae"
+  "api_size": "768x960",
+  "prompt_hash": "e5a15dec008e213f3772715ddb4ea1dfb38d9eb11cb3461eed199fa5c52f6b91",
+  "image_status": "ready",
+  "finishing": {
+    "crop": {
+      "left": 146,
+      "top": 434,
+      "width": 476,
+      "height": 381
+    },
+    "rotation": 90,
+    "cool_hue_shift": 15,
+    "warm_hue_shift": 1,
+    "saturation": 0.82
+  }
 }
