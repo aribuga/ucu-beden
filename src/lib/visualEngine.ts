@@ -61,9 +61,9 @@ export function createDreamVisual(dream: DreamRecord): VisualMetadata {
     title: dream.title,
     generated_at: new Date().toISOString(),
     visual_prompt: [
-      "Rüyayı içinden oku. Rüya sürerken hissedilen şeyle uyanınca geriye kalan his arasındaki farkı bul. Bu ikisinin ilişkisini renk katmanlarının geçirgenliği, birbirine değmesi veya aralarındaki mesafeyle kur. Yüzeyin neresinin belirgin kalacağına bu rüyadan karar ver.",
+      "Rüyayı içinden oku. Rüya sürerken hissedilen şeyle uyanınca geriye kalan his arasındaki farkı bul. Kadrajın hareketi ve görsel ağırlığı bu ilişkiden doğsun.",
       `Uyanırken kalan his: ${dream.mood_after}`,
-      "Uyanınca yarım hatırlanan bir biçim seç. Rüyanın hissi bu izin belirip dağılmasıyla okunsun.",
+      "Görselin çıkış noktasını bu rüyadan uyanınca akılda kalacak bir ayrıntıdan al.",
       visualSourceText(dream.dream_text)
     ].join("\n\n"),
     negative_prompt: negativePrompt,

@@ -327,8 +327,8 @@ export function visualSourceText(value: string): string {
 
 export function buildCompactPoemVisualPrompt(poem: DailyPoem): string {
   return [
-    "Şiiri içinden oku. İlk dizeden son nefese kadar hissin nerede değiştiğini bul. Bu değişimi renk alanları arasındaki tek bir ilişkiyle anlat. Dizelerin ritmi, boşluğun nerede daraldığını, genişlediğini veya duraksadığını belirlesin.",
-    "Şiirin hissini taşıyabilecek tek bir biçim seç. Bir ucunu seçilir bırak, öbürünü boyanın içinde erit.",
+    "Şiiri içinden oku. İlk dizeden son nefese kadar hissin nerede değiştiğini bul. Dizelerin ritmi ve aralarındaki gerilim kompozisyona yön versin.",
+    "Görselin çıkış noktasını bu şiirde o duyguyu taşıyan bir ayrıntıdan al.",
     visualSourceText(poem.poem_text)
   ].join("\n\n");
 }

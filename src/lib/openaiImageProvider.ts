@@ -29,14 +29,14 @@ type OpenAIImageResponse = {
   error?: { message?: string };
 };
 
-const API_URL = "https://api.openai.com/v1/images/edits";
-const STYLE_REFERENCE = "data/settings/airbrush-reference.webp";
+const API_URL = "https://api.openai.com/v1/images/generations";
 const FINAL_WIDTH = 768;
 const FINAL_HEIGHT = 960;
 const DEFAULT_VALIDATION_ATTEMPTS = 1;
 
 const sharedStyle =
-  "The attached pigment swatch is a close crop from an approved painting. Use its grain and soft bleeding edge as a surface reference. Start a fresh composition from the text. Make an original, half-remembered dream still: soft airbrushed pigment, imperfect bleeding edges, visible fine grain and low spatial detail. Choose one partly recognizable shape suggested by this particular work. Translate its emotional turn into depth, scale, or disappearance. Invent a fresh palette, motif and composition for this work. Use a horizon only when distance is integral to this work.";
+  "Dikey 4:5 kadrajda rüyamsı bir airbrush resmi yap. Pigment kâğıda ince katlar hâlinde püskürtülmüş gibi dursun. Bazı kenarlar hafifçe seçilsin, bazıları komşu rengin içinde erisin. En yumuşak renk geçişlerinde bile kâğıdın ince greni görünsün. Renkleri, ışığı ve kadrajdaki boşluğu metnin ritmine ve bıraktığı hisse göre seç.";
+
 function imageFormat(value: string | undefined): ImageFormat {
   return value === "png" || value === "jpeg" ? value : "webp";
 }
@@ -62,7 +62,6 @@ function promptFor(visual: VisualMetadata): string {
   return [
     visual.visual_prompt,
     sharedStyle,
-    "Compose a single opaque, edge-to-edge 4:5 portrait still. Let one motif almost come into focus. No faces, human figures, photographic rooms, illustrative story scenes, lettering, borders or device.",
     `Avoid: ${visual.negative_prompt}.`
   ].join("\n\n");
 }
@@ -127,21 +126,23 @@ async function requestImage(args: {
   size: OpenAIImageSize;
   quality: ImageQuality;
 }): Promise<Buffer> {
-  const reference = await fs.readFile(resolvePath(STYLE_REFERENCE));
-  const form = new FormData();
-  form.set("image", new Blob([new Uint8Array(reference)], { type: "image/webp" }), "style-reference.webp");
-  form.set("model", args.model);
-  form.set("prompt", args.prompt);
-  form.set("n", "1");
-  form.set("size", args.size);
-  form.set("quality", args.quality);
-  form.set("output_format", "png");
+  const payload = JSON.stringify({
+    model: args.model,
+    prompt: args.prompt,
+    n: 1,
+    size: args.size,
+    quality: args.quality,
+    output_format: "png"
+  });
 
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const response = await fetch(API_URL, {
       method: "POST",
-      headers: { Authorization: `Bearer ${args.apiKey}` },
-      body: form
+      headers: {
+        Authorization: `Bearer ${args.apiKey}`,
+        "Content-Type": "application/json"
+      },
+      body: payload
     });
     const body = (await response.json()) as OpenAIImageResponse;
     const encoded = body.data?.[0]?.b64_json;
