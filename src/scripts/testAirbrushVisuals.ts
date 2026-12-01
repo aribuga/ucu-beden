@@ -22,12 +22,24 @@ try {
   const dream: DreamRecord = JSON.parse(await fs.readFile(path.join(repo, "data/dreams", date + ".json"), "utf8"));
   for (const key of Object.keys(process.env)) if (key.startsWith("OPENAI_IMAGE_")) delete process.env[key];
   process.env.OPENAI_API_KEY = testEnv.OPENAI_API_KEY;
+  const settingsDir = path.join(dir, "data/settings");
+  await fs.mkdir(settingsDir, { recursive: true });
+  const reference = await fs.readFile(path.join(repo, "data/settings/airbrush-reference.webp"));
+  await fs.writeFile(path.join(settingsDir, "airbrush-reference.webp"), reference);
   const png = await sharp(sample).png().toBuffer();
   const requests: Record<string, unknown>[] = [];
   let reply = () => Response.json({ data: [{ b64_json: png.toString("base64") }] });
   globalThis.fetch = async (url, init) => {
-    assert.equal(String(url), "https://api.openai.com/v1/images/generations");
-    requests.push(JSON.parse(String(init?.body)));
+    assert.equal(String(url), "https://api.openai.com/v1/images/edits");
+    const form = init?.body;
+    assert.ok(form instanceof FormData);
+    const image = form.get("image");
+    assert.ok(image instanceof Blob);
+    assert.equal(image.type, "image/webp");
+    assert.deepEqual(Buffer.from(await image.arrayBuffer()), reference);
+    const fields = Object.fromEntries(form.entries());
+    delete fields.image;
+    requests.push(fields);
     return reply();
   };
   for (const visual of [createPoemVisual(poem), createDreamVisual(dream)]) {
@@ -36,10 +48,12 @@ try {
     assert.equal(ready.error, null);
     assert.equal(requests.length, count + 1);
     const { prompt, ...settings } = requests[count];
-    assert.deepEqual(settings, { model: "gpt-image-2.6-flare", n: 1, size: "768x960", quality: "low", output_format: "png" });
-    assert.match(String(prompt), /nonfigurative image using soft airbrushed pigment/);
-    assert.match(String(prompt), /No faces, figures, recognizable objects, depicted locations, narrative scenes/);
+    assert.deepEqual(settings, { model: "gpt-image-2.6-flare", n: "1", size: "768x960", quality: "low", output_format: "png" });
+    assert.match(String(prompt), /soft airbrushed pigment/);
+    assert.match(String(prompt), /No faces, human figures, photographic rooms/);
     assert.match(String(prompt), visual.type === "poem" ? /Dizelerin ritmi/ : /uyanınca geriye kalan his/);
+    assert.match(String(prompt), /attached pigment swatch is a close crop from an approved painting/);
+    assert.match(String(prompt), /4:5 portrait/);
     const source = visual.type === "poem" ? poem.poem_text : dream.dream_text;
     assert.ok(String(prompt).includes(source.trim()), "The image request must include the work whose feeling is being interpreted");
     assert.doesNotMatch(String(prompt), /Günlük görsel brief|misplaced domestic object|readable silhouette|duyusal olayı görüntünün merkezine al/i);

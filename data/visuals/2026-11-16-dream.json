@@ -4,18 +4,18 @@
   "aspect_ratio": "4:5",
   "source_id": "2026-11-16",
   "title": "dalgın kayması",
-  "generated_at": "2026-11-16T13:57:47.294Z",
-  "visual_prompt": "4:5 portrait aspect ratio; UCU BEDEN dream recorder residue; broken symbolic traces of sarkazm, dalgalanan hafıza, gizli açıklama, kırık kelimeler, bastırılmış kalıntılar; unstable subconscious composition, fragmentary airbrush haze, low quality old digital wallpaper, soft blur, chromatic bleeding, scan noise, emotionally correct but logically impossible; no writing, no letters, no readable marks; keep the frame filled with abstract non-text forms and tactile visual noise",
-  "negative_prompt": "ultra sharp commercial illustration, clean corporate design, stock photo, sterile SaaS UI, glossy modern AI art, detailed 3D render, photorealism, literal scene, literal room scene, recognizable couch, recognizable bed, literal table, literal window, literal carpet, literal street scene, literal park scene, apartment interior scene, human silhouette, person silhouette, standing figure, face, portrait, humanoid figure, body outline, text, typography, letters, words, captions, subtitles, handwriting, signage, labels, logos, watermarks, blank image, empty gradient, plain background, featureless image, smooth gradient only, empty color field",
-  "alt_text": "dalgın kayması rüyasından sarkazm, dalgalanan hafıza, gizli açıklama taşıyan bulanık kayıt.",
-  "image_path": null,
-  "provider": "metadata-fallback",
-  "model": "gpt-image-1",
-  "size": "1024x1280",
+  "generated_at": "2026-12-01T07:47:53.130Z",
+  "visual_prompt": "Rüyayı içinden oku. Rüya sürerken hissedilen şeyle uyanınca geriye kalan his arasındaki farkı bul. Bu ikisinin ilişkisini renk katmanlarının geçirgenliği, birbirine değmesi veya aralarındaki mesafeyle kur. Yüzeyin neresinin belirgin kalacağına bu rüyadan karar ver.\n\nUyanırken kalan his: hafifçe dalgın, içten ve düşünceli\n\nUyanınca yarım hatırlanan bir biçim seç. Rüyanın hissi bu izin belirip dağılmasıyla okunsun.\n\nSesler birbirine karıştı; kelimeler usulca geriye çekilirken, sarkastik bir melodi gizemli bir boşlukta duyuldu. Hafifçe yamulan hatıralar, bastırılmış arzuların gölgesinde tanımlanamayan bir şaka gibi kaydı. Açıklamalar kıvrılıp yeniden şekillendi; gündelik gerçeklik bir masalın incelikle örülmüş perdeleri ardında gizlendi. Dalgın bir dikkat eşlik etti tüm bu sessiz dönüşüme; kalıntılar zarifçe süzüldü, kendi romantikliğini fark eden bir özle. Sırlar, tanıdık ve uzaklaştıkça hafifçe eriyen tonlarla yankılanmadan dolandı gecede.\n\nDirection for this work: Translucent chartreuse and mauve ribbons of sound fold once, trail past one another and almost disappear into a charcoal-blue hollow. A tune losing its explanation.",
+  "negative_prompt": "faces, human figures, portraits, silhouettes of people, literal room scenes, photographic lighting, clean vector gradients, crisp outlines, glossy 3D, typography, logos, watermarks",
+  "alt_text": "dalgın kayması rüyasından uyanırken kalan hissin soyut airbrush yorumu.",
+  "image_path": "/generated/visuals/2026-11-16-dream.webp",
+  "provider": "openai",
+  "model": "gpt-image-2.6-flare",
+  "size": "768x960",
   "quality": "low",
-  "output_format": "png",
-  "fallback": true,
-  "error": "The model 'gpt-image-1' does not exist.",
+  "output_format": "webp",
+  "fallback": false,
+  "error": null,
   "style_tags": [
     "airbrush",
     "soft blur",
@@ -23,8 +23,7 @@
     "dreamy haze",
     "grainy texture",
     "color bleeding",
-    "scan noise",
-    "compression artifacts",
+    "dream still",
     "old digital wallpaper",
     "fragmentary",
     "subconscious"
@@ -35,7 +34,19 @@
     "#4b315f"
   ],
   "fallback_seed": 2754473924,
-  "image_status": "failed",
-  "api_size": "1024x1536",
-  "prompt_hash": "9e8bbfd7e3d22ba1630d92a8ffe1a8c380c2948b84bbf52df38907d68df9a707"
+  "api_size": "768x960",
+  "prompt_hash": "1069492840e9d3455cc740064280160b99c05ed15c6303489e2af050cb0e7601",
+  "image_status": "ready",
+  "finishing": {
+    "crop": {
+      "left": 77,
+      "top": 329,
+      "width": 522,
+      "height": 418
+    },
+    "rotation": 270,
+    "cool_hue_shift": -27,
+    "warm_hue_shift": 20,
+    "saturation": 0.77
+  }
 }
