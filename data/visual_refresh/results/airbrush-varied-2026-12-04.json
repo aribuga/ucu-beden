@@ -5562,6 +5562,97 @@
         "input_hash": "a988c52f5019cbb64b1b1f39e5bca942630e9248f7a67e17db080706719643aa"
       },
       "image_sha256": "a4ba4c562d6030a164b7bead133c66a35155ded2ff2e85fb949b314db140baad"
+    },
+    "2026-11-20-poem": {
+      "status": "complete",
+      "attempts": 1,
+      "source_hash": "7cdbeafe7635c1c927fc2ae7eeec1c092c2bca3913d3be83f50462148cc5f079",
+      "previous_image_path": "/generated/visuals/2026-11-20-poem.webp",
+      "error": null,
+      "visual": {
+        "date": "2026-11-20",
+        "type": "poem",
+        "aspect_ratio": "4:5",
+        "source_id": "2026-11-20",
+        "title": "gençlik sonrası atıyor",
+        "generated_at": "2026-12-04T14:42:02.507Z",
+        "visual_prompt": "MEDIUM — THIS GOVERNS THE ENTIRE IMAGE\nAn original painted airbrush illustration in a vertical 4:5 frame. Use a hand-sprayed paint technique: smooth swollen volume, luminous color and extremely fine pigment grain. The background is softly blended sprayed pigment too. Build rounded volume with continuous sprayed tonal transitions, without separated flat facets. Keep the spray micrograin subtle, visible on close inspection, while the smooth satin paint surface dominates. Let some contours dissolve through delicate overspray; retain a few firm overlaps and small crisp painted glints. A softly luminous edge may carry a second pigment color. Background and forms belong to one continuous airbrushed picture. Use plump, slightly asymmetrical invented shapes and compressed shallow space. Painted body fragments have artificial color and simplified anatomy. Preserve a little naivety. Keep colors clear and sensuous; express unease through shape and spacing. Render the subject as a softly modelled airbrush painting, never as a photograph, coarse pastel drawing or cut-paper craft. Avoid photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages.\n\nPAINT REFERENCE\nImage 1: Primary paint reference: closely follow its fine spray, smooth tonal modelling, soft contours, satin color and simplified shape language. Smooth swollen blue volume, very fine spray grain, soft tonal modelling and small crisp painted glints. Borrow the satin paint handling, not the soap or bubbles.\nRepaint the new subject below in this airbrush language. Borrow the technique, not the reference's objects, pose, layout, lettering or signature. Translate materials into smooth opaque, waxy or satin painted color. Deliver one continuous painting.\n\nWORK\nOne suspended moment, one main physical relationship. Let the rhythm appear in spacing and tension.\n\nPHYSICAL SCENE\nA thread spool rests small and off-center, its flanges casting soft shadows; a single thread end gently curls upward toward an indistinct dusk-like background.\n\nCOMPOSITION\nSmall off-center spool against broad, softly blended warm-cool color field.\n\nPALETTE\nDusky teal, muted coral, warm gray with soft glowing highlights.\n\nINNER TENSION\nA quiet tension between exhaustion and cautious hope, carrying muted warmth amid pervasive uncertainty.\nExpress this through the relation of painted shapes, never by adding a human facial expression or a familiar emotional symbol.\n\nEDITORIAL FORM AND FRAMING\nRequired primary noun: \"thread spool\". Make this the unmistakable main form, never a minor prop beside a generic mass. Keep its identifying geometry: Two distinct flanges around a narrow wound waist, with one short loose thread end. Framing: Keep the entire form small and off-center, occupying about a quarter of the frame against a broad uninterrupted color field. Preserve this silhouette and framing while translating the work's physical action into the painted medium above.",
+        "negative_prompt": "photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages",
+        "alt_text": "gençlik sonrası atıyor şiirinin duygusal iklimini ve hafıza basıncını taşıyan airbrush yorumu.",
+        "image_path": "/generated/visuals/refresh-airbrush-varied-2026-12-04/2026-11-20-poem.webp",
+        "provider": "openai",
+        "model": "gpt-image-2.6-flare",
+        "size": "768x960",
+        "quality": "low",
+        "output_format": "webp",
+        "fallback": false,
+        "error": null,
+        "visual_brief": null,
+        "visual_brief_generation": null,
+        "style_tags": [
+          "airbrush",
+          "painted soft volume",
+          "pigment grain",
+          "selective highlights",
+          "uncanny everyday objects",
+          "tactile airbrush"
+        ],
+        "fallback_palette": [
+          "#cf7ac8",
+          "#8dd3e7",
+          "#4b315f"
+        ],
+        "fallback_seed": 2670416349,
+        "api_size": "768x960",
+        "prompt_hash": "50f4e4705006303f4c155af8ac7605724208cee8c5614180d874763eb2f231ce",
+        "image_status": "ready",
+        "finishing": {
+          "crop": {
+            "left": 112,
+            "top": 53,
+            "width": 637,
+            "height": 797
+          },
+          "rotation": 0,
+          "cool_hue_shift": 0,
+          "warm_hue_shift": 0,
+          "saturation": 0.94
+        },
+        "visual_concept": {
+          "feeling": "A quiet tension between exhaustion and cautious hope, carrying muted warmth amid pervasive uncertainty.",
+          "anchor": "Thread spool with a loose thread end slightly lifted, symbolizing fragile connection and suspended motion.",
+          "scene": "A thread spool rests small and off-center, its flanges casting soft shadows; a single thread end gently curls upward toward an indistinct dusk-like background.",
+          "composition": "Small off-center spool against broad, softly blended warm-cool color field.",
+          "palette": "Dusky teal, muted coral, warm gray with soft glowing highlights.",
+          "version": "airbrush-concept-v5",
+          "source_hash": "7cdbeafe7635c1c927fc2ae7eeec1c092c2bca3913d3be83f50462148cc5f079",
+          "form_family": "thread_spool",
+          "composition_family": "small_offcenter"
+        },
+        "style_reference": {
+          "version": "airbrush-v4-spray-2026-12-04",
+          "status": "cache",
+          "references": [
+            {
+              "block_id": 53811027,
+              "source_url": "https://www.are.na/block/53811027",
+              "family": "soft_airbrush",
+              "role": "primary",
+              "note": "Smooth swollen blue volume, very fine spray grain, soft tonal modelling and small crisp painted glints. Borrow the satin paint handling, not the soap or bubbles.",
+              "sha256": "29feaeec5e0a05a22681ffb735621f5933778e123965298a62857981cd55dd7e"
+            }
+          ],
+          "warnings": [],
+          "selection_key": "8992e40faba316623f151300b0810af97ceb153d608f69a743569e2788e1ef13"
+        },
+        "last_attempt_error": null,
+        "feeling": {
+          "text": "A quiet tension between exhaustion and cautious hope, carrying muted warmth amid pervasive uncertainty.",
+          "source_hash": "7cdbeafe7635c1c927fc2ae7eeec1c092c2bca3913d3be83f50462148cc5f079"
+        },
+        "input_hash": "98d0b3df96aca14383c1003f3e094909c68ef6bd5937c51d045dee8c572b9a3f"
+      },
+      "image_sha256": "c0c3b75b8b0ce30d5ee5a8cfb9ed32ed24e1e2422861c8ad3a85576bbfdf9183"
     }
   }
 }
