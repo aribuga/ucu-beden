@@ -6068,6 +6068,85 @@
         "input_hash": "f093ad2169e467e952949b092fd5f2628c0b772bfbe2e5f6a3a30b71b798efdd"
       },
       "image_sha256": "662e455f843308358f5da094d2961fd4c456d3999f69106d006ae241fa4a58a0"
+    },
+    "2026-11-23-poem": {
+      "status": "complete",
+      "attempts": 1,
+      "source_hash": "b6f9d3cb7799419a71067d530f80269373b91d5f9881080b5de49629966d340f",
+      "previous_image_path": null,
+      "error": null,
+      "visual": {
+        "date": "2026-11-23",
+        "type": "poem",
+        "aspect_ratio": "4:5",
+        "source_id": "2026-11-23",
+        "title": "eksik artığı",
+        "generated_at": "2026-12-04T14:43:06.457Z",
+        "visual_prompt": "MEDIUM — THIS GOVERNS THE ENTIRE IMAGE\nAn original painted airbrush illustration in a vertical 4:5 frame. Use a hand-sprayed paint technique: smooth swollen volume, luminous color and extremely fine pigment grain. The background is softly blended sprayed pigment too. Build rounded volume with continuous sprayed tonal transitions, without separated flat facets. Keep the spray micrograin subtle, visible on close inspection, while the smooth satin paint surface dominates. Let some contours dissolve through delicate overspray; retain a few firm overlaps and small crisp painted glints. A softly luminous edge may carry a second pigment color. Background and forms belong to one continuous airbrushed picture. Use plump, slightly asymmetrical invented shapes and compressed shallow space. Painted body fragments have artificial color and simplified anatomy. Preserve a little naivety. Keep colors clear and sensuous; express unease through shape and spacing. Render the subject as a softly modelled airbrush painting, never as a photograph, coarse pastel drawing or cut-paper craft. Avoid photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages.\n\nPAINT REFERENCE\nImage 1: Primary paint reference: closely follow its fine spray, smooth tonal modelling, soft contours, satin color and simplified shape language. Simplified invented volumes, smooth blue sprayed tonal transitions and softly dissolving contours. Borrow the airbrush paint language, not the body or layout.\nRepaint the new subject below in this airbrush language. Borrow the technique, not the reference's objects, pose, layout, lettering or signature. Translate materials into smooth opaque, waxy or satin painted color. Deliver one continuous painting.\n\nWORK\nOne suspended moment, one main physical relationship. Let the rhythm appear in spacing and tension.\n\nPHYSICAL SCENE\nA single fork, its four tines slightly splayed, positioned small and off-center within a broad, softly blended field of color, appearing to lean subtly as if shifting balance, the handle extending diagonally with gentle curvature.\n\nCOMPOSITION\nOff-center small fork against broad, uninterrupted smooth color field, occupying quarter frame.\n\nPALETTE\nMuted teal, warm coral, deep graphite accents, soft satin finish.\n\nINNER TENSION\nA subtle shift of weight and balance, a brief yet impactful rhythm of movement within contained space.\nExpress this through the relation of painted shapes, never by adding a human facial expression or a familiar emotional symbol.\n\nEDITORIAL FORM AND FRAMING\nRequired primary noun: \"fork\". Make this the unmistakable main form, never a minor prop beside a generic mass. Keep its identifying geometry: A long-handled fork with three or four clearly separated tines; preserve the spaces between them. Framing: Keep the entire form small and off-center, occupying about a quarter of the frame against a broad uninterrupted color field. Preserve this silhouette and framing while translating the work's physical action into the painted medium above.",
+        "negative_prompt": "photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages",
+        "alt_text": "eksik artığı şiirinin duygusal iklimini ve hafıza basıncını taşıyan airbrush yorumu.",
+        "image_path": "/generated/visuals/refresh-airbrush-varied-2026-12-04/2026-11-23-poem.webp",
+        "provider": "openai",
+        "model": "gpt-image-2.6-flare",
+        "size": "768x960",
+        "quality": "low",
+        "output_format": "webp",
+        "fallback": false,
+        "error": null,
+        "visual_brief": null,
+        "visual_brief_generation": null,
+        "style_tags": [
+          "airbrush",
+          "painted soft volume",
+          "pigment grain",
+          "selective highlights",
+          "uncanny everyday objects",
+          "tactile airbrush"
+        ],
+        "fallback_palette": [
+          "#cf7ac8",
+          "#8dd3e7",
+          "#4b315f"
+        ],
+        "fallback_seed": 249773084,
+        "image_status": "ready",
+        "api_size": "768x960",
+        "prompt_hash": "25f5bf043534b59cd52230278d2b3c6b68e8e4485c53d77580143f6a70083f14",
+        "visual_concept": {
+          "feeling": "A subtle shift of weight and balance, a brief yet impactful rhythm of movement within contained space.",
+          "anchor": "The long-handled fork's tines pressing gently, pivoting with measured tension against ambient resistance.",
+          "scene": "A single fork, its four tines slightly splayed, positioned small and off-center within a broad, softly blended field of color, appearing to lean subtly as if shifting balance, the handle extending diagonally with gentle curvature.",
+          "composition": "Off-center small fork against broad, uninterrupted smooth color field, occupying quarter frame.",
+          "palette": "Muted teal, warm coral, deep graphite accents, soft satin finish.",
+          "version": "airbrush-concept-v5",
+          "source_hash": "b6f9d3cb7799419a71067d530f80269373b91d5f9881080b5de49629966d340f",
+          "form_family": "fork",
+          "composition_family": "small_offcenter"
+        },
+        "style_reference": {
+          "version": "airbrush-v4-spray-2026-12-04",
+          "status": "cache",
+          "references": [
+            {
+              "block_id": 53810987,
+              "source_url": "https://www.are.na/block/53810987",
+              "family": "soft_airbrush",
+              "role": "primary",
+              "note": "Simplified invented volumes, smooth blue sprayed tonal transitions and softly dissolving contours. Borrow the airbrush paint language, not the body or layout.",
+              "sha256": "8ae6cf2d3299ed4735a0ef9eafb563c4474faeb94b044fc5565f387899377a63"
+            }
+          ],
+          "warnings": [],
+          "selection_key": "190ddb6017420735e1d2c22733cebaa3cad2ad389a8f91b785ec742a4977d8cd"
+        },
+        "last_attempt_error": null,
+        "feeling": {
+          "text": "A subtle shift of weight and balance, a brief yet impactful rhythm of movement within contained space.",
+          "source_hash": "b6f9d3cb7799419a71067d530f80269373b91d5f9881080b5de49629966d340f"
+        },
+        "input_hash": "fd73e97850acf1d1b5cee2c0ec436e88d60ce734057728631bdfe1b234a61e6d"
+      },
+      "image_sha256": "c6b8398bcab23bcdd638cd32514177d35d3978534cff7cc063bc8ac6fcd8933f"
     }
   }
 }
