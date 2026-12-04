@@ -159,6 +159,113 @@
         "input_hash": "d8619f37abf55027d17f1159d9cff1af5b2e796fef43a90026f8a8411037a7f0"
       },
       "image_sha256": "dec080632a380e877ad4e93ed5c9ccf9274cdcf406949b2ec58e5f7661b34365"
+    },
+    "2026-10-24-poem": {
+      "status": "complete",
+      "attempts": 1,
+      "source_hash": "fa9cb6015a0e84c50bd1c3973a3143b7d8727c204c6541d0491dd0b564bd1933",
+      "previous_image_path": "/generated/visuals/2026-10-24-poem.webp",
+      "error": null,
+      "visual": {
+        "date": "2026-10-24",
+        "type": "poem",
+        "aspect_ratio": "4:5",
+        "source_id": "2026-10-24",
+        "title": "birikti kırılması",
+        "generated_at": "2026-12-04T13:49:22.561Z",
+        "visual_prompt": "MEDIUM — THIS GOVERNS THE ENTIRE IMAGE\nAn original painted airbrush illustration in a vertical 4:5 frame. Use a hand-sprayed paint technique: smooth swollen volume, luminous color and extremely fine pigment grain. The background is softly blended sprayed pigment too. Build rounded volume with continuous sprayed tonal transitions, without separated flat facets. Keep the spray micrograin subtle, visible on close inspection, while the smooth satin paint surface dominates. Let some contours dissolve through delicate overspray; retain a few firm overlaps and small crisp painted glints. A softly luminous edge may carry a second pigment color. Background and forms belong to one continuous airbrushed picture. Use plump, slightly asymmetrical invented shapes and compressed shallow space. Painted body fragments have artificial color and simplified anatomy. Preserve a little naivety. Keep colors clear and sensuous; express unease through shape and spacing. Render the subject as a softly modelled airbrush painting, never as a photograph, coarse pastel drawing or cut-paper craft. Avoid photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages.\n\nPAINT REFERENCE\nImage 1: Primary paint reference: closely follow its fine spray, smooth tonal modelling, soft contours, satin color and simplified shape language. Smooth swollen blue volume, very fine spray grain, soft tonal modelling and small crisp painted glints. Borrow the satin paint handling, not the soap or bubbles.\nRepaint the new subject below in this airbrush language. Borrow the technique, not the reference's objects, pose, layout, lettering or signature. Translate materials into smooth opaque, waxy or satin painted color. Deliver one continuous painting.\n\nWORK\nOne suspended moment, one main physical relationship. Let the rhythm appear in spacing and tension.\n\nPHYSICAL SCENE\nA single smooth, rounded waxy form resembling a compressed, swollen bubble leans forward, indenting softly; a narrow, elongated crescent-shaped void appears beneath, stretching subtly as if the surface layers are barely holding, suggesting internal shifting and fragile balance.\n\nCOMPOSITION\nBoldly cropped swollen bubble shape occupying shallow space, a stretched narrow crescent gap softly blending into a muted color field, emphasizing delicate tension and instability.\n\nPALETTE\nDeep violet, warm amber, and vivid magenta create a cool-warm contrast with luminous energy.\n\nINNER TENSION\nA restless interplay of suppressed desires and fragile endurance, moving like hesitant waves beneath the surface of night’s quiet tension.\nExpress this through the relation of painted shapes, never by adding a human facial expression or a familiar emotional symbol.",
+        "negative_prompt": "photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages",
+        "alt_text": "birikti kırılması şiirinin duygusal iklimini ve hafıza basıncını taşıyan airbrush yorumu.",
+        "image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-24-poem.webp",
+        "provider": "openai",
+        "model": "gpt-image-2.6-flare",
+        "size": "768x960",
+        "output_format": "webp",
+        "fallback": false,
+        "error": null,
+        "visual_brief": null,
+        "visual_brief_generation": null,
+        "style_tags": [
+          "airbrush",
+          "painted soft volume",
+          "pigment grain",
+          "selective highlights",
+          "uncanny everyday objects",
+          "tactile airbrush"
+        ],
+        "fallback_palette": [
+          "#f5d45f",
+          "#c56ecf",
+          "#15385f"
+        ],
+        "fallback_seed": 395626396,
+        "image_status": "ready",
+        "image_generation": {
+          "method": "builtin_image_gen",
+          "generated_at": "2026-11-11T12:39:57.935Z",
+          "model": null,
+          "project_api_used": false,
+          "prompt": "Create a new 4:5 portrait abstract image. Reference is STYLE ONLY: soft blurry low-fi airbrush, broad diffused masses, fine grain and faint scan noise, color bleeding, low-resolution enlarged old digital wallpaper. Invent a different composition. No text, letters, glyphs, figures, faces, body outlines, objects, interiors, photography, 3D, hard edges, collage, fabric or wood microtexture. Entire image nonfigurative and softly out of focus, not empty gradient. A concentrated smoky plum pressure at center leaks through soft broken gaps into amber and muted blue. Tender peach warmth and exhausted violet lean into each other, an off-beat lime blur disrupts their rhythm. Unstable thin color boundary spills into repeated wider ripples; a buried warm pulse returns, public heaviness becomes intimate shadows, attention escapes into syncopated color. Weathered digital layers and fractured ordering disperse toward edges, imperfect but still vibrating.",
+          "prompt_sha256": "3061ddae522742bad89ec0be86ab8ed7a00c0738edf5ef36ca2b01ad7a1eadb3",
+          "saved_visual_prompt_role": "Preserved historical project prompt; not the prompt used for this replacement.",
+          "saved_visual_prompt_sha256": "40dd67faf7f58f155a123c503ffb8b4a53ef2cb2448f9b50e1f0ad8a46370e3d",
+          "reference_images": [
+            {
+              "image_path": "/generated/visuals/2026-10-20-poem.png",
+              "sha256": "9e7ed9389431de0ec72a01226aeaec0a2cc4927579b64ec6a9538d5f38dc40bb"
+            }
+          ],
+          "original_png_sha256": "cc026a5e728998ec217222b2f40d6ee5e3983c4dd54baaeadf4fe784dd9c9037",
+          "original_size": "1122x1402",
+          "delivery": {
+            "format": "webp",
+            "width": 1024,
+            "height": 1280,
+            "resize_fit": "cover",
+            "resize_position": "centre",
+            "quality": 95,
+            "effort": 6,
+            "smart_subsample": true,
+            "sha256": "62ef9bc9f888719544022ff26c9f04e64aac046cb570f06c0faf9a9e5c27b2d4"
+          },
+          "replaces_image_from_commit": "fd5cbaae3eb67c7cbe7bc773865ac0d1b0d1a0c2"
+        },
+        "quality": "low",
+        "visual_concept": {
+          "feeling": "A restless interplay of suppressed desires and fragile endurance, moving like hesitant waves beneath the surface of night’s quiet tension.",
+          "anchor": "the subtle pressure of words suspended like tightropes, swaying and sometimes breaking within narrowing cracks",
+          "scene": "A single smooth, rounded waxy form resembling a compressed, swollen bubble leans forward, indenting softly; a narrow, elongated crescent-shaped void appears beneath, stretching subtly as if the surface layers are barely holding, suggesting internal shifting and fragile balance.",
+          "composition": "Boldly cropped swollen bubble shape occupying shallow space, a stretched narrow crescent gap softly blending into a muted color field, emphasizing delicate tension and instability.",
+          "palette": "Deep violet, warm amber, and vivid magenta create a cool-warm contrast with luminous energy.",
+          "version": "airbrush-concept-v4",
+          "source_hash": "fa9cb6015a0e84c50bd1c3973a3143b7d8727c204c6541d0491dd0b564bd1933"
+        },
+        "style_reference": {
+          "version": "airbrush-v4-spray-2026-12-04",
+          "status": "arena",
+          "references": [
+            {
+              "block_id": 53811027,
+              "source_url": "https://www.are.na/block/53811027",
+              "family": "soft_airbrush",
+              "role": "primary",
+              "note": "Smooth swollen blue volume, very fine spray grain, soft tonal modelling and small crisp painted glints. Borrow the satin paint handling, not the soap or bubbles.",
+              "sha256": "29feaeec5e0a05a22681ffb735621f5933778e123965298a62857981cd55dd7e"
+            }
+          ],
+          "warnings": [],
+          "selection_key": "8bb44c39598d402aa4d238a1c18684d68f11ba42f0301e0791479bd9c5b9c164"
+        },
+        "last_attempt_error": null,
+        "api_size": "768x960",
+        "feeling": {
+          "text": "A restless interplay of suppressed desires and fragile endurance, moving like hesitant waves beneath the surface of night’s quiet tension.",
+          "source_hash": "fa9cb6015a0e84c50bd1c3973a3143b7d8727c204c6541d0491dd0b564bd1933"
+        },
+        "prompt_hash": "30eb0c1be4a59bd94d2b441a388fce25cccd6bf4f7f37ad89bd0e38325826078",
+        "input_hash": "3d743652964b20455174192d93202c6d9469ac076ad8deac632a01652ff45572"
+      },
+      "image_sha256": "c67ca08164b68fa14311b2cf90e89c5f08f83ea173bf52e38cb3c404c0d62819"
     }
   }
 }
