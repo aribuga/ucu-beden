@@ -4727,6 +4727,99 @@
         "input_hash": "dabf52ab202f40c5b3f5064b921e1eed3ab2e5536aa0661e95c2669781f0024c"
       },
       "image_sha256": "00a30732b31b6b9c7c35b7b33586df5dc0827e9314e40b7c104e77a7d1c7cbd3"
+    },
+    "2026-11-15-dream": {
+      "status": "complete",
+      "attempts": 1,
+      "source_hash": "3a6538d560ef247441c6bf30b2275522e2d5546bb86c685bbb3c8bf081271781",
+      "previous_image_path": "/generated/visuals/2026-11-15-dream.webp",
+      "error": null,
+      "visual": {
+        "date": "2026-11-15",
+        "type": "dream",
+        "aspect_ratio": "4:5",
+        "source_id": "2026-11-15",
+        "title": "cevaplardan kayması",
+        "generated_at": "2026-12-04T14:40:25.445Z",
+        "visual_prompt": "MEDIUM — THIS GOVERNS THE ENTIRE IMAGE\nAn original painted airbrush illustration in a vertical 4:5 frame. Use a hand-sprayed paint technique: smooth swollen volume, luminous color and extremely fine pigment grain. The background is softly blended sprayed pigment too. Build rounded volume with continuous sprayed tonal transitions, without separated flat facets. Keep the spray micrograin subtle, visible on close inspection, while the smooth satin paint surface dominates. Let some contours dissolve through delicate overspray; retain a few firm overlaps and small crisp painted glints. A softly luminous edge may carry a second pigment color. Background and forms belong to one continuous airbrushed picture. Use plump, slightly asymmetrical invented shapes and compressed shallow space. Painted body fragments have artificial color and simplified anatomy. Preserve a little naivety. Keep colors clear and sensuous; express unease through shape and spacing. Render the subject as a softly modelled airbrush painting, never as a photograph, coarse pastel drawing or cut-paper craft. Avoid photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages.\n\nPAINT REFERENCE\nImage 1: Primary paint reference: closely follow its fine spray, smooth tonal modelling, soft contours, satin color and simplified shape language. Luminous cobalt painted volume and naive simplified modelling against a dark field. Translate its texture into finer spray and a smooth satin finish; do not borrow the fountain, birds or crowded layout.\nRepaint the new subject below in this airbrush language. Borrow the technique, not the reference's objects, pose, layout, lettering or signature. Translate materials into smooth opaque, waxy or satin painted color. Deliver one continuous painting.\n\nWORK\nOne remembered dream fragment. Break one physical rule through scale, material or gravity; keep the rest of the scene quiet and coherent.\n\nPHYSICAL SCENE\na bent tube lying flat with its two openings connected by a thin, softly curved wall, one side slightly twisted to morph its shape into an incomplete, distorted loop\n\nCOMPOSITION\ntop-down view with the tube spread across a shallow, softly blended color field\n\nPALETTE\nmuted teal, soft coral pink, warm pale yellow\n\nINNER TENSION\na delicate tension between fractured humor and tender absurdity, quietly reshaping echoes of memory\nExpress this through the relation of painted shapes, never by adding a human facial expression or a familiar emotional symbol.\n\nEDITORIAL FORM AND FRAMING\nRequired primary noun: \"tube\". Make this the unmistakable main form, never a minor prop beside a generic mass. Keep its identifying geometry: A bent hollow tube with two distinct openings and a continuous thick wall. Framing: Look straight down onto the form, spread its defining parts across a shallow painted plane, and omit any horizon. Preserve this silhouette and framing while translating the work's physical action into the painted medium above.",
+        "negative_prompt": "photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages",
+        "alt_text": "cevaplardan kayması rüyasından uyanırken kalan hissin airbrush yorumu.",
+        "image_path": "/generated/visuals/refresh-airbrush-varied-2026-12-04/2026-11-15-dream.webp",
+        "provider": "openai",
+        "model": "gpt-image-2.6-flare",
+        "size": "768x960",
+        "quality": "low",
+        "output_format": "webp",
+        "fallback": false,
+        "error": null,
+        "style_tags": [
+          "airbrush",
+          "painted soft volume",
+          "pigment grain",
+          "selective highlights",
+          "uncanny everyday objects",
+          "tactile airbrush",
+          "fragmentary",
+          "subconscious"
+        ],
+        "fallback_palette": [
+          "#f19aa8",
+          "#74b7d5",
+          "#483d78"
+        ],
+        "fallback_seed": 913843847,
+        "api_size": "768x960",
+        "prompt_hash": "8f14dfaf65e440ec35fff85152add1cd4b2da17afaaa43561a2a9422350c758c",
+        "image_status": "ready",
+        "finishing": {
+          "crop": {
+            "left": 253,
+            "top": 0,
+            "width": 369,
+            "height": 461
+          },
+          "rotation": 0,
+          "cool_hue_shift": -12,
+          "warm_hue_shift": 6,
+          "saturation": 0.86
+        },
+        "visual_concept": {
+          "feeling": "a delicate tension between fractured humor and tender absurdity, quietly reshaping echoes of memory",
+          "anchor": "smooth, cool surface of a hollow bent tube with dual openings",
+          "scene": "a bent tube lying flat with its two openings connected by a thin, softly curved wall, one side slightly twisted to morph its shape into an incomplete, distorted loop",
+          "composition": "top-down view with the tube spread across a shallow, softly blended color field",
+          "palette": "muted teal, soft coral pink, warm pale yellow",
+          "version": "airbrush-concept-v5",
+          "source_hash": "3a6538d560ef247441c6bf30b2275522e2d5546bb86c685bbb3c8bf081271781",
+          "form_family": "elbow_tube",
+          "composition_family": "overhead"
+        },
+        "style_reference": {
+          "version": "airbrush-v4-spray-2026-12-04",
+          "status": "cache",
+          "references": [
+            {
+              "block_id": 53811061,
+              "source_url": "https://www.are.na/block/53811061",
+              "family": "naive_grotesque",
+              "role": "primary",
+              "note": "Luminous cobalt painted volume and naive simplified modelling against a dark field. Translate its texture into finer spray and a smooth satin finish; do not borrow the fountain, birds or crowded layout.",
+              "sha256": "6845c0b507801f6c38c8424481be17828b4246acae72e3a03713c0415e53a592"
+            }
+          ],
+          "warnings": [
+            "Reference 53811061 reused because no unused candidate was available."
+          ],
+          "selection_key": "2d4d4770a606054167c7fac461b5201f0740c7db0d7cf0492bc85596be12015c"
+        },
+        "last_attempt_error": null,
+        "feeling": {
+          "text": "a delicate tension between fractured humor and tender absurdity, quietly reshaping echoes of memory",
+          "source_hash": "3a6538d560ef247441c6bf30b2275522e2d5546bb86c685bbb3c8bf081271781"
+        },
+        "input_hash": "631b70ea1339ca1af44fd9b4ff8739858bc173e95fc13cde3a30632f49c6c6ff"
+      },
+      "image_sha256": "97b08ff0c1518066ae60fcadc121e171ef7b9c3bc3520036f2f3f08e0bcb9c65"
     }
   }
 }
