@@ -6388,6 +6388,87 @@
         "input_hash": "a2fda6566324dd1f61467c7e592842b4e10af8d8f913ae91b2ea7127f0c6ede3"
       },
       "image_sha256": "3e5acec04605721e4d455d3e210a10a05309aabfb4fe5c22a213dbf5c6f14abc"
+    },
+    "2026-11-25-poem": {
+      "status": "complete",
+      "attempts": 1,
+      "source_hash": "4c244cda53c981e3db24bd34369f2f2d0333af443bbb60bafacd1b448436d743",
+      "previous_image_path": null,
+      "error": null,
+      "visual": {
+        "date": "2026-11-25",
+        "type": "poem",
+        "aspect_ratio": "4:5",
+        "source_id": "2026-11-25",
+        "title": "basıncı kayması",
+        "generated_at": "2026-12-04T14:43:47.305Z",
+        "visual_prompt": "MEDIUM — THIS GOVERNS THE ENTIRE IMAGE\nAn original painted airbrush illustration in a vertical 4:5 frame. Use a hand-sprayed paint technique: smooth swollen volume, luminous color and extremely fine pigment grain. The background is softly blended sprayed pigment too. Build rounded volume with continuous sprayed tonal transitions, without separated flat facets. Keep the spray micrograin subtle, visible on close inspection, while the smooth satin paint surface dominates. Let some contours dissolve through delicate overspray; retain a few firm overlaps and small crisp painted glints. A softly luminous edge may carry a second pigment color. Background and forms belong to one continuous airbrushed picture. Use plump, slightly asymmetrical invented shapes and compressed shallow space. Painted body fragments have artificial color and simplified anatomy. Preserve a little naivety. Keep colors clear and sensuous; express unease through shape and spacing. Render the subject as a softly modelled airbrush painting, never as a photograph, coarse pastel drawing or cut-paper craft. Avoid photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages.\n\nPAINT REFERENCE\nImage 1: Primary paint reference: closely follow its fine spray, smooth tonal modelling, soft contours, satin color and simplified shape language. Sparse forms emerging through softly blended rose, ochre and violet spray. Keep the micrograin fine and some contours firm; borrow the color behavior, not the objects.\nRepaint the new subject below in this airbrush language. Borrow the technique, not the reference's objects, pose, layout, lettering or signature. Translate materials into smooth opaque, waxy or satin painted color. Deliver one continuous painting.\n\nWORK\nOne suspended moment, one main physical relationship. Let the rhythm appear in spacing and tension.\n\nPHYSICAL SCENE\nA single upright coil spring, thick wire helix with open turns, asymmetrically compressed; opposite side empty soft gradient.\n\nCOMPOSITION\nVertical anchoring on left, tall negative space on right, soft gradients blending space.\n\nPALETTE\nCool teal, soft lavender, sharp coral accent, balancing warmth with calm coolness.\n\nINNER TENSION\nA subtle shift in tension unfolds, rhythm disturbed by unseen pulses reshaping presence and space subtly.\nExpress this through the relation of painted shapes, never by adding a human facial expression or a familiar emotional symbol.\n\nEDITORIAL FORM AND FRAMING\nRequired primary noun: \"coil spring\". Make this the unmistakable main form, never a minor prop beside a generic mass. Keep its identifying geometry: A single helix of thick painted wire with several open turns and two visible end tips. Framing: Hold the form upright along one side of the frame; preserve a tall uninterrupted strip of negative space on the other side. Preserve this silhouette and framing while translating the work's physical action into the painted medium above.",
+        "negative_prompt": "photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages",
+        "alt_text": "basıncı kayması şiirinin duygusal iklimini ve hafıza basıncını taşıyan airbrush yorumu.",
+        "image_path": "/generated/visuals/refresh-airbrush-varied-2026-12-04/2026-11-25-poem.webp",
+        "provider": "openai",
+        "model": "gpt-image-2.6-flare",
+        "size": "768x960",
+        "quality": "low",
+        "output_format": "webp",
+        "fallback": false,
+        "error": null,
+        "visual_brief": null,
+        "visual_brief_generation": null,
+        "style_tags": [
+          "airbrush",
+          "painted soft volume",
+          "pigment grain",
+          "selective highlights",
+          "uncanny everyday objects",
+          "tactile airbrush"
+        ],
+        "fallback_palette": [
+          "#f19aa8",
+          "#74b7d5",
+          "#483d78"
+        ],
+        "fallback_seed": 3891830342,
+        "image_status": "ready",
+        "api_size": "768x960",
+        "prompt_hash": "10d7a5994084b5071686e2f7da313102c824122afdeaac1fc51217af55906346",
+        "visual_concept": {
+          "feeling": "A subtle shift in tension unfolds, rhythm disturbed by unseen pulses reshaping presence and space subtly.",
+          "anchor": "coil spring under invisible tension, compressed unevenly, ends poised in silent readiness.",
+          "scene": "A single upright coil spring, thick wire helix with open turns, asymmetrically compressed; opposite side empty soft gradient.",
+          "composition": "Vertical anchoring on left, tall negative space on right, soft gradients blending space.",
+          "palette": "Cool teal, soft lavender, sharp coral accent, balancing warmth with calm coolness.",
+          "version": "airbrush-concept-v5",
+          "source_hash": "4c244cda53c981e3db24bd34369f2f2d0333af443bbb60bafacd1b448436d743",
+          "form_family": "coil_spring",
+          "composition_family": "edge_vertical"
+        },
+        "style_reference": {
+          "version": "airbrush-v4-spray-2026-12-04",
+          "status": "cache",
+          "references": [
+            {
+              "block_id": 53810994,
+              "source_url": "https://www.are.na/block/53810994",
+              "family": "soft_airbrush",
+              "role": "primary",
+              "note": "Sparse forms emerging through softly blended rose, ochre and violet spray. Keep the micrograin fine and some contours firm; borrow the color behavior, not the objects.",
+              "sha256": "afbf1315c2665fe6e484f6d8a21ea868088a8cb97de0defec16bae11fea55a4c"
+            }
+          ],
+          "warnings": [
+            "Reference 53810994 reused because no unused candidate was available."
+          ],
+          "selection_key": "16db0002b26ee986eebeec7a61cc1ea2ec63e543fb705598f41a6a04d3a833d3"
+        },
+        "last_attempt_error": null,
+        "feeling": {
+          "text": "A subtle shift in tension unfolds, rhythm disturbed by unseen pulses reshaping presence and space subtly.",
+          "source_hash": "4c244cda53c981e3db24bd34369f2f2d0333af443bbb60bafacd1b448436d743"
+        },
+        "input_hash": "ddcbccd253686808a8ebc7eced7979d4f36202118a943e74d797150cdf126faa"
+      },
+      "image_sha256": "bf25099cd428d337fc8613448792c5de83a84723cf69a9636655580c5f606806"
     }
   }
 }
