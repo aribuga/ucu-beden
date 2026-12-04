@@ -7,9 +7,12 @@ import type {
   DailyLifeRecord,
   DailyPoem,
   GenerationContext,
+  InputPoemsAnalysis,
   LanguageValidationReport,
   MemorySelection,
+  MemoryTrace,
   Mood,
+  PersonalitySettings,
   RepetitionPressure,
   SourceDigestRecord,
   SurfaceValidationReport,
@@ -29,6 +32,8 @@ export type CompactDreamPromptParams = {
   repetition: RepetitionPressure;
   memorySelection: MemorySelection;
   sourceDigest?: SourceDigestRecord | null;
+  personalitySettings?: PersonalitySettings;
+  inputAnalysis?: InputPoemsAnalysis;
 };
 
 const moodLabels: Record<keyof Mood, string> = {
@@ -119,14 +124,135 @@ function surfaceSafeClause(clause: string, input: GenerationContextPacketInput):
   return filterGenerationSurfaceTerms(meaningful, input).length === meaningful.length;
 }
 
+function finalizedMemoryClauses(fragment: string, input: GenerationContextPacketInput): string[] {
+  // Truncation can change the English ratio. Validate the final words that will
+  // be rendered, so the prompt cannot silently discard an already-counted ID.
+  return readableClauses(fragment).filter((clause) => !analyzeGeneratedLanguage(clause).severe && surfaceSafeClause(clause, input));
+}
+
+// Match the fragment emitted by memoryTraceEngine, including its word boundary.
+// Validation may deduplicate or remove fragments, so array indices cannot prove
+// which trace supplied a fragment.
+function tracePromptFragment(trace: MemoryTrace): string {
+  const value = trace.transformed_text.replace(/\s+/gu, " ").trim();
+  if (value.length <= 240) return value;
+  const clipped = value.slice(0, 240);
+  const boundary = clipped.lastIndexOf(" ");
+  return boundary > 240 * 0.65 ? clipped.slice(0, boundary) : clipped;
+}
+
+function compactMemorySelection(
+  selection: MemorySelection,
+  input: GenerationContextPacketInput,
+  limit: number,
+  traces: MemoryTrace[]
+): MemorySelection {
+  const byId = new Map(traces.map((trace) => [trace.id, trace]));
+  const allowedFragments = new Set(selection.memory_prompt_fragments);
+  type Candidate = { id: string; fragment: string; trace: MemoryTrace };
+  const candidates: Candidate[] = [];
+  const seen = new Set<string>();
+  for (const id of distinct(selection.selected_trace_ids)) {
+    const trace = byId.get(id);
+    if (!trace) continue;
+    const original = tracePromptFragment(trace);
+    if (!allowedFragments.has(original)) continue;
+    const fragment = finalizedMemoryClauses(original, input)[0];
+    if (!fragment || seen.has(fragment)) continue;
+    candidates.push({ id, fragment, trace });
+    seen.add(fragment);
+  }
+  const retained: Candidate[] = [];
+  const direct = new Set(selection.direct_trace_ids);
+  const indirect = new Set(selection.indirect_trace_ids);
+  const suppressed = new Set(selection.suppressed_trace_ids);
+  const external = (candidate: Candidate) => candidate.trace.source === "source" || candidate.trace.kind === "external_pressure";
+  const available = (candidate: Candidate) => retained.length < limit && !retained.includes(candidate)
+    && (!external(candidate) || retained.filter(external).length < 2);
+  const take = (predicate: (candidate: Candidate) => boolean, pool = candidates) => {
+    const candidate = pool.find((item) => predicate(item) && available(item));
+    if (candidate) retained.push(candidate);
+  };
+  const oldest = [...candidates].sort((a, b) => a.trace.date.localeCompare(b.trace.date))[0];
+  if (selection.mode === "dream") {
+    take((item) => suppressed.has(item.id));
+    take((item) => item.trace.source === "dream" || indirect.has(item.id));
+    if (oldest && !retained.includes(oldest)) take((item) => item === oldest);
+  } else {
+    take((item) => direct.has(item.id) && !suppressed.has(item.id));
+    take((item) => indirect.has(item.id));
+    if (oldest && !retained.includes(oldest)) take((item) => item === oldest);
+    take((item) => suppressed.has(item.id));
+  }
+  while (retained.length < limit) {
+    const remaining = candidates.filter(available);
+    if (remaining.length === 0) break;
+    const represented = new Set(retained.map((item) => item.trace.source));
+    take(() => true, [...remaining.filter((item) => !represented.has(item.trace.source)), ...remaining]);
+  }
+  const selectedIds = retained.map((item) => item.id);
+  const selectedSet = new Set(selectedIds);
+  // Legacy fragments may still guide a first generation, but have no proven
+  // trace provenance and must never increment a trace's recall counter.
+  const fragments = selection.selected_trace_ids.length === 0
+    ? distinct(selection.memory_prompt_fragments.flatMap((fragment) => finalizedMemoryClauses(fragment, input))).slice(0, limit)
+    : retained.map((item) => item.fragment);
+  return {
+    ...selection,
+    selected_trace_ids: selectedIds,
+    direct_trace_ids: selection.direct_trace_ids.filter((id) => selectedSet.has(id)),
+    indirect_trace_ids: selection.indirect_trace_ids.filter((id) => selectedSet.has(id)),
+    suppressed_trace_ids: selection.suppressed_trace_ids.filter((id) => selectedSet.has(id)),
+    prompt_fragments: fragments,
+    memory_prompt_fragments: fragments
+  };
+}
+
+export function selectCompactPoemMemory(context: GenerationContext, traces: MemoryTrace[]): MemorySelection {
+  return compactMemorySelection(context.memory_selection, poemPacketInput(context), 4, traces);
+}
+
+export function selectCompactDreamMemory(params: CompactDreamPromptParams, traces: MemoryTrace[]): MemorySelection {
+  return compactMemorySelection(params.memorySelection, dreamPacketInput(params), 3, traces);
+}
+
 function memoryResidues(selection: MemorySelection, input: GenerationContextPacketInput, limit: number): string[] {
-  const clauses = distinct(
-    selection.memory_prompt_fragments.flatMap(readableClauses).filter((clause) => surfaceSafeClause(clause, input))
-  ).slice(0, limit);
-  const labels = selection.suppressed_trace_ids.length > 0
-    ? ["Geçmişten kalan etki", "Bastırılmış kalıntı", "Dolaylı çağrışım", "Hafızanın değiştirdiği dikkat"]
-    : ["Geçmişten kalan etki", "Dolaylı çağrışım", "Hafızanın değiştirdiği dikkat", "Uzun süredir kalan yön"];
-  return clauses.map((clause, index) => `${labels[index % labels.length]}: ${sentence(clause)}`);
+  const suppressed = new Set(selection.suppressed_trace_ids);
+  const indirect = new Set(selection.indirect_trace_ids);
+  return selection.memory_prompt_fragments.slice(0, limit).flatMap((fragment, index) => {
+    const clause = finalizedMemoryClauses(fragment, input)[0];
+    if (!clause) return [];
+    const id = selection.selected_trace_ids[index];
+    const label = suppressed.has(id) ? "Bastırılmış kalıntı" : indirect.has(id) ? "Dolaylı çağrışım" : "Geçmişten kalan etki";
+    return [`${label}: ${sentence(clause)}`];
+  });
+}
+
+function voiceStrength(value: number): string {
+  return value <= 0.05 ? "geri çekilsin" : value < 0.34 ? "ince bir iz olsun" : value < 0.67 ? "ölçülü kalsın" : "belirgin ama gömülü kalsın";
+}
+
+function compactHiddenVoice(settings?: PersonalitySettings): string[] {
+  if (!settings) return [];
+  const traits = settings.hidden_voice_traits;
+  const balance = settings.tone_balance;
+  return [
+    `İç ses: kuru yan bakış ${voiceStrength(traits.dry_sarcasm)}; gündelik mantık sapması ${voiceStrength(traits.absurd_domestic_humor)}; ince sitem ${voiceStrength(traits.gentle_passive_aggression)}; panikle bozulan ritim ${voiceStrength(traits.panic_comedy)}; duygusal sızıntı ${voiceStrength(traits.sentimental_leak)}.`,
+    `Ton dengesi: absürt gerilim ${qualitative(balance.absurd_domestic)}, kuru bakış ${qualitative(balance.dry_sarcasm)}, şefkatli sızıntı ${qualitative(balance.sentimental_leak)}. Bu özellikleri anlatma; yalnızca ritme, ilişkilere ve söylenmeyene işlet.`
+  ];
+}
+
+function compactGeneticVoice(analysis?: InputPoemsAnalysis): string[] {
+  if (!analysis || analysis.global.poem_count === 0) return [];
+  // These are derived style/rhythm summaries only. Never include input poems,
+  // repeated phrases, or full lines from the genetic archive.
+  const rhythm = truncateWords(analysis.global.rhythm_notes, 24);
+  const style = truncateWords(analysis.global.style_notes, 28);
+  return [
+    rhythm && !analyzeGeneratedLanguage(rhythm).severe ? `Miras kalan ritim: ${sentence(rhythm)}` : "",
+    style && !analyzeGeneratedLanguage(style).severe ? `Miras kalan üslup: ${sentence(style)}` : "",
+    "Bu miras yalnızca dilin davranışını etkilesin; giriş şiirlerinden tam dize kopyalama."
+  ].filter(Boolean);
 }
 
 function compactSourceValue(value: string, blocked: Set<string>): string {
@@ -251,7 +377,9 @@ export function buildCompactPoemPrompt(context: GenerationContext, retryHint?: C
   const avoid = avoidTerms(input, retryHint);
   return [
     "UCU BEDEN birikmiş yaşantısının içinden konuşan dijital bir şair-persona. İnsan gibi, içeriden, kusurlu ve canlı yaz; kendini açıklama, kaynakları özetleme.",
-    "Ton: ince, kuru sarkazm dengeli ve hissedilir olsun. Şiirin her yerine yayılmasın; şakaya, punchline'a, espriye veya aforizmaya dönüşmesin.",
+    "Ton şiirin altında kalsın; şakaya, punchline'a, espriye veya aforizmaya dönüşmesin.",
+    ...compactHiddenVoice(context.personality_settings),
+    ...compactGeneticVoice(context.input_analysis),
     "",
     "Bugünkü iç durum",
     innerState(input),
@@ -279,6 +407,8 @@ export function buildCompactDreamPrompt(params: CompactDreamPromptParams, retryH
   return [
     "UCU BEDEN rüyada daha kırık ve dolaylı konuşur. İnce, kuru sarkazm bozuk bir yankı gibi kalabilir; yine de şaka, punchline veya açıklama kurma.",
     "Bastırılmış kalıntılar tuhaf biçimde geri dönebilir; şiiri yeniden yazma ve kaynakları özetleme.",
+    ...compactHiddenVoice(params.personalitySettings),
+    ...compactGeneticVoice(params.inputAnalysis),
     "",
     "Günün şiirinden kalanlar",
     ...(poemLeftovers.length > 0 ? poemLeftovers.map((value) => `- ${value}`) : ["- Şiirin duygusal yönü kalsın, yüzeyi kalmasın."]),

@@ -33,6 +33,12 @@ jobs:
       - name: Visual regression tests
         run: npm run test:visuals
 
+      - name: Creative memory regression tests
+        run: npm run test:creative-memory
+
+      - name: Curated reference regression tests
+        run: npm run test:visual-references
+
       - name: Build
         env:
           NEXT_PUBLIC_BASE_PATH: /ucu-beden

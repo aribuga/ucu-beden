@@ -1,4 +1,4 @@
-import { buildCompactPoemPrompt, buildOrganicFallbackTitle } from "./compactCreativePrompt";
+import { buildCompactPoemPrompt, buildOrganicFallbackTitle, selectCompactPoemMemory } from "./compactCreativePrompt";
 import {
   buildGenerationContextPacket,
   filterGenerationSurfaceTerms,
@@ -8,7 +8,7 @@ import {
   generationFallbackTerms,
   type GenerationContextPacketInput
 } from "./generationContextPacket";
-import { listGeneratedPoems } from "./fileStorage";
+import { listGeneratedPoems, listMemoryTraces } from "./fileStorage";
 import { tokenize, topWords } from "./inputPoems";
 import { buildImageMutations, extractImages } from "./memoryEngine";
 import { formatMoodSentence } from "./moodSentence";
@@ -423,6 +423,8 @@ function fallbackTitleFor(text: string, context: GenerationContext, strict = fal
 }
 
 export async function generatePoemWithLLM(context: GenerationContext): Promise<DailyPoem> {
+  const memorySelection = selectCompactPoemMemory(context, await listMemoryTraces());
+  context = { ...context, memory_selection: memorySelection, memory_fragments: memorySelection.memory_prompt_fragments };
   let llmResult = await tryOpenAIPoem(context);
   let openAIText = llmResult.poem?.trim();
   let retryCount = 0;

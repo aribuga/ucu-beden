@@ -39,6 +39,13 @@ jobs:
           cache: npm
       - name: Install
         run: npm ci
+      - name: Cache curated style references
+        uses: actions/cache@v4
+        with:
+          path: .cache/visual-references
+          key: ${{ runner.os }}-visual-refs-${{ hashFiles('data/settings/visual_style.json') }}-${{ github.run_id }}
+          restore-keys: |
+            ${{ runner.os }}-visual-refs-${{ hashFiles('data/settings/visual_style.json') }}-
       - name: Log schedule timing
         env:
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule || '' }}

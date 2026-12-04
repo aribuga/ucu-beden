@@ -7,7 +7,8 @@ import {
   generationFallbackTerms,
   type GenerationContextPacketInput
 } from "./generationContextPacket";
-import { buildCompactDreamPrompt, buildOrganicFallbackTitle } from "./compactCreativePrompt";
+import { buildCompactDreamPrompt, buildOrganicFallbackTitle, selectCompactDreamMemory, type CompactDreamPromptParams } from "./compactCreativePrompt";
+import { listMemoryTraces, readInputAnalysis, readPersonalitySettings } from "./fileStorage";
 import { tokenize } from "./inputPoems";
 import { analyzeGeneratedDreamLanguage, formatLanguagePolicy, formatLanguageRetryConstraints, languageMetadata } from "./languageValidator";
 import { seededMany } from "./random";
@@ -16,18 +17,10 @@ import {
   formatStrictSurfaceRetryConstraints,
   surfaceMetadata
 } from "./surfaceValidator";
-import type { DailyLifeRecord, DailyPoem, DreamRecord, LanguageValidationReport, MemorySelection, RepetitionPressure, SourceDigestRecord, SurfaceValidationReport, UcuBedenState } from "./types";
+import type { DreamRecord, LanguageValidationReport, SurfaceValidationReport } from "./types";
 import { buildUcuBedenVoicePrompt } from "./ucuBedenVoicePrompt";
 
-type DreamParams = {
-  date: string;
-  poem: DailyPoem;
-  dailyLife: DailyLifeRecord;
-  state: UcuBedenState;
-  repetition: RepetitionPressure;
-  memorySelection: MemorySelection;
-  sourceDigest?: SourceDigestRecord | null;
-};
+type DreamParams = CompactDreamPromptParams;
 
 type DreamPayload = { title?: unknown; dream_text?: unknown; symbols?: unknown; mood_after?: unknown; memory_mutations?: unknown };
 
@@ -191,6 +184,12 @@ function safeDreamTitle(payload: DreamPayload, params: DreamParams, strict = fal
 }
 
 export async function generateDream(params: DreamParams): Promise<DreamRecord> {
+  const [traces, personalitySettings, inputAnalysis] = await Promise.all([
+    listMemoryTraces(),
+    params.personalitySettings ? Promise.resolve(params.personalitySettings) : readPersonalitySettings(),
+    params.inputAnalysis ? Promise.resolve(params.inputAnalysis) : readInputAnalysis()
+  ]);
+  params = { ...params, personalitySettings, inputAnalysis, memorySelection: selectCompactDreamMemory(params, traces) };
   let llm = await tryOpenAIDream(params);
   let candidatePayload = llm.payload && typeof llm.payload.dream_text === "string" ? llm.payload : null;
   let retryCount = 0;

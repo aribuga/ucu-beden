@@ -266,9 +266,9 @@ Next phase ideas:
 
 ## Visual Generation
 
-Poem and dream visuals use separate prompt rules and a `4:5` portrait aspect ratio. With `OPENAI_API_KEY`, the Image API generates a native 4:5 portrait and `sharp` softens its contours and adds fine grain to the final `768x960` image. Files are stored under `public/generated/visuals/`; metadata under `data/visuals/` records the public `image_path`, provider, model, API size, final size, quality, format, prompt hash, fallback state, and any short error.
+Poem and dream visuals share a tactile airbrush paint language in a `4:5` portrait aspect ratio. With `OPENAI_API_KEY`, the Image API generates a portrait; `sharp` normalizes its dimensions and file format to the final `768x960` image. Paint softness and grain come from the generation prompt and references, not a postprocessing blur. Files are stored under `public/generated/visuals/`; metadata under `data/visuals/` records the actual concept, reference IDs and byte hashes, prompt/input fingerprints, provider settings and fallback state.
 
-Before generating a visual, a text model reads the complete Turkish poem or dream and describes its feeling in one or two short English sentences. The image model receives that feeling, a shared English digital airbrush prompt and a board of twelve cropped paint samples. Each work supplies the palette and composition of its 4:5 illustration.
+Before generating a visual, a text model reads the complete Turkish poem or dream and proposes one physical image, its feeling, composition and palette. The image model receives that concept, the shared paint language and actual images selected from a curated Are.na pool. Poems use one primary reference; dreams may add a material reference. Selection is reproducible, recent references are deprioritized, and verified cache/local/text-only fallbacks keep external failures from blocking generation. See [IMAGE_GENERATION.md](docs/IMAGE_GENERATION.md) and the [2026-12-04 review](docs/REVIEW-2026-12-04.md).
 
 The default model is `gpt-image-2.6-flare`, quality is `low`, and format is `webp`. These can be changed with the image environment variables above. If the key is missing or the API fails, poem and dream generation continue and the existing deterministic lo-fi metadata fallback remains visible.
 

@@ -537,6 +537,10 @@ export type VisualMetadata = {
   quality?: "low" | "medium" | "high";
   output_format?: "png" | "webp" | "jpeg";
   prompt_hash?: string;
+  input_hash?: string;
+  visual_concept?: VisualConcept;
+  style_reference?: import("./visualStyleReferences").VisualReferenceProvenance;
+  last_attempt_error?: string | null;
   feeling?: { text: string; source_hash: string };
   fallback?: boolean;
   error?: string | null;
@@ -545,6 +549,17 @@ export type VisualMetadata = {
   style_tags: string[];
   fallback_palette: [string, string, string];
   fallback_seed: number;
+};
+
+/** A compact reading of a work, followed by one physical visual proposition. */
+export type VisualConcept = {
+  version: "airbrush-concept-v2";
+  source_hash: string;
+  feeling: string;
+  anchor: string;
+  scene: string;
+  composition: string;
+  palette: string;
 };
 
 export type DreamRecord = {
