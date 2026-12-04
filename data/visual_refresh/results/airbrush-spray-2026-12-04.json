@@ -82,6 +82,83 @@
         "input_hash": "2f323ec22c6a9aa2cd48ac7c6651f9db03f4b2017d56b177b088dcba81f4858b"
       },
       "image_sha256": "5a3cb1295976428bfeb506a63d41341d1d75b6ef530e44f708f9f41fe119dba8"
+    },
+    "2026-10-23-dream": {
+      "status": "generated",
+      "attempts": 1,
+      "source_hash": "ab336ac9e5ef497331905497925eafceb67ba8adc37f7a1f7790aaa301fc4c40",
+      "previous_image_path": "/generated/visuals/2026-10-23-dream.png",
+      "error": null,
+      "visual": {
+        "date": "2026-10-23",
+        "type": "dream",
+        "aspect_ratio": "4:5",
+        "source_id": "2026-10-23",
+        "title": "dolaşıyor artığı",
+        "generated_at": "2026-12-04T13:45:47.742Z",
+        "visual_prompt": "MEDIUM — THIS GOVERNS THE ENTIRE IMAGE\nAn original painted airbrush illustration in a vertical 4:5 frame. Use a hand-sprayed paint technique: smooth swollen volume, luminous color and extremely fine pigment grain. The background is softly blended sprayed pigment too. Build rounded volume with continuous sprayed tonal transitions, without separated flat facets. Keep the spray micrograin subtle, visible on close inspection, while the smooth satin paint surface dominates. Let some contours dissolve through delicate overspray; retain a few firm overlaps and small crisp painted glints. A softly luminous edge may carry a second pigment color. Background and forms belong to one continuous airbrushed picture. Use plump, slightly asymmetrical invented shapes and compressed shallow space. Painted body fragments have artificial color and simplified anatomy. Preserve a little naivety. Keep colors clear and sensuous; express unease through shape and spacing. Render the subject as a softly modelled airbrush painting, never as a photograph, coarse pastel drawing or cut-paper craft. Avoid photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages.\n\nPAINT REFERENCE\nImage 1: Primary paint reference: closely follow its fine spray, smooth tonal modelling, soft contours, satin color and simplified shape language. Luminous cobalt painted volume and naive simplified modelling against a dark field. Translate its texture into finer spray and a smooth satin finish; do not borrow the fountain, birds or crowded layout.\nRepaint the new subject below in this airbrush language. Borrow the technique, not the reference's objects, pose, layout, lettering or signature. Translate materials into smooth opaque, waxy or satin painted color. Deliver one continuous painting.\n\nWORK\nOne remembered dream fragment. Break one physical rule through scale, material or gravity; keep the rest of the scene quiet and coherent.\n\nPHYSICAL SCENE\nA large smooth oval form, slightly swollen on one side, harboring a small crescent-shaped gap that softly stretches outward as if breathing; a tender distortion hints at concealed warmth beneath fractured calm.\n\nCOMPOSITION\nBold cropped oval dominating shallow compressed space, small stretched crescent gap intersecting smooth field, softly blended warm-cool color field highlighting subtle tension.\n\nPALETTE\nVivid burnt orange, cool muted teal, deep warm mauve creating luminous contrast and gentle warmth.\n\nINNER TENSION\nA gentle tension between fragmented warmth and suppressed clarity, a subtle resonance of concealed affection amid fractured expression.\nExpress this through the relation of painted shapes, never by adding a human facial expression or a familiar emotional symbol.",
+        "negative_prompt": "photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages",
+        "alt_text": "dolaşıyor artığı rüyasından uyanırken kalan hissin airbrush yorumu.",
+        "image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-23-dream.webp",
+        "provider": "openai",
+        "model": "gpt-image-2.6-flare",
+        "size": "768x960",
+        "quality": "low",
+        "output_format": "webp",
+        "fallback": false,
+        "error": null,
+        "style_tags": [
+          "airbrush",
+          "painted soft volume",
+          "pigment grain",
+          "selective highlights",
+          "uncanny everyday objects",
+          "tactile airbrush",
+          "fragmentary",
+          "subconscious"
+        ],
+        "fallback_palette": [
+          "#cf7ac8",
+          "#8dd3e7",
+          "#4b315f"
+        ],
+        "fallback_seed": 858777939,
+        "image_status": "ready",
+        "api_size": "768x960",
+        "prompt_hash": "5cd34e373afeda38be135c74d60cb1fe830c44517a65810151d258c294813f2b",
+        "visual_concept": {
+          "feeling": "A gentle tension between fragmented warmth and suppressed clarity, a subtle resonance of concealed affection amid fractured expression.",
+          "anchor": "smooth, rounded waxy surface intertwining with delicate disruptions like fine cracks and soft glints.",
+          "scene": "A large smooth oval form, slightly swollen on one side, harboring a small crescent-shaped gap that softly stretches outward as if breathing; a tender distortion hints at concealed warmth beneath fractured calm.",
+          "composition": "Bold cropped oval dominating shallow compressed space, small stretched crescent gap intersecting smooth field, softly blended warm-cool color field highlighting subtle tension.",
+          "palette": "Vivid burnt orange, cool muted teal, deep warm mauve creating luminous contrast and gentle warmth.",
+          "version": "airbrush-concept-v4",
+          "source_hash": "ab336ac9e5ef497331905497925eafceb67ba8adc37f7a1f7790aaa301fc4c40"
+        },
+        "style_reference": {
+          "version": "airbrush-v4-spray-2026-12-04",
+          "status": "arena",
+          "references": [
+            {
+              "block_id": 53811061,
+              "source_url": "https://www.are.na/block/53811061",
+              "family": "naive_grotesque",
+              "role": "primary",
+              "note": "Luminous cobalt painted volume and naive simplified modelling against a dark field. Translate its texture into finer spray and a smooth satin finish; do not borrow the fountain, birds or crowded layout.",
+              "sha256": "6845c0b507801f6c38c8424481be17828b4246acae72e3a03713c0415e53a592"
+            }
+          ],
+          "warnings": [],
+          "selection_key": "5054d89870aa51b5f94cfda464b5676d6563a7d13fc7b4e79ed62435a9aae794"
+        },
+        "last_attempt_error": null,
+        "feeling": {
+          "text": "A gentle tension between fragmented warmth and suppressed clarity, a subtle resonance of concealed affection amid fractured expression.",
+          "source_hash": "ab336ac9e5ef497331905497925eafceb67ba8adc37f7a1f7790aaa301fc4c40"
+        },
+        "input_hash": "d8619f37abf55027d17f1159d9cff1af5b2e796fef43a90026f8a8411037a7f0"
+      },
+      "image_sha256": "dec080632a380e877ad4e93ed5c9ccf9274cdcf406949b2ec58e5f7661b34365"
     }
   }
 }
