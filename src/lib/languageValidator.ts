@@ -112,18 +112,26 @@ export function analyzeGeneratedPoemLanguage(value: { title: string; poem_text: 
   ]);
 }
 
-export function analyzeGeneratedDreamLanguage(value: { title: string; dream_text: string; mood_after: string }): LanguageValidationReport {
+export function analyzeGeneratedDreamLanguage(value: {
+  title: string;
+  dream_text: string;
+  mood_after: string;
+  symbols?: string[];
+  memory_mutations?: string[];
+}): LanguageValidationReport {
   return combineLanguageReports([
     analyzeGeneratedLanguage(value.title, "title"),
     analyzeGeneratedLanguage(value.dream_text, "dream_text"),
-    analyzeGeneratedLanguage(value.mood_after, "mood_after")
+    analyzeGeneratedLanguage(value.mood_after, "mood_after"),
+    ...(value.symbols ?? []).map((symbol) => analyzeGeneratedLanguage(symbol, "symbols")),
+    ...(value.memory_mutations ?? []).map((mutation) => analyzeGeneratedLanguage(mutation, "memory_mutations"))
   ]);
 }
 
 export function formatLanguagePolicy(): string {
   return [
     "Çıktı dili: Türkçe.",
-    "Başlık, şiir, günlük ruh hali cümlesi, rüya metni ve rüya sonrası ruh hali bütünüyle Türkçe olmalı.",
+    "Başlık, şiir, günlük ruh hali cümlesi, rüya metni, simgeler, hafıza mutasyonları ve rüya sonrası ruh hali bütünüyle Türkçe olmalı.",
     "İngilizce satır, İngilizce başlık veya İngilizce açıklama yazma.",
     "Şiiri ya da rüyayı İngilizceye çevirme.",
     "Teknik alan adları yalnızca talimattır; çıktı diline ve üsluba taşınmamalıdır."

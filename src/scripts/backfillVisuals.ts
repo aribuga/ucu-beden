@@ -8,7 +8,8 @@ import {
   writeJsonFile
 } from "../lib/fileStorage";
 import { generateVisualImage } from "../lib/openaiImageProvider";
-import { todayInIstanbul } from "../lib/scheduler";
+import { assertGenerationDate, todayInIstanbul } from "../lib/scheduler";
+import { isVisualEligible } from "../lib/publicationPolicy";
 import type { DailyPoem, DreamRecord, VisualKind, VisualMetadata } from "../lib/types";
 import { createDreamVisual, createPoemVisual } from "../lib/visualEngine";
 import { findExistingVisualImage, reconcileVisualImagePath, visualImageIsUsable } from "../lib/visualFileStatus";
@@ -31,8 +32,12 @@ function optionValue(args: string[], name: string): string | undefined {
 }
 
 function numberOption(args: string[], name: string, fallback: number): number {
-  const parsed = Number(optionValue(args, name));
-  return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+  const value = optionValue(args, name);
+  if (value === undefined) return fallback;
+  if (!/^\d+$/u.test(value)) throw new Error(name + " must be a nonnegative integer");
+  const parsed = Number(value);
+  if (!Number.isSafeInteger(parsed)) throw new Error(name + " is too large");
+  return parsed;
 }
 
 function inRange(date: string, from?: string, to?: string): boolean {
@@ -66,6 +71,10 @@ async function wait(ms: number): Promise<void> {
 
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
+  const supported = /^(?:--dry-run|--images-only|--reviewed|--(?:kind|from|to|limit|delay-ms)=.+)$/u;
+  if (args.some((arg) => !supported.test(arg))) throw new Error("Unknown or incomplete visual backfill option");
+  const flags = args.map((arg) => arg.split("=")[0]);
+  if (new Set(flags).size !== flags.length) throw new Error("Duplicate visual backfill option");
   const dryRun = args.includes("--dry-run");
   const kindFilter = optionValue(args, "--kind");
   if (kindFilter && !["poem", "dream"].includes(kindFilter)) throw new Error("Use --kind=poem or --kind=dream");
@@ -74,8 +83,12 @@ async function main(): Promise<void> {
   const imagesOnly = args.includes("--images-only");
   const from = optionValue(args, "--from");
   const to = optionValue(args, "--to");
+  if (from) assertGenerationDate(from);
+  if (to) assertGenerationDate(to);
+  if (from && to && from > to) throw new Error("--from must not be later than --to");
   const limit = numberOption(args, "--limit", Number.POSITIVE_INFINITY);
   const delayMs = numberOption(args, "--delay-ms", Number(process.env.OPENAI_IMAGE_DELAY_MS) || 1_200);
+  if (!Number.isFinite(delayMs) || delayMs < 0 || delayMs > 60_000) throw new Error("Image delay must be between 0 and 60000 milliseconds");
   const shouldDelay = Boolean(process.env.OPENAI_API_KEY?.trim());
   const localDate = todayInIstanbul();
   const [allPoems, allDreams] = await Promise.all([listGeneratedPoems(), listDreams()]);
@@ -84,11 +97,7 @@ async function main(): Promise<void> {
     throw new Error("--reviewed requires one exact date (--from=DATE --to=DATE) and --kind");
   }
   const eligible = (record: DailyPoem | DreamRecord) => {
-    const generation = record.generation;
-    const text = "poem_text" in record ? record.poem_text : record.dream_text;
-    return Boolean(text?.trim()) && generation?.provider === "openai" && generation.language_validation_passed === true &&
-      (generation.surface_validation_passed === true || (reviewed && generation.surface_validation_status === "accepted_with_warning")) &&
-      inRange(record.date, from, to);
+    return isVisualEligible(record, { reviewed }) && inRange(record.date, from, to);
   };
   const poems = kindFilter === "dream" ? [] : allPoems.filter(eligible).reverse();
   const dreams = kindFilter === "poem" ? [] : allDreams.filter(eligible).reverse();

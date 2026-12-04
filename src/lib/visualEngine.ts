@@ -1,15 +1,14 @@
 import { hashSeed } from "./random";
-import type { DailyPoem, DreamRecord, VisualMetadata } from "./types";
+import type { DailyPoem, DreamRecord, VisualConcept, VisualKind, VisualMetadata } from "./types";
+import type { VisualReferenceProvenance } from "./visualStyleReferences";
 
 const styleTags = [
   "airbrush",
-  "soft blur",
-  "digital illustration",
-  "dreamy haze",
-  "selective focus",
-  "color bleeding",
-  "dream still",
-  "soft shading"
+  "painted soft volume",
+  "pigment grain",
+  "selective highlights",
+  "uncanny everyday objects",
+  "tactile airbrush"
 ];
 
 const palettes: Array<[string, string, string]> = [
@@ -20,14 +19,39 @@ const palettes: Array<[string, string, string]> = [
   ["#cf7ac8", "#8dd3e7", "#4b315f"]
 ];
 
-const negativePrompt = "photographic portraits, pensive seated figures, photographic skin and hair detail, lens blur, cinematic lighting, literal retellings, typography, logos, watermarks, grid layouts";
+const negativePrompt = "photorealistic skin or pores, glossy product advertising, cinematic film stills, generic fantasy scenery, uniform Gaussian blur, vector cut-paper shapes, low-poly game rendering, typography, logos, watermarks, reference collages";
 
 export const airbrushStyle = [
-  "Make a dreamlike digital airbrush illustration in a vertical 4:5 frame. Start with the change in feeling. Give it a physical consequence: something may lose its weight, change scale or meet another form in an impossible way. Invent that relationship anew for this work.",
-  "Draw the outer shapes as if cut by hand from a mask. Leave broad areas of flat color; spray soft, uneven pigment into just part of a shape and let the rest stay bare. Put a small, crisp overlap beside a feathered edge. Let the pigment show where the spray runs out. Keep the depth shallow. Select a dominant field color and a contrasting accent for this feeling before consulting the board. Imagine the swatches in grayscale when studying their edges so that their colors do not determine this work’s palette.",
-  "The attached board contains twelve isolated details of paint handling. Study the edge of the paint in all twelve. Invent the subject and framing independently. If a human detail is essential, draw it as a cropped graphic fragment. Fill one continuous frame.",
+  "An original painted airbrush illustration in a vertical 4:5 frame. Its world is tactile, slightly awkward and quietly uncanny. Let the physical scene carry the feeling without illustrating every line of the text.",
+  "Build simple, rounded volumes with broad sprayed color transitions and fine uneven pigment grain. Most contours gently lose themselves into adjacent color; keep just a few overlaps or tiny highlights crisp. The softness belongs to the paint and the shape, not a blur filter across the whole image. Retain dimensional, touchable forms rather than flat cut-paper silhouettes or a featureless gradient.",
+  "Use shallow space, an intimate crop and a small, deliberate palette. A tiny waxy, wet or translucent accent may glint against a quieter matte field. Painted bodies or body fragments are welcome when the scene calls for them: simplified anatomy, no photographic skin detail, no automatic portrait. Preserve the object's oddness and the unoccupied space; do not beautify it into an advertisement.",
   `Avoid ${negativePrompt}.`
 ].join(" ");
+
+export function buildVisualPrompt(kind: VisualKind, concept: VisualConcept, reference: VisualReferenceProvenance): string {
+  const role = kind === "poem"
+    ? "One suspended moment, one main physical relationship. Let the rhythm appear in spacing and tension."
+    : "One remembered dream fragment. Break one physical rule through scale, material or gravity; keep the rest of the scene quiet and coherent.";
+  const referenceNotes = reference.references.map((item, index) => {
+    const scope = item.role === "legacy"
+      ? "Fallback paint-detail board: borrow pigment and edge behavior only."
+      : item.role === "primary"
+        ? "Primary paint reference: borrow soft volume, contour behavior and the balance of matte and glint."
+        : "Secondary material reference only: borrow a small amount of its surface behavior.";
+    return `Image ${index + 1}: ${scope} ${item.note}`;
+  });
+  return [
+    `WORK\n${role}`,
+    `FEELING\n${concept.feeling}`,
+    `PHYSICAL SCENE\n${concept.scene}`,
+    `COMPOSITION\n${concept.composition}`,
+    `PALETTE\n${concept.palette}`,
+    `PAINT LANGUAGE\n${airbrushStyle}`,
+    referenceNotes.length
+      ? `REFERENCE ROLES\n${referenceNotes.join("\n")}\nUse the attached images as paint-language references only. Create the scene described above independently. Do not copy their subject, pose, layout, lettering or signature. The palette above leads; a compatible reference color may remain. Deliver one continuous image, never a board of samples.`
+      : "REFERENCE ROLES\nNo reference image is attached. Follow the written paint language and the scene above."
+  ].join("\n\n");
+}
 
 export function createPoemVisual(poem: DailyPoem): VisualMetadata {
   const palette = palettes[hashSeed(`${poem.date}:poem-visual`) % palettes.length];

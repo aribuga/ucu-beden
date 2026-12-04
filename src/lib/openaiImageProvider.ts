@@ -1,13 +1,14 @@
-import { providerFailure, retryDelay } from "./providerFailure";
 import { createHash } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
 import sharp from "sharp";
 
-import { airbrushStyle } from "./visualEngine";
-import { readVisualFeeling } from "./visualFeeling";
-import { resolvePath } from "./fileStorage";
+import { buildVisualPrompt } from "./visualEngine";
+import { readVisualConcept, VISUAL_CONCEPT_VERSION } from "./visualFeeling";
+import { listFiles, readJsonFile, resolvePath, storagePaths } from "./fileStorage";
+import { loadVisualReferences, type VisualReferenceBundle } from "./visualStyleReferences";
+import { requestVisualJson } from "./visualProviderRequest";
 import type { VisualMetadata } from "./types";
 import {
   inspectVisualImageFile,
@@ -31,8 +32,6 @@ type OpenAIImageResponse = {
   error?: { message?: string };
 };
 
-const API_URL = "https://api.openai.com/v1/images/edits";
-const STYLE_REFERENCE = "data/settings/airbrush-reference.webp";
 const FINAL_WIDTH = 768;
 const FINAL_HEIGHT = 960;
 const DEFAULT_VALIDATION_ATTEMPTS = 1;
@@ -104,37 +103,38 @@ async function requestImage(args: {
   prompt: string;
   size: OpenAIImageSize;
   quality: ImageQuality;
+  references: VisualReferenceBundle["references"];
 }): Promise<Buffer> {
-  const reference = await fs.readFile(resolvePath(STYLE_REFERENCE));
-  const form = new FormData();
-  form.set("image", new Blob([new Uint8Array(reference)], { type: "image/webp" }), "style-reference.webp");
-  form.set("model", args.model);
-  form.set("prompt", args.prompt);
-  form.set("n", "1");
-  form.set("size", args.size);
-  form.set("quality", args.quality);
-  form.set("output_format", "png");
-
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${args.apiKey}` },
-      body: form
-    });
-    const body = (await response.json()) as OpenAIImageResponse;
-    const encoded = body.data?.[0]?.b64_json;
-    if (response.ok && encoded) {
-      return Buffer.from(encoded, "base64");
+  const fields = { model: args.model, prompt: args.prompt, n: 1, size: args.size, quality: args.quality, output_format: "png" };
+  const hasReferences = args.references.length > 0;
+  let payload: BodyInit;
+  if (hasReferences) {
+    const form = new FormData();
+    for (const [index, reference] of args.references.entries()) {
+      const extension = reference.mimeType === "image/jpeg" ? "jpg" : reference.mimeType === "image/png" ? "png" : "webp";
+      form.append("image[]", new Blob([new Uint8Array(reference.data)], { type: reference.mimeType }), `style-${index + 1}.${extension}`);
     }
-
-    const failure = response.ok ? "invalid_image_payload" : providerFailure(response.status, body);
-    const delay = retryDelay(response, failure, attempt + 1);
-    if (delay === null) {
-      throw new Error(`OpenAI image HTTP ${response.status} (${failure}): ${body.error?.message ?? "no image returned"}`);
-    }
-    await new Promise(resolve => setTimeout(resolve, delay));
+    for (const [key, value] of Object.entries(fields)) form.set(key, String(value));
+    payload = form;
+  } else {
+    payload = JSON.stringify(fields);
   }
-  throw new Error("OpenAI image generation ended without an image.");
+  const body = await requestVisualJson<OpenAIImageResponse>(`https://api.openai.com/v1/images/${hasReferences ? "edits" : "generations"}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${args.apiKey}`, ...(!hasReferences ? { "Content-Type": "application/json" } : {}) },
+    body: payload
+  }, "OpenAI image", 240_000);
+  const encoded = body.data?.[0]?.b64_json;
+  if (!encoded) throw new Error("OpenAI image returned invalid_image_payload.");
+  return Buffer.from(encoded, "base64");
+}
+
+async function recentScenes(visual: VisualMetadata): Promise<string[]> {
+  const files = (await listFiles(storagePaths.visuals, ".json"))
+    .filter(file => file.endsWith(`-${visual.type}.json`) && path.basename(file).slice(0, 10) < visual.date)
+    .reverse().slice(0, 12);
+  const records = await Promise.all(files.map(file => readJsonFile<VisualMetadata | null>(file, null)));
+  return records.map(record => record?.visual_concept?.scene).filter((scene): scene is string => Boolean(scene)).slice(0, 4);
 }
 
 export async function generateVisualImage(
@@ -158,16 +158,21 @@ export async function generateVisualImage(
 
   const source = sourceText?.trim() ?? "";
   const sourceHash = promptHash(visual.type + "\n" + source);
-  let feeling = visual.feeling?.source_hash === sourceHash ? visual.feeling : undefined;
+  let concept = visual.visual_concept?.source_hash === sourceHash && visual.visual_concept.version === VISUAL_CONCEPT_VERSION
+    ? visual.visual_concept : undefined;
+  let reference: VisualReferenceBundle["provenance"] | undefined;
   let prompt = "";
+  let inputHash: string | undefined;
 
   try {
     if (!apiKey) throw new Error("OPENAI_API_KEY is not configured.");
-    if (!source) throw new Error("Feeling extraction requires the published text.");
-    if (!feeling?.text) {
-      feeling = { text: await readVisualFeeling(apiKey, visual.type, source), source_hash: sourceHash };
-    }
-    prompt = `FEELING\n${feeling.text}\n\nSTYLE\n${airbrushStyle}`;
+    if (!source) throw new Error("Visual reading requires the published text.");
+    concept ??= await readVisualConcept(apiKey, visual.type, source, sourceHash, await recentScenes(visual));
+    const references = await loadVisualReferences({ date: visual.date, kind: visual.type, sourceHash, previous: visual.style_reference });
+    reference = references.provenance;
+    prompt = buildVisualPrompt(visual.type, concept, reference);
+    inputHash = promptHash(JSON.stringify({ prompt, sourceHash, model, apiSize, quality, style: reference.version,
+      references: reference.references.map(item => ({ id: item.block_id, sha256: item.sha256, role: item.role })) }));
     const fileName = `${visual.date}-${visual.type}.${format}`;
     const publicPath = publicVisualImagePath(visual.date, visual.type, format);
     const diskPath = resolvePath(`public/generated/visuals/${fileName}`);
@@ -176,9 +181,14 @@ export async function generateVisualImage(
     let lastInspection: VisualImageInspection | null = null;
     const attempts = validationAttempts();
     for (let attempt = 1; attempt <= attempts; attempt += 1) {
-      const rawImage = await requestImage({ apiKey, model, prompt, size: apiSize, quality });
+      const rawImage = await requestImage({ apiKey, model, prompt, size: apiSize, quality, references: references.references });
       const tempPath = `${diskPath}.tmp-${process.pid}-${Date.now()}-${attempt}.${format}`;
-      await writeAirbrushImage(rawImage, tempPath, format);
+      try {
+        await writeAirbrushImage(rawImage, tempPath, format);
+      } catch (error) {
+        await fs.rm(tempPath, { force: true });
+        throw error;
+      }
       const inspection = await inspectVisualImageFile(tempPath);
       if (inspection.usable) {
         await fs.rename(tempPath, diskPath);
@@ -221,13 +231,21 @@ export async function generateVisualImage(
       api_size: apiSize,
       quality,
       output_format: format,
-      feeling,
+      feeling: { text: concept.feeling, source_hash: sourceHash },
+      visual_concept: concept,
+      style_reference: reference,
       visual_prompt: prompt,
       prompt_hash: promptHash(prompt),
+      input_hash: inputHash,
       fallback: false,
-      error: null
+      error: null,
+      last_attempt_error: null
     }, "ready");
   } catch (error) {
+    // A failed forced replacement must not hide a previously usable published cover.
+    if (staleInspection?.usable) {
+      return withImageStatus({ ...visual, fallback: false, error: null, last_attempt_error: shortError(error) }, "ready");
+    }
     return withImageStatus({
       ...visual,
       aspect_ratio: "4:5",
@@ -238,9 +256,12 @@ export async function generateVisualImage(
       api_size: apiSize,
       quality,
       output_format: format,
-      feeling,
+      feeling: concept ? { text: concept.feeling, source_hash: sourceHash } : undefined,
+      visual_concept: concept,
+      style_reference: reference,
       visual_prompt: prompt,
       prompt_hash: prompt ? promptHash(prompt) : undefined,
+      input_hash: inputHash,
       fallback: true,
       error: staleImageIssue
         ? `${shortError(error)}; stored image is not usable: ${staleImageIssue}`

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       force_regenerate:
-        description: "Regenerate the selected dream even if it already exists"
+        description: "Retry a provisional dream; published text is protected"
         required: false
         default: false
         type: boolean
@@ -14,8 +14,10 @@ on:
         default: ""
         type: string
   schedule:
-    # GitHub schedule uses UTC. 05:37 UTC = 08:37 Europe/Istanbul.
+    # Retry after each morning backup; generation is idempotent.
     - cron: "37 5 * * *"
+    - cron: "37 6 * * *"
+    - cron: "37 7 * * *"
 
 permissions:
   contents: write
@@ -32,23 +34,34 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # A queued dream must see the latest completed morning generation.
+          ref: ${{ github.ref }}
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - name: Install
+        id: install
         run: npm ci
+      - name: Cache curated style references
+        uses: actions/cache@v4
+        with:
+          path: .cache/visual-references
+          key: ${{ runner.os }}-visual-refs-${{ hashFiles('data/settings/visual_style.json') }}-${{ github.run_id }}
+          restore-keys: |
+            ${{ runner.os }}-visual-refs-${{ hashFiles('data/settings/visual_style.json') }}-
       - name: Log schedule timing
         env:
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule || '' }}
           TARGET_CRON_UTC: "37 5 * * *"
-          TARGET_LOCAL_TIME: "08:37 Europe/Istanbul"
+          TARGET_LOCAL_TIME: "08:37, 09:37, or 10:37 Europe/Istanbul"
         run: |
           node <<'NODE'
           const now = new Date();
           const schedule = process.env.GITHUB_EVENT_SCHEDULE || "manual_or_push";
-          const targetCron = process.env.TARGET_CRON_UTC;
+          const targetCron = schedule === "manual_or_push" ? process.env.TARGET_CRON_UTC : schedule;
           const targetLocalTime = process.env.TARGET_LOCAL_TIME;
           const localParts = new Intl.DateTimeFormat("en-GB", {
             timeZone: "Europe/Istanbul",
@@ -102,11 +115,13 @@ jobs:
           OPENAI_IMAGE_FORMAT: ${{ vars.OPENAI_IMAGE_FORMAT }}
         run: npm run backfill:visuals -- --limit=4
       - name: Commit and push night data
+        if: ${{ always() && steps.install.outcome == 'success' }}
         run: |
-          if git diff --quiet -- data public/generated/visuals; then echo "No night data changes; dream generation was safely skipped."; exit 0; fi
+          git add -- data
+          if [ -d public/generated/visuals ]; then git add -- public/generated/visuals; fi
+          if git diff --cached --quiet; then echo "No night data changes; dream generation was safely skipped."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data public/generated/visuals
           git commit -m "UCU BEDEN / gece rüya kaydı"
           git push
 

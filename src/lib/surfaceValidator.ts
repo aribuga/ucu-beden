@@ -1,6 +1,10 @@
 import { listGeneratedPoems, listMemoryTraces, listSources, readWorld } from "./fileStorage";
 import { tokenize } from "./inputPoems";
 import { validateMemoryPromptFragments } from "./memoryTraceEngine";
+import { geneticCopyMatches, readGeneticLines } from "./geneticSafety";
+import { isBlockingSurfaceViolation } from "./publicationPolicy";
+import { sourcePublicTextUnsafeMatches, sourceUnsafeTermSet } from "./sourceInfluence";
+import { matchesSurfaceNoun } from "./turkishSurface";
 import type {
   DailyPoem,
   DreamRecord,
@@ -16,9 +20,12 @@ import type {
 type GeneratedSurfaceText = {
   title: string;
   poem_text: string;
+  auxiliary_text?: string[];
 };
 
 export type SurfaceAnalysisContext = {
+  date?: string;
+  geneticLines?: string[];
   mode?: "poem" | "dream";
   world?: World;
   repetition?: RepetitionPressure;
@@ -89,6 +96,44 @@ function termsSeenAcrossDocuments(documents: string[], minimumDocuments: number)
 function ngrams(value: string, size: number): string[] {
   const words = tokenize(value);
   return words.slice(0, Math.max(0, words.length - size + 1)).map((_, index) => words.slice(index, index + size).join(" "));
+}
+
+/** A headline's initial capital alone cannot make an ordinary word a banned name. */
+function supportedSourceEntityTerms(sources: SourceBundle[], titles: string[]): Set<string> {
+  const candidates = new Set(sources.flatMap((source) => [
+    ...sourceUnsafeTermSet(source.rss?.items ?? [], source),
+    ...(source.rss?.dailyMoodSummary.externalKnowledgeFragments ?? []).flatMap((item) => tokenize(item.title))
+  ]));
+  const titleWords = titles.map((title) => Array.from(title.matchAll(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu), (match) => match[0]));
+  const lowercaseUses = new Set(titleWords.flatMap((words) => words.filter((word) => /^\p{Ll}/u.test(word)).flatMap(tokenize)));
+  const supported = new Set<string>();
+  for (const words of titleWords) {
+    const capitalized = words.filter((word) => /^\p{Lu}/u.test(word));
+    const titleCase = words.length >= 3 && capitalized.length / words.length >= 0.7;
+    words.forEach((word, index) => {
+      const acronym = /^\p{Lu}{2,}(?:['’]\p{L}+)?$/u.test(word);
+      const properSuffix = /^\p{Lu}\p{L}+['’]\p{L}+$/u.test(word);
+      if (!/^\p{Lu}/u.test(word) || (!acronym && !properSuffix && (index === 0 || titleCase))) return;
+      for (const term of tokenize(word.split(/['’]/u)[0])) {
+        if (candidates.has(term) && !technicalStopWords.has(term) && (acronym || properSuffix || !lowercaseUses.has(term))) supported.add(term);
+      }
+    });
+  }
+  return supported;
+}
+
+function sourceCopyMatches(fields: string[], sources: SourceBundle[]): string[] {
+  const titles = sources.flatMap((source) => [
+    ...(source.rss?.items ?? []).map((item) => item.title),
+    ...(source.rss?.dailyMoodSummary.externalKnowledgeFragments ?? []).map((item) => item.title)
+  ]);
+  const names = supportedSourceEntityTerms(sources, titles);
+  const sourcePhrases = new Set(titles.flatMap((title) => ngrams(title, 4)));
+  // Return category codes only. Raw names and copied clauses never become retry instructions.
+  return distinct(fields.flatMap((field) => [
+    ...sourcePublicTextUnsafeMatches(field, names),
+    ...(ngrams(field, 4).some((phrase) => sourcePhrases.has(phrase)) ? ["raw_sentence_overlap"] : [])
+  ]));
 }
 
 function repeatedRecentPhrases(poems: DailyPoem[]): string[] {
@@ -182,7 +227,7 @@ export function stripGeneratedSignature(text: string): string {
 function matchedTerms(value: string, terms: string[]): string[] {
   const candidate = tokenize(value);
   return terms.filter((term) =>
-    candidate.some((candidateTerm) => candidateTerm === term || (candidateTerm.length >= 5 && term.length >= 5 && candidateTerm.slice(0, 5) === term.slice(0, 5)))
+    candidate.some((candidateTerm) => matchesSurfaceNoun(candidateTerm, term))
   );
 }
 
@@ -230,12 +275,16 @@ export async function analyzeGeneratedPoemSurface(
   poem: GeneratedSurfaceText,
   context: SurfaceAnalysisContext = {}
 ): Promise<SurfaceValidationReport> {
-  const [world, recentPoems, traces, sources] = await Promise.all([
+  const [world, allRecentPoems, allTraces, allSources, geneticLines] = await Promise.all([
     context.world ? Promise.resolve(context.world) : readWorld(),
     context.recentPoems ? Promise.resolve(context.recentPoems) : listGeneratedPoems(),
     context.traces ? Promise.resolve(context.traces) : listMemoryTraces(),
-    context.sources ? Promise.resolve(context.sources) : listSources()
+    context.sources ? Promise.resolve(context.sources) : listSources(),
+    context.geneticLines ? Promise.resolve(context.geneticLines) : readGeneticLines()
   ]);
+  const recentPoems = allRecentPoems.filter((record) => !context.date || record.date < context.date);
+  const traces = allTraces.filter((trace) => !context.date || trace.date <= context.date);
+  const sources = allSources.filter((source) => !context.date || source.date <= context.date);
   const denylist = buildSurfaceDenylist({
     world,
     recentPoems,
@@ -264,8 +313,11 @@ export async function analyzeGeneratedPoemSurface(
         )
       ])
     : [];
-  const unsafe = await validateMemoryPromptFragments([poem.title, body], sources);
-  const selfExplanation = selfExplanationPatterns.filter((pattern) => pattern.test(body)).map(() => "self_explanation");
+  const publicFields = [poem.title, body, ...(poem.auxiliary_text ?? [])];
+  const unsafe = await validateMemoryPromptFragments(publicFields, sources);
+  const sourceCopies = sourceCopyMatches(publicFields, sources);
+  const copiedGenetics = geneticCopyMatches(publicFields.join("\n"), geneticLines);
+  const selfExplanation = selfExplanationPatterns.filter((pattern) => pattern.test(publicFields.join("\n"))).map(() => "self_explanation");
   const homePlaceMatches = distinct([...homeMatches, ...walkMatches]);
   const violations: SurfaceViolation[] = [];
 
@@ -281,7 +333,8 @@ export async function analyzeGeneratedPoemSurface(
     sourcePoemReuse.length >= (context.mode === "dream" ? 3 : 2) ? "severe" : "warning",
     sourcePoemReuse
   );
-  pushViolation(violations, "raw_source_unsafe", "severe", unsafe.valid ? [] : ["unsafe_public_text"]);
+  pushViolation(violations, "raw_source_unsafe", "severe", [...(unsafe.valid ? [] : ["unsafe_public_text"]), ...sourceCopies]);
+  pushViolation(violations, "genetic_copy", "severe", copiedGenetics);
   pushViolation(violations, "self_explanation", "severe", selfExplanation);
 
   return metadataReport({
@@ -294,11 +347,11 @@ export async function analyzeGeneratedPoemSurface(
 }
 
 export async function analyzeGeneratedDreamSurface(
-  dream: { title: string; dream_text: string },
+  dream: { title: string; dream_text: string; auxiliary_text?: string[] },
   context: SurfaceAnalysisContext = {}
 ): Promise<SurfaceValidationReport> {
   return analyzeGeneratedPoemSurface(
-    { title: dream.title, poem_text: dream.dream_text },
+    { title: dream.title, poem_text: dream.dream_text, auxiliary_text: dream.auxiliary_text },
     { ...context, mode: "dream" }
   );
 }
@@ -327,7 +380,9 @@ export function surfaceMetadata(report: SurfaceValidationReport, retryCount: num
     home_place_leak_score: report.home_place_leak_score,
     repeated_phrase_score: report.repeated_phrase_score,
     signature_ignored_from_analysis: report.signature_ignored_from_analysis,
-    surface_validation_status: report.severe ? "accepted_with_warning" as const : report.final_status
+    surface_validation_status: report.surface_violations.some(isBlockingSurfaceViolation)
+      ? "rejected_for_retry" as const
+      : report.severe ? "accepted_with_warning" as const : report.final_status
   };
 }
 

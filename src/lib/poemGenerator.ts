@@ -1,4 +1,4 @@
-import { buildCompactPoemPrompt, buildOrganicFallbackTitle } from "./compactCreativePrompt";
+import { buildCompactPoemPrompt, buildOrganicFallbackTitle, selectCompactPoemMemory } from "./compactCreativePrompt";
 import {
   buildGenerationContextPacket,
   filterGenerationSurfaceTerms,
@@ -8,12 +8,16 @@ import {
   generationFallbackTerms,
   type GenerationContextPacketInput
 } from "./generationContextPacket";
-import { listGeneratedPoems } from "./fileStorage";
+import { listGeneratedPoems, listMemoryTraces, listSources } from "./fileStorage";
 import { tokenize, topWords } from "./inputPoems";
 import { buildImageMutations, extractImages } from "./memoryEngine";
 import { formatMoodSentence } from "./moodSentence";
 import { analyzeGeneratedPoemLanguage, formatLanguagePolicy, formatLanguageRetryConstraints, languageMetadata } from "./languageValidator";
 import { seededMany } from "./random";
+import { requestCreativeJson } from "./textProvider";
+import { withPublicationDecision } from "./publicationPolicy";
+import { readGeneticLines } from "./geneticSafety";
+import { extractEpisodicMemory } from "./episodicMemory";
 import {
   analyzeGeneratedPoemSurface,
   formatStrictSurfaceRetryConstraints,
@@ -25,8 +29,6 @@ import { buildUcuBedenVoicePrompt } from "./ucuBedenVoicePrompt";
 
 type OpenAIPoemResult = { poem: string | null; moodSentence: string | null; model: string | null; error: string | null };
 type OpenAITitleResult = { title: string | null; model: string | null; error: string | null };
-type StructuredPoemResponse = { poem?: unknown; mood_sentence?: unknown };
-type StructuredTitleResponse = { title?: unknown };
 
 export type GenerateTitleForPoemWithLLMInput = {
   poemText: string;
@@ -113,30 +115,6 @@ export function buildPoemPrompt(context: GenerationContext, retryReport?: Surfac
   return buildCompactPoemPrompt(context, { surface: retryReport, language: languageRetryReport });
 }
 
-function parseStructuredPoemResponse(text: string): StructuredPoemResponse | null {
-  const withoutFence = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
-  const start = withoutFence.indexOf("{");
-  const end = withoutFence.lastIndexOf("}");
-  try {
-    const parsed = JSON.parse(start >= 0 && end > start ? withoutFence.slice(start, end + 1) : withoutFence) as unknown;
-    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed as StructuredPoemResponse : null;
-  } catch {
-    return null;
-  }
-}
-
-function parseStructuredTitleResponse(text: string): StructuredTitleResponse | null {
-  const withoutFence = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
-  const start = withoutFence.indexOf("{");
-  const end = withoutFence.lastIndexOf("}");
-  try {
-    const parsed = JSON.parse(start >= 0 && end > start ? withoutFence.slice(start, end + 1) : withoutFence) as unknown;
-    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed as StructuredTitleResponse : null;
-  } catch {
-    return null;
-  }
-}
-
 function cleanSingleLine(value: string): string {
   return value.replace(/\s+/g, " ").trim().replace(/^["'“”]+|["'“”]+$/g, "");
 }
@@ -181,10 +159,6 @@ function uniqueMoodSentence(context: GenerationContext, candidate: string | null
   const previous = new Set(context.state.mood_history.map((entry) => normalizedForComparison(entry.sentence)));
   if (candidate && !previous.has(normalizedForComparison(candidate))) return candidate;
   return buildFallbackMoodSentence(context);
-}
-
-function wait(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 function dominantMoodWords(mood: Mood, limit = 3): string[] {
@@ -256,133 +230,56 @@ function buildTitlePrompt(params: GenerateTitleForPoemWithLLMInput, rejectedTitl
 }
 
 async function tryOpenAIPoem(context: GenerationContext, retryReport?: SurfaceValidationReport, languageRetryReport?: LanguageValidationReport): Promise<OpenAIPoemResult> {
-  const apiKey = process.env.OPENAI_API_KEY;
   const model = process.env.OPENAI_MODEL || "gpt-4.1-mini";
-  if (!apiKey) return { poem: null, moodSentence: null, model, error: "OPENAI_API_KEY is not set" };
-  let lastError = "OpenAI request failed";
-  for (let attempt = 1; attempt <= 3; attempt += 1) {
-    try {
-      const response = await fetch("https://api.openai.com/v1/responses", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
-        body: JSON.stringify({
-          model,
-          input: buildCompactPoemPrompt(context, { surface: retryReport, language: languageRetryReport }),
-          temperature: 0.85,
-          max_output_tokens: 700,
-          text: {
-            format: {
-              type: "json_schema",
-              name: "ucu_beden_daily_poem",
-              strict: true,
-              schema: {
-                type: "object",
-                properties: { poem: { type: "string" }, mood_sentence: { type: "string" } },
-                required: ["poem", "mood_sentence"],
-                additionalProperties: false
-              }
-            }
-          }
-        })
-      });
-      if (!response.ok) {
-        lastError = `OpenAI returned ${response.status}`;
-        if ((response.status === 429 || response.status >= 500) && attempt < 3) {
-          await wait(1000 * attempt);
-          continue;
-        }
-        return { poem: null, moodSentence: null, model, error: lastError };
-      }
-      const data = await response.json() as { output_text?: string; output?: Array<{ content?: Array<{ text?: string }> }> };
-      const text = data.output_text ?? data.output?.flatMap((item) => item.content ?? []).map((content) => content.text).filter(Boolean).join("\n") ?? null;
-      if (!text?.trim()) return { poem: null, moodSentence: null, model, error: "OpenAI response had no text output" };
-      const structured = parseStructuredPoemResponse(text);
-      if (!structured || typeof structured.poem !== "string" || !structured.poem.trim()) {
-        return { poem: text.trim(), moodSentence: null, model, error: null };
-      }
-      return {
-        poem: structured.poem.trim(),
-        moodSentence: typeof structured.mood_sentence === "string" ? structured.mood_sentence : null,
-        model,
-        error: null
-      };
-    } catch (error) {
-      lastError = error instanceof Error ? error.message : "OpenAI request failed";
-      if (attempt < 3) await wait(1000 * attempt);
+  const result = await requestCreativeJson({
+    model,
+    input: buildCompactPoemPrompt(context, { surface: retryReport, language: languageRetryReport }),
+    temperature: 0.85,
+    maxOutputTokens: 700,
+    name: "ucu_beden_daily_poem",
+    schema: {
+      type: "object",
+      properties: { poem: { type: "string" }, mood_sentence: { type: "string" } },
+      required: ["poem", "mood_sentence"],
+      additionalProperties: false
     }
-  }
-  return { poem: null, moodSentence: null, model, error: lastError };
+  });
+  const valid = typeof result.payload?.poem === "string" && result.payload.poem.trim() &&
+    typeof result.payload.mood_sentence === "string";
+  return {
+    poem: valid ? (result.payload!.poem as string).trim() : null,
+    moodSentence: valid ? result.payload!.mood_sentence as string : null,
+    model,
+    error: valid ? null : result.error ?? "OpenAI poem payload failed its schema"
+  };
 }
 
 export async function generateTitleForPoemWithLLM(params: GenerateTitleForPoemWithLLMInput): Promise<OpenAITitleResult> {
-  const apiKey = process.env.OPENAI_API_KEY;
   const model = process.env.OPENAI_TITLE_MODEL || process.env.OPENAI_MODEL || "gpt-4.1-mini";
-  if (!apiKey) return { title: null, model, error: "OPENAI_API_KEY is not set" };
-
   let lastError = "OpenAI title request failed";
   const rejectedTitles: string[] = [];
   for (let attempt = 1; attempt <= 3; attempt += 1) {
-    try {
-      const response = await fetch("https://api.openai.com/v1/responses", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
-        body: JSON.stringify({
-          model,
-          input: buildTitlePrompt(params, rejectedTitles),
-          temperature: 0.9,
-          max_output_tokens: 80,
-          text: {
-            format: {
-              type: "json_schema",
-              name: "ucu_beden_poem_title",
-              strict: true,
-              schema: {
-                type: "object",
-                properties: { title: { type: "string" } },
-                required: ["title"],
-                additionalProperties: false
-              }
-            }
-          }
-        })
-      });
-      if (!response.ok) {
-        lastError = `OpenAI title returned ${response.status}`;
-        if ((response.status === 429 || response.status >= 500) && attempt < 3) {
-          await wait(1000 * attempt);
-          continue;
-        }
-        return { title: null, model, error: lastError };
+    const result = await requestCreativeJson({
+      model,
+      input: buildTitlePrompt(params, rejectedTitles),
+      temperature: 0.9,
+      maxOutputTokens: 80,
+      name: "ucu_beden_poem_title",
+      schema: {
+        type: "object", properties: { title: { type: "string" } },
+        required: ["title"], additionalProperties: false
       }
-
-      const data = await response.json() as { output_text?: string; output?: Array<{ content?: Array<{ text?: string }> }> };
-      const text = data.output_text ?? data.output?.flatMap((item) => item.content ?? []).map((content) => content.text).filter(Boolean).join("\n") ?? null;
-      if (!text?.trim()) {
-        lastError = "OpenAI title response had no text output";
-        continue;
-      }
-
-      const structured = parseStructuredTitleResponse(text);
-      const title = typeof structured?.title === "string" ? cleanSingleLine(structured.title) : null;
-      if (!title) {
-        lastError = "OpenAI response had no valid title payload";
-        continue;
-      }
-
-      const rejectionReason = titleRejectedByPattern(title, params.poemText);
-      if (rejectionReason) {
-        rejectedTitles.push(`${title} (${rejectionReason})`);
-        lastError = rejectionReason;
-        continue;
-      }
-
-      return { title, model, error: null };
-    } catch (error) {
-      lastError = error instanceof Error ? error.message : "OpenAI title request failed";
-      if (attempt < 3) await wait(1000 * attempt);
+    });
+    if (!result.payload) return { title: null, model, error: result.error };
+    const title = typeof result.payload.title === "string" ? cleanSingleLine(result.payload.title) : null;
+    const rejectionReason = title ? titleRejectedByPattern(title, params.poemText) : "invalid title payload";
+    if (!title || rejectionReason) {
+      if (title) rejectedTitles.push(title + " (" + rejectionReason + ")");
+      lastError = rejectionReason ?? "invalid title payload";
+      continue;
     }
+    return { title, model, error: null };
   }
-
   return { title: null, model, error: lastError };
 }
 
@@ -423,6 +320,11 @@ function fallbackTitleFor(text: string, context: GenerationContext, strict = fal
 }
 
 export async function generatePoemWithLLM(context: GenerationContext): Promise<DailyPoem> {
+  const memorySelection = selectCompactPoemMemory(context, await listMemoryTraces());
+  context = { ...context, memory_selection: memorySelection, memory_fragments: memorySelection.memory_prompt_fragments };
+  const geneticLines = await readGeneticLines();
+  const validationSources = [...(await listSources()).filter((source) => source.date < context.date), context.sources];
+  const surfaceContext = { mode: "poem" as const, date: context.date, world: context.world, repetition: context.repetition_pressure, geneticLines, sources: validationSources };
   let llmResult = await tryOpenAIPoem(context);
   let openAIText = llmResult.poem?.trim();
   let retryCount = 0;
@@ -432,8 +334,8 @@ export async function generatePoemWithLLM(context: GenerationContext): Promise<D
   while (openAIText) {
     const candidatePoemText = stripGeneratedSignature(openAIText);
     candidateReport = await analyzeGeneratedPoemSurface(
-      { title: "", poem_text: candidatePoemText },
-      { mode: "poem", world: context.world, repetition: context.repetition_pressure }
+      { title: "", poem_text: candidatePoemText, auxiliary_text: [llmResult.moodSentence ?? ""] },
+      surfaceContext
     );
     candidateLanguageReport = analyzeGeneratedPoemLanguage({
       title: "",
@@ -457,10 +359,10 @@ export async function generatePoemWithLLM(context: GenerationContext): Promise<D
   const poemText = stripGeneratedSignature(openAIText || mockPoem(context));
   const moodSentence = uniqueMoodSentence(context, openAIText ? validMoodSentence(llmResult.moodSentence) : null);
   const recentTitles = (await listGeneratedPoems())
-    .filter((poem) => poem.date !== context.date)
+    .filter((poem) => poem.date < context.date)
     .slice(-20)
     .map((poem) => poem.title);
-  const titleResult = await generateTitleForPoemWithLLM({
+  const titleResult = openAIText ? await generateTitleForPoemWithLLM({
     poemText,
     moodSentence,
     date: context.date,
@@ -468,17 +370,17 @@ export async function generatePoemWithLLM(context: GenerationContext): Promise<D
     recentTitles,
     repetition_pressure: context.repetition_pressure,
     memory_selection: context.memory_selection
-  });
+  }) : { title: null, model: llmResult.model, error: llmResult.error };
   const llmTitle = validLlmTitle(titleResult.title, poemText, context);
   const titleGeneration: TitleGenerationSource = llmTitle ? "llm_after_poem" : "fallback_dominant_words";
   const title = llmTitle ?? fallbackTitleFor(poemText, context);
   const packet = buildGenerationContextPacket(packetInput(context));
   const surfaceReport = await analyzeGeneratedPoemSurface(
-    { title, poem_text: poemText },
-    { mode: "poem", world: context.world, repetition: context.repetition_pressure }
+    { title, poem_text: poemText, auxiliary_text: [moodSentence] },
+    surfaceContext
   );
   const languageReport = analyzeGeneratedPoemLanguage({ title, poem_text: poemText, mood_sentence: moodSentence });
-  return {
+  const poem: DailyPoem = withPublicationDecision({
     date: context.date,
     title,
     title_generation: titleGeneration,
@@ -507,5 +409,16 @@ export async function generatePoemWithLLM(context: GenerationContext): Promise<D
     },
     analysis: { ...analyzeGeneratedPoem(poemText, context), mood_sentence: moodSentence },
     repetition_pressure: context.repetition_pressure
-  };
+  });
+  if (poem.generation.publication?.publishable) {
+    const episode = await extractEpisodicMemory({ date: poem.date, poemText: poem.poem_text, sources: [context.sources], geneticLines });
+    const images = episode.images.map((image) => image.text);
+    poem.analysis = {
+      ...poem.analysis,
+      episode,
+      new_images: images,
+      image_mutations: buildImageMutations(images, context.date)
+    };
+  }
+  return poem;
 }

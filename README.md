@@ -8,6 +8,8 @@ The current system keeps complexity mostly inside the engine: sources are digest
 
 ## Install
 
+Use Node.js 22.9 or newer. The generation CLI uses its optional environment-file loading flag.
+
 ```bash
 npm install
 ```
@@ -16,9 +18,12 @@ npm install
 
 Copy `.env.example` to `.env.local` if you want live services.
 
+The `generate:today`, `generate:dream`, `catchup:dreams`, `backfill:visuals`, and `digest:sources` commands read `.env.local` when it exists. Variables already set in the host environment, including GitHub Actions secrets, take precedence over values in that file. A missing file is allowed; test commands do not load it.
+
 ```txt
 OPENAI_API_KEY=
 OPENAI_MODEL=
+OPENAI_EPISODE_MODEL=
 OPENAI_IMAGE_MODEL=gpt-image-2.6-flare
 OPENAI_IMAGE_SIZE=768x960
 OPENAI_IMAGE_QUALITY=low
@@ -29,9 +34,9 @@ WEATHER_API_KEY=
 NEXT_PUBLIC_BASE_PATH=
 ```
 
-If keys are missing, UCU BEDEN keeps working with deterministic mock sources, a mock poem generator, and visual metadata fallbacks.
+Missing source services use deterministic source fallbacks. Missing or failing text generation creates a private provisional attempt under `data/provisional/`; it does not publish a new poem, increment age, or count memories as recalled. Existing published pages and visual fallbacks remain available.
 
-OpenAI 500/429 responses are treated as temporary failures and retried before the mock poem generator is used. Generated poem JSON includes `generation.provider` so API usage can be checked after a run.
+Transient connections, rate limits and 5xx responses retry before falling back. Billing/quota errors do not repeatedly consume attempts. Generated records include `generation.provider` and a versioned publication decision. See [Recoverable generation and character development](docs/EVOLVING_POET.md).
 
 ## Input Poems
 
@@ -71,7 +76,7 @@ npm run generate:today
 
 The script:
 
-- skips today if a poem already exists,
+- recovers incomplete generation journals, then preserves already published text,
 - scans and analyzes `poems_input/`,
 - gathers live or fallback sources,
 - digests RSS/source material into private factual records and public-safe poetic cues,
@@ -80,17 +85,20 @@ The script:
 - selects a small set of memory traces instead of sending the whole memory store,
 - sends a compact Turkish OpenAI prompt,
 - validates language, raw source leakage, repeated surfaces, and title surfaces,
-- writes `data/generated_poems/YYYY-MM-DD.json`,
+- extracts a small evidence-linked episode from accepted text,
+- journals the accepted candidate before writing `data/generated_poems/YYYY-MM-DD.json`,
 - writes `data/daily_life/YYYY-MM-DD.json`,
 - writes source digestion to `data/source_digests/YYYY-MM-DD.json`,
-- writes poem visual metadata to `data/visuals/YYYY-MM-DD-poem.json`,
-- updates state, trace recall metadata, memory reports, vocabulary memory, image mutations, and yearly reports.
+- updates state, trace recall metadata, memory reports, vocabulary memory, image mutations, and yearly reports idempotently,
+- records completion before independently repairing visual metadata at `data/visuals/YYYY-MM-DD-poem.json`.
 
-Force regeneration:
+Retry an unpublished attempt (ordinary reruns also retry provisional attempts):
 
 ```bash
 npm run generate:today -- --force
 ```
+
+Published text is immutable, including with `--force`. A rejected or mock attempt exits with code 2 and stays outside the public archive. New poems cannot be inserted behind a newer published poem without a separate reviewed migration.
 
 ## Dream Generation
 
@@ -105,7 +113,7 @@ data/dreams/YYYY-MM-DD.json
 data/visuals/YYYY-MM-DD-dream.json
 ```
 
-Use `npm run generate:dream -- --date=YYYY-MM-DD` for a specific day. Existing dreams are safely skipped unless `--force` is supplied.
+Use `npm run generate:dream -- --date=YYYY-MM-DD` for a specific completed day. Existing dreams are preserved, including with `--force`. `npm run catchup:dreams` retries up to three recent missing dreams from the new lifecycle; it does not fill historical archive gaps.
 
 Dreams can use the day's poem, rich daily life, repeated motifs, outside residue, and dim/suppressed memory. Dream generation weights suppressed/repressed traces more strongly and can mark dream-return relations in memory.
 
@@ -162,7 +170,7 @@ Logo files live in `public/logo.svg`, `public/footer-logo.svg`, and `public/asse
 
 ## Age
 
-Every generated day adds 1 month. 12 generated days equal 1 year. Life stages are never hardcoded.
+Every accepted day adds 1 month. 12 accepted days equal 1 year. Provisional attempts add neither days nor months. Existing historical ages, including legacy fallback days, are preserved; life stages are never hardcoded.
 
 ## Memory
 
@@ -178,7 +186,9 @@ Each memory trace is a lived residue rather than a simple word counter. Traces c
 
 Generation does not dump all memory into the prompt. `selectMemoryForGeneration(...)` chooses a small set of direct, indirect, suppressed, and long-term traces. Selected trace IDs are stored in poem/dream metadata, and successful generation updates recall counts, `last_recalled_at`, dream-return links, and the public memory report.
 
-`memory_density` remains only for backward compatibility. The UI now presents memory through climate/report language, not as a numeric capacity meter.
+`memory_density` reflects a bounded active field: recent or reactivated traces, emotional weight and unresolved tensions, independent of archive size. The UI continues to use climate/report language. Lifetime recall counts remain audit evidence; repeated use cools over seven days rather than becoming a permanent ban.
+
+New poems carry `analysis.episode` with exact source spans and hashes; interpretations stay separate from original text. `state.character_evolution` derives a multi-day emotional background, a small decaying previous-dream effect, grounded unfinished intentions, and at most two modest writing preference changes at each 12-day boundary. Only compact qualitative cues enter creative prompts.
 
 Useful commands:
 
@@ -266,11 +276,11 @@ Next phase ideas:
 
 ## Visual Generation
 
-Poem and dream visuals use separate prompt rules and a `4:5` portrait aspect ratio. With `OPENAI_API_KEY`, the Image API generates a native 4:5 portrait and `sharp` softens its contours and adds fine grain to the final `768x960` image. Files are stored under `public/generated/visuals/`; metadata under `data/visuals/` records the public `image_path`, provider, model, API size, final size, quality, format, prompt hash, fallback state, and any short error.
+Poem and dream visuals share a tactile airbrush paint language in a `4:5` portrait aspect ratio. With `OPENAI_API_KEY`, the Image API generates a portrait; `sharp` normalizes its dimensions and file format to the final `768x960` image. Paint softness and grain come from the generation prompt and references, not a postprocessing blur. Files are stored under `public/generated/visuals/`; metadata under `data/visuals/` records the actual concept, reference IDs and byte hashes, prompt/input fingerprints, provider settings and fallback state.
 
-Before generating a visual, a text model reads the complete Turkish poem or dream and describes its feeling in one or two short English sentences. The image model receives that feeling, a shared English digital airbrush prompt and a board of twelve cropped paint samples. Each work supplies the palette and composition of its 4:5 illustration.
+Before generating a visual, a text model reads the complete Turkish poem or dream and proposes one physical image, its feeling, composition and palette. The image model receives that concept, the shared paint language and actual images selected from a curated Are.na pool. Poems use one primary reference; dreams may add a material reference. Selection is reproducible, recent references are deprioritized, and verified cache/local/text-only fallbacks keep external failures from blocking generation. See [IMAGE_GENERATION.md](docs/IMAGE_GENERATION.md) and the [2026-12-04 review](docs/REVIEW-2026-12-04.md).
 
-The default model is `gpt-image-2.6-flare`, quality is `low`, and format is `webp`. These can be changed with the image environment variables above. If the key is missing or the API fails, poem and dream generation continue and the existing deterministic lo-fi metadata fallback remains visible.
+The default model is `gpt-image-2.6-flare`, quality is `low`, and format is `webp`. These can be changed with the image environment variables above. If image generation fails, accepted text and its memory commit stay complete and the visual can be repaired later. A missing text API key creates a provisional attempt instead of new published life.
 
 Generate missing historical metadata and images sequentially:
 
@@ -343,9 +353,9 @@ If OpenAI is unavailable, deterministic digestion still creates varied category-
 
 ## GitHub Actions And Pages
 
-`.github/workflows/daily-poem-and-deploy.yml` targets `05:07 UTC`, which is `08:07 Europe/Istanbul`.
+`.github/workflows/daily-poem-and-deploy.yml` targets `08:07`, `09:07`, and `10:07 Europe/Istanbul`.
 
-`.github/workflows/night-dream-and-deploy.yml` targets `05:37 UTC`, which is `08:37 Europe/Istanbul`, after the morning poem has had time to finish. GitHub schedules are best-effort and can arrive late; duplicate-safe generation prevents scheduled or manual runs from rewriting existing content unless `--force` or `force_regenerate` is explicitly used.
+`.github/workflows/night-dream-and-deploy.yml` targets `08:37`, `09:37`, and `10:37 Europe/Istanbul`. Delayed daily runs also catch up eligible recent dreams after the first dream slot. Repeated runs preserve published writing. Commit steps run after generation errors too, so new provisional/recovery journals can survive the runner; failed generation does not deploy partial state.
 
 Both workflows log UTC time, Europe/Istanbul time, local generation date, target local time, and the incoming `github.event.schedule`.
 
