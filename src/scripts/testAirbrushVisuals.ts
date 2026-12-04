@@ -25,6 +25,7 @@ try {
   const { writeJsonFile } = await import("../lib/fileStorage");
   const { createPoemVisual, createDreamVisual, buildVisualPrompt } = await import("../lib/visualEngine");
   const { parseVisualConcept } = await import("../lib/visualFeeling");
+  const { planVisualDirection, VISUAL_FORMS, VISUAL_COMPOSITIONS, assertDistinctVisualScene } = await import("../lib/visualDirection");
   const { generateVisualImage } = await import("../lib/openaiImageProvider");
   const { visualImageIsUsable } = await import("../lib/visualFileStatus");
   const poem: DailyPoem = JSON.parse(await fs.readFile(path.join(repo, "data/generated_poems", date + ".json"), "utf8"));
@@ -42,10 +43,41 @@ try {
     poem: "Impatience gives way to an uneasy tenderness.",
     dream: "Brief relief slips away before it can settle."
   };
+  assert.equal(new Set(VISUAL_FORMS.map(form => form.id)).size, 24);
+  assert.equal(new Set(VISUAL_FORMS.map(form => form.noun)).size, 24);
+  assert.equal(new Set(VISUAL_COMPOSITIONS.map(frame => frame.id)).size, 6);
+  const planned = [];
+  for (let day = 0; day < 84; day += 1) {
+    const calendarDate = new Date(Date.UTC(2026, 9, 23 + day)).toISOString().slice(0, 10);
+    for (const kind of ["poem", "dream"] as const) {
+      const direction = planVisualDirection(calendarDate, kind);
+      planned.push(direction);
+      assert.deepEqual(planVisualDirection(calendarDate, kind), direction, "planning is deterministic without archive state");
+      const nextCycleDate = new Date(Date.UTC(2026, 9, 35 + day)).toISOString().slice(0, 10);
+      const nextCycle = planVisualDirection(nextCycleDate, kind);
+      assert.equal(nextCycle.form.id, direction.form.id);
+      assert.notEqual(nextCycle.composition.id, direction.composition.id, "the next form cycle changes framing");
+    }
+  }
+  assert.equal(new Set(planned.map(direction => direction.form.id)).size, 24);
+  assert.equal(new Set(planned.map(direction => direction.composition.id)).size, 6);
+  for (let index = 1; index < planned.length; index += 1) assert.notEqual(planned[index].form.id, planned[index - 1].form.id);
+  const archivePlans = (await fs.readdir(path.join(repo, "data/generated_poems")))
+    .filter(file => /^2026-\d{2}-\d{2}\.json$/u.test(file) && file >= "2026-10-23.json" && file <= "2026-12-04.json")
+    .sort().flatMap(file => (["poem", "dream"] as const).map(kind => planVisualDirection(file.slice(0, 10), kind)));
+  assert.equal(archivePlans.length, 84, "the requested archive range has 84 poem/dream covers");
+  assert.ok(new Set(archivePlans.map(direction => direction.form.id)).size >= 18);
+  for (let index = 1; index < archivePlans.length; index += 1) assert.notEqual(archivePlans[index].form.id, archivePlans[index - 1].form.id);
+  const previewPlans = [planVisualDirection("2026-10-24", "dream"), planVisualDirection("2026-10-25", "poem"),
+    planVisualDirection("2026-10-25", "dream"), planVisualDirection("2026-10-26", "poem")];
+  assert.equal(new Set(previewPlans.map(direction => direction.form.id)).size, 4);
+  assert.equal(new Set(previewPlans.map(direction => direction.composition.id)).size, 4);
+  assert.throws(() => planVisualDirection("2026-02-30", "poem"), /valid ISO/);
+  let currentPrimaryNoun = "bowl";
   const conceptFor = (feeling: string) => ({
     feeling,
     anchor: "A small pressure held inside tenderness.",
-    scene: "One opaque mauve bowl folds inward around a small wax shape.",
+    scene: `One opaque mauve ${currentPrimaryNoun} folds inward around a small wax shape.`,
     composition: "Close crop, a quiet painted field, one small bend.",
     palette: "Muted green with a pale coral accent."
   });
@@ -100,6 +132,9 @@ try {
   assert.doesNotThrow(() => parseVisualConcept(conceptPayload({
     ...conceptFor(feelings.poem), scene: "A detached waxy thumb, painted cobalt, folds around a small matte ring."
   }), poem.poem_text), "an invented painted body fragment remains allowed");
+  const untrustedTags = { ...conceptFor(feelings.poem), form_family: "untrusted", composition_family: "untrusted" };
+  assert.deepEqual(Object.keys(parseVisualConcept(conceptPayload(untrustedTags), poem.poem_text)),
+    ["feeling", "anchor", "scene", "composition", "palette"], "the parser only returns the five literary fields");
   let read = (input: string) => readingFor(input === poem.poem_text.trim() ? feelings.poem : feelings.dream);
   let reply = () => Response.json({ data: [{ b64_json: png.toString("base64") }] });
   globalThis.fetch = async (url, init) => {
@@ -108,6 +143,10 @@ try {
       assert.equal(new Headers(init?.headers).get("content-type"), "application/json");
       const payload = JSON.parse(String(init?.body));
       readings.push(payload);
+      assert.deepEqual(Object.keys(payload.text.format.schema.properties), ["feeling", "anchor", "scene", "composition", "palette"]);
+      const assignedNoun = payload.instructions.match(/Required primary noun: "([a-z ]+)"/u)?.[1];
+      assert.ok(assignedNoun, "the reader receives a controlled primary form");
+      currentPrimaryNoun = assignedNoun;
       return read(payload.input);
     }
     if (String(url) === "https://api.openai.com/v1/images/generations") {
@@ -151,6 +190,12 @@ try {
     assert.equal(ready.style_reference?.status, "legacy");
     assert.ok(ready.style_reference?.references[0].sha256);
     assert.ok(ready.input_hash);
+    const direction = planVisualDirection(visual.date, visual.type);
+    assert.equal(ready.visual_concept?.version, "airbrush-concept-v5");
+    assert.equal(ready.visual_concept?.form_family, direction.form.id);
+    assert.equal(ready.visual_concept?.composition_family, direction.composition.id);
+    assert.ok(String(prompt).includes(direction.form.geometry));
+    assert.ok(String(prompt).includes(direction.composition.instruction));
     assert.equal(ready.visual_prompt, prompt);
     assert.equal(ready.feeling?.text, feelings[visual.type]);
     assert.doesNotMatch(String(prompt), /attached pigment swatch|data:image\//i);
@@ -181,38 +226,88 @@ try {
   const missing = { ...createPoemVisual(poem), date: "2026-11-12", visual_prompt: "Archived prompt from a previous generation" };
   const longSource = "Kırmızı şemsiyemi ayakkabılığa bıraktım. ".repeat(370) + "Sabaha bir nefes kaldı.";
 
-  // Poem and dream covers share a visual history. A same-day dream and the
-  // preceding day's dream must inform a poem refresh, while its current cover
-  // and future records must never constrain that reading.
+  // Poem and dream covers share a private validation history. Copying an
+  // eligible recent scene fails, but raw scene prose never enters instructions.
+  // Current/future/older-than-four records cannot reject an otherwise valid scene.
   const historyDate = "2026-11-20";
+  const historyNoun = planVisualDirection(historyDate, "poem").form.noun;
   const history = [
-    { date: "2026-11-21", kind: "dream" as const, scene: "A silver cube rests above a peach spiral.", include: false },
-    { date: historyDate, kind: "poem" as const, scene: "A turquoise arch compresses a crimson cylinder.", include: false },
-    { date: historyDate, kind: "dream" as const, scene: "A coral cone balances on a thin lavender loop.", include: true },
-    { date: "2026-11-19", kind: "dream" as const, scene: "Two lime cylinders lean across a cobalt ridge.", include: true },
-    { date: "2026-11-19", kind: "poem" as const, scene: "A vermilion bead presses into a broad green saddle.", include: true },
-    { date: "2026-11-18", kind: "dream" as const, scene: "One amber crescent stretches above a flattened violet mound.", include: true },
-    { date: "2026-11-17", kind: "dream" as const, scene: "A magenta wedge tilts inside an olive oval.", include: false }
+    { date: "2026-11-21", kind: "dream" as const, scene: `A ${historyNoun} suspends a thin green thread while its upper edge bends sharply toward the light.`, include: false },
+    { date: historyDate, kind: "poem" as const, scene: `The ${historyNoun} presses down through a wide lilac ridge until its lower tip folds against a flat plane.`, include: false },
+    { date: historyDate, kind: "dream" as const, scene: `One ${historyNoun} twists under a copper bead while its far end points across a broad turquoise field.`, include: true },
+    { date: "2026-11-19", kind: "dream" as const, scene: `A ${historyNoun} balances two short cobalt rods as its center stretches sideways into an uneasy lean.`, include: true },
+    { date: "2026-11-19", kind: "poem" as const, scene: `The ${historyNoun} lifts an orange notch above a thick violet stripe while its edges compress beneath their own weight.`, include: true },
+    { date: "2026-11-18", kind: "dream" as const, scene: `One ${historyNoun} turns away from a small red wedge, keeping its pale rim close to a green line.`, include: true },
+    { date: "2026-11-17", kind: "dream" as const, scene: `A ${historyNoun} rests inside a deep yellow groove where a tiny blue hinge catches its descending side.`, include: false }
   ];
   for (const record of history) {
     await writeJsonFile(`data/visuals/${record.date}-${record.kind}.json`, {
       ...(record.kind === "poem" ? createPoemVisual(poem) : createDreamVisual(dream)),
       date: record.date,
-      visual_concept: { ...conceptFor(feelings[record.kind]), scene: record.scene, version: "airbrush-concept-v4", source_hash: "history-fixture" }
+      visual_concept: {
+        ...conceptFor(feelings[record.kind]), scene: record.scene, version: "airbrush-concept-v5", source_hash: "history-fixture",
+        form_family: planVisualDirection(record.date, record.kind).form.id
+      }
     });
   }
-  const beforeHistoryReading = readings.length;
-  const beforeHistoryImage = requests.length;
-  const historyAware = await generateVisualImage({ ...createPoemVisual(poem), date: historyDate }, poem.poem_text);
-  assert.equal(historyAware.provider, "openai");
-  assert.equal(readings.length, beforeHistoryReading + 1);
-  assert.equal(requests.length, beforeHistoryImage + 1);
-  const historyInstructions = readings[beforeHistoryReading].instructions;
   for (const record of history) {
-    assert.equal(historyInstructions.includes(record.scene), record.include,
-      `${record.date} ${record.kind} must ${record.include ? "inform" : "stay outside"} the four-scene visual history`);
-    await fs.unlink(path.join(dir, `data/visuals/${record.date}-${record.kind}.json`));
+    const beforeHistoryReading = readings.length;
+    const beforeHistoryImage = requests.length;
+    read = () => Response.json(conceptPayload({ ...conceptFor(feelings.poem), scene: record.scene }));
+    const historyAware = await generateVisualImage({ ...createPoemVisual(poem), date: historyDate }, poem.poem_text);
+    assert.equal(historyAware.provider, record.include ? "metadata-fallback" : "openai",
+      `${record.date} ${record.kind} belongs ${record.include ? "inside" : "outside"} the four-scene validation history`);
+    assert.equal(readings.length, beforeHistoryReading + (record.include ? 2 : 1));
+    assert.equal(requests.length, beforeHistoryImage + (record.include ? 0 : 1));
+    if (record.include) assert.match(historyAware.error!, /repeats a recent scene/);
+    for (const reading of readings.slice(beforeHistoryReading)) {
+      for (const previous of history) assert.ok(!reading.instructions.includes(previous.scene), "history prose stays outside instructions and retry feedback");
+      assert.match(reading.instructions, /Recent editorial form families:/);
+    }
   }
+  for (const record of history) await fs.unlink(path.join(dir, `data/visuals/${record.date}-${record.kind}.json`));
+
+  // Exact production repetitions from October 28 dream / October 30 poem.
+  // Punctuation and tiny connector changes must not disguise near-verbatim reuse.
+  const repeatedBefore = "a large smooth waxy oval leans gently backward, its surface unevenly swollen, a narrow crescent gap gently compresses inward, as if memories fold softly beneath a thinning skin";
+  const repeatedAfter = "A large smooth waxy oval leans gently backward, surface unevenly swollen, a narrow crescent gap gently compresses inward, as if memories fold softly beneath thinning skin.";
+  assert.throws(() => assertDistinctVisualScene(repeatedAfter, [repeatedBefore]), /repeats a recent scene/);
+  assert.doesNotThrow(() => assertDistinctVisualScene("A comb bends under a red bead.", [repeatedBefore]));
+  await writeJsonFile("data/visuals/2026-11-05-dream.json", {
+    ...createDreamVisual(dream), date: "2026-11-05",
+    visual_concept: { ...conceptFor(feelings.dream), scene: repeatedBefore, version: "airbrush-concept-v4", source_hash: "repeated-fixture" }
+  });
+  read = () => Response.json(conceptPayload({ ...conceptFor(feelings.poem), scene: repeatedAfter }));
+  const beforeRepeatedReading = readings.length;
+  const beforeRepeatedImage = requests.length;
+  const repeated = await generateVisualImage({ ...missing, date: "2026-11-06" }, poem.poem_text);
+  assert.equal(repeated.provider, "metadata-fallback");
+  assert.match(repeated.error!, /repeats a recent scene/);
+  assert.equal(readings.length, beforeRepeatedReading + 2);
+  assert.equal(requests.length, beforeRepeatedImage);
+  assert.match(readings.at(-1)!.instructions, /Validation feedback: Visual reading repeats a recent scene/);
+  assert.ok(!readings.at(-1)!.instructions.includes(repeatedBefore));
+  assert.ok(!readings.at(-1)!.instructions.includes(repeatedAfter));
+  await fs.unlink(path.join(dir, "data/visuals/2026-11-05-dream.json"));
+
+  const missingFormDate = "2026-11-07";
+  const missingForm = planVisualDirection(missingFormDate, "poem");
+  const otherNoun = VISUAL_FORMS.find(form => form.id !== missingForm.form.id)!.noun;
+  const beforeWrongFormReading = readings.length;
+  const beforeWrongFormImage = requests.length;
+  read = () => Response.json(conceptPayload({ ...conceptFor(feelings.poem), scene: `A ${otherNoun} bends around one small wax bead.` }));
+  const wrongForm = await generateVisualImage({ ...missing, date: missingFormDate }, poem.poem_text);
+  assert.match(wrongForm.error!, /omitted the assigned main form/);
+  assert.equal(readings.length, beforeWrongFormReading + 2);
+  assert.equal(requests.length, beforeWrongFormImage);
+  assert.throws(() => parseVisualConcept(conceptPayload({
+    ...conceptFor(feelings.poem), scene: `A swollen waxy oval leans around a small ${missingForm.form.noun}.`
+  }), poem.poem_text, { direction: missingForm }), /generic oval or bubble/,
+  "putting the assigned object in a counterform does not legitimize a generic main blob");
+  assert.throws(() => parseVisualConcept(conceptPayload({
+    ...conceptFor(feelings.poem), scene: `A ${missingForm.form.noun}-shaped bubble leans against a small bead.`
+  }), poem.poem_text, { direction: missingForm }), /generic oval or bubble/,
+  "an object-shaped descriptor does not turn a bubble into the planned main object");
 
   // An invalid concept gets one corrective reading. A valid second reading
   // reaches the image provider exactly once, with the replacement scene only.
@@ -355,6 +450,14 @@ try {
   assert.ok(String(requests.at(-1)?.prompt).includes(feelings.poem));
   assert.notEqual(revised.visual_concept?.source_hash, saved.visual_concept?.source_hash);
   assert.notEqual(revised.input_hash, saved.input_hash);
+  for (const field of ["form_family", "composition_family"] as const) {
+    const beforeInvalidCache = readings.length;
+    const changedPlan = { ...revised, visual_concept: { ...revised.visual_concept!, [field]: "wrong-direction" } };
+    const reread = await generateVisualImage(changedPlan, revisedSource, { force: true });
+    assert.equal(reread.provider, "openai");
+    assert.equal(readings.length, beforeInvalidCache + 1, `a stale ${field} invalidates the cached concept`);
+    assert.equal(reread.visual_concept?.[field], revised.visual_concept?.[field]);
+  }
   // A failed forced replacement leaves the old usable cover and its provenance intact.
   reply = () => Response.json({ error: { code: "insufficient_quota" } }, { status: 429 });
   const preserved = await generateVisualImage(revised, revisedSource, { force: true });
@@ -429,7 +532,7 @@ try {
   await writeJsonFile("data/dreams/" + date + ".json", dream);
   assert.notEqual(plan("--reviewed", ...flags).status, 0);
   assert.notEqual(plan("--reviewed").status, 0);
-  console.log("Painted medium priority, rejected production canaries, bounded concept retries, poem/dream images, archived cover preservation, quota, blank output and reviewed dry-run checks passed.");
+  console.log("Painted medium priority, 24-form direction planning, private cross-kind history, rejected production repetitions/canaries, bounded concept retries, cache direction, cover preservation and provider safety checks passed.");
 } finally {
   globalThis.fetch = fetchOriginal;
   process.chdir(repo);

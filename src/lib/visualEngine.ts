@@ -1,6 +1,7 @@
 import { hashSeed } from "./random";
 import type { DailyPoem, DreamRecord, VisualConcept, VisualKind, VisualMetadata } from "./types";
 import type { VisualReferenceProvenance } from "./visualStyleReferences";
+import { describeVisualDirection, storedVisualDirection } from "./visualDirection";
 
 const styleTags = [
   "airbrush",
@@ -29,6 +30,7 @@ export const airbrushStyle = [
 ].join(" ");
 
 export function buildVisualPrompt(kind: VisualKind, concept: VisualConcept, reference: VisualReferenceProvenance): string {
+  const direction = storedVisualDirection(concept);
   const role = kind === "poem"
     ? "One suspended moment, one main physical relationship. Let the rhythm appear in spacing and tension."
     : "One remembered dream fragment. Break one physical rule through scale, material or gravity; keep the rest of the scene quiet and coherent.";
@@ -49,8 +51,9 @@ export function buildVisualPrompt(kind: VisualKind, concept: VisualConcept, refe
     `PHYSICAL SCENE\n${concept.scene}`,
     `COMPOSITION\n${concept.composition}`,
     `PALETTE\n${concept.palette}`,
-    `INNER TENSION\n${concept.feeling}\nExpress this through the relation of painted shapes, never by adding a human facial expression or a familiar emotional symbol.`
-  ].join("\n\n");
+    `INNER TENSION\n${concept.feeling}\nExpress this through the relation of painted shapes, never by adding a human facial expression or a familiar emotional symbol.`,
+    direction ? `EDITORIAL FORM AND FRAMING\n${describeVisualDirection(direction)} Preserve this silhouette and framing while translating the work's physical action into the painted medium above.` : ""
+  ].filter(Boolean).join("\n\n");
 }
 
 export function createPoemVisual(poem: DailyPoem): VisualMetadata {

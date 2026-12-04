@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "reviewed_on": "2026-12-04",
+  "campaign_id": "airbrush-spray-2026-12-04",
+  "pause_commit": "f07caa2c332091b0e70b1b1e403c267742cda44e",
+  "restore_baseline_commit": "80329123050fc1572c2ab1a451e3807661490929",
+  "decision": {
+    "medium": "accepted",
+    "batch_diversity": "rejected_for_repeated_forms_and_compositions",
+    "basis": "Visual review recorded in the active working session; decisions and retained keys supplied by the task owner."
+  },
+  "source_request_path": "data/visual_refresh/requests/airbrush-spray-2026-12-04.json",
+  "source_request_sha256_at_pause": "3d24a5a1d6d14fd13df4b6a2e66004bec77bffd5edd4e3b55e17cd847071a90a",
+  "result_path": "data/visual_refresh/results/airbrush-spray-2026-12-04.json",
+  "result_sha256_at_pause": "a41e213c0b34436e5f98b0ae091995aa034c6cbf4f966cabdd30981118c97f11",
+  "counts": {
+    "original_scope": 84,
+    "checkpointed_complete": 25,
+    "approved_kept": 3,
+    "rejected_metadata_restored": 22,
+    "never_generated": 59,
+    "replacement_scope": 81
+  },
+  "approved": [
+    {
+      "key": "2026-10-23-poem",
+      "source_hash": "a99bb1921c0e37bd753f7c75b2bfdbc7518888d7c92ffb4ed798af787c7940ec",
+      "generated_image_sha256": "5a3cb1295976428bfeb506a63d41341d1d75b6ef530e44f708f9f41fe119dba8",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-23-poem.webp",
+      "canonical_metadata_sha256": "cb6a0298d4022b281d5cfb20fe6662a5c3b93387c0d1d99ab424ddff666f1b18"
+    },
+    {
+      "key": "2026-10-23-dream",
+      "source_hash": "ab336ac9e5ef497331905497925eafceb67ba8adc37f7a1f7790aaa301fc4c40",
+      "generated_image_sha256": "dec080632a380e877ad4e93ed5c9ccf9274cdcf406949b2ec58e5f7661b34365",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-23-dream.webp",
+      "canonical_metadata_sha256": "9184947cf7f7056347ae4bc9880e619740fce673ae39a2bb7cfeca7c07817f3c"
+    },
+    {
+      "key": "2026-10-24-poem",
+      "source_hash": "fa9cb6015a0e84c50bd1c3973a3143b7d8727c204c6541d0491dd0b564bd1933",
+      "generated_image_sha256": "c67ca08164b68fa14311b2cf90e89c5f08f83ea173bf52e38cb3c404c0d62819",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-24-poem.webp",
+      "canonical_metadata_sha256": "b69ad7542911198f19539edde73c47c340a99bd7ed27c74d6bd1c74294c2b3b4"
+    }
+  ],
+  "rejected_restored": [
+    {
+      "key": "2026-10-24-dream",
+      "source_hash": "badcff52044e20978ceca6ae6e389bdcb5936700d1b1e6722e7be8bd221268e4",
+      "generated_image_sha256": "498aa220a7f1cca994b3ec304667fc74b958b880adb3da68ddb06abd3dc5205a",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-24-dream.webp",
+      "rejected_metadata_sha256": "47c623367f60c015b4613f06535885091706fad5d276d3db0d47501ffb1aa64b",
+      "restored_metadata_sha256": "5b66233d164c3fc2acafce06b55f542582680f38e7da22b56d94945dc59873bd",
+      "restored_image_path": "/generated/visuals/2026-10-24-dream.webp"
+    },
+    {
+      "key": "2026-10-25-poem",
+      "source_hash": "99bbcdb1c30e872fff78c8330d9759cbb64a3d96ae5ccc6a1c29c53a9114a9ea",
+      "generated_image_sha256": "eaa5edb62acf70b5f667d7bb088ff2ab3505d249d435632ba420935fc8287c18",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-25-poem.webp",
+      "rejected_metadata_sha256": "6a4344e3ebd5e6d4717f98b1894afe6601575ff0c7e211391ae9b9ef04de5bef",
+      "restored_metadata_sha256": "b76ac52b7f1382df8dcbcd096b000069bea0eccf62d5993176c782d8966c18e0",
+      "restored_image_path": "/generated/visuals/2026-10-25-poem.webp"
+    },
+    {
+      "key": "2026-10-25-dream",
+      "source_hash": "027174ab29637d801c8f80c7f11edd378881f699ef0e3c40c86492fd117ceb9c",
+      "generated_image_sha256": "3c8625172d4b95042b38354e8b31199533325e7a85bd6fbb159cb07e6fcebc08",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-25-dream.webp",
+      "rejected_metadata_sha256": "5c8c173934ed91444a4961f091fbd4630bd5bf20e7de86e67ef33d88e1e9cf8e",
+      "restored_metadata_sha256": "6da27825fb7b931c73b348641424a98b9bd9b6308aa4aa6bf59bad1605489471",
+      "restored_image_path": "/generated/visuals/2026-10-25-dream.webp"
+    },
+    {
+      "key": "2026-10-26-poem",
+      "source_hash": "331d1488cf0a47875644d4e4d5ae57393ef260331af170458ab04dd29ce80025",
+      "generated_image_sha256": "9fa92f2a8f3ab8375da796013e7819d125bcd599b88e795fd5d0304fdb903428",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-26-poem.webp",
+      "rejected_metadata_sha256": "cd119eebb709cedf29de1585b342357326ed86c5b33250d700eb42b3d2641791",
+      "restored_metadata_sha256": "fc9a9ad51de437d93c5f6a91109c8b8ba0cac8f8ad6b85c07675167b9348c328",
+      "restored_image_path": "/generated/visuals/2026-10-26-poem.webp"
+    },
+    {
+      "key": "2026-10-26-dream",
+      "source_hash": "8b9e5635aab505aed65d54687021f913679aefecc6f1075ceca13df8f4f0882a",
+      "generated_image_sha256": "8ce654e8682dadd6eaa606eece697b04b4eff8ef538ef4011d90ffbf088782dc",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-26-dream.webp",
+      "rejected_metadata_sha256": "0e29ae92ff229fbfc5bca7deaa85379e6dca9652c8ad87d1891dfa52b2f7ed8d",
+      "restored_metadata_sha256": "50b19564ff8b8a1e6b1e14c2eb6776ce60f312e1508d0b647ee03aab6cab7161",
+      "restored_image_path": "/generated/visuals/2026-10-26-dream.webp"
+    },
+    {
+      "key": "2026-10-27-poem",
+      "source_hash": "c8678dadc5cb3a019fb40af0af66e7b9993cc6f34b41b959f71e3d6458adf8c9",
+      "generated_image_sha256": "32259d245f0773edb55d07d7651ef0fd6ca03725b307e75fe260c420399da300",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-27-poem.webp",
+      "rejected_metadata_sha256": "ce23ab8ae9581bc9d8976d5947f63f491ee2651f0df8dc4d7d3e47439b460e88",
+      "restored_metadata_sha256": "7f958c68135b8bcc7d28e5ec89ab6ca0ad01b31f5886369cfd3541154f93487d",
+      "restored_image_path": "/generated/visuals/2026-10-27-poem.webp"
+    },
+    {
+      "key": "2026-10-27-dream",
+      "source_hash": "665cfaa6e7ab264bcb3802c38ee80b9d86223ced4f7d3503f96ca15b92213fde",
+      "generated_image_sha256": "288d383d163eff22028559b3daaab612b9cecfd2fd106a0ff1c45f71e5728749",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-27-dream.webp",
+      "rejected_metadata_sha256": "1bc79c9e29a61ef6a34b1036e014c13dca29440d405c9d026876ef649540162b",
+      "restored_metadata_sha256": "a2a3e041e9e56004b43c8dd4ccf99e1819c2041e26977fb598c9dbf4a5f5b173",
+      "restored_image_path": "/generated/visuals/2026-10-27-dream.webp"
+    },
+    {
+      "key": "2026-10-28-poem",
+      "source_hash": "22a7fbbe704ba3a3133b8b9b87d878bb47e706dd8a12b468a51bed16adccc7f5",
+      "generated_image_sha256": "5619b29f294a93bd657b1cbdb04b042ab5173a9077217976f856bc43da7c2c4e",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-28-poem.webp",
+      "rejected_metadata_sha256": "3f79baa303f35bb6fd30dcbbfb4013ebf3127d3da5e05510b9fe75b785e68bdd",
+      "restored_metadata_sha256": "052483fed1706bd843de0dcefac8ef28910d4fd3ca93624ccae5ad4e1b41067d",
+      "restored_image_path": "/generated/visuals/2026-10-28-poem.webp"
+    },
+    {
+      "key": "2026-10-28-dream",
+      "source_hash": "3bd7f7474c605dab2b6f28ade101b1863bf72c69c0b902367714a0dd559d31c4",
+      "generated_image_sha256": "e8ba97e05cdf6cc19952f179b880f694a73a6021ad3d7fecf811c25b7a79f46a",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-28-dream.webp",
+      "rejected_metadata_sha256": "5a34f21494bd9c8687f67ff2c16148a7203b453773ac833e26adc6a80928530e",
+      "restored_metadata_sha256": "5b8656bc4abd3cba7912c81b0cd5a15efe7a51b2cb3509cfe1a7fc6e701cf01e",
+      "restored_image_path": "/generated/visuals/2026-10-28-dream.webp"
+    },
+    {
+      "key": "2026-10-29-poem",
+      "source_hash": "37b3fafeed9de0427610d022a02f365d03809fe5da95bcb1a3e86ef328b3d5fd",
+      "generated_image_sha256": "230ee73f4697f254f562fe8358c175913b08b1e066d6a8aef210ba65933a406b",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-29-poem.webp",
+      "rejected_metadata_sha256": "dff41f626c7f7152d5db58cf240529190ca75c0efe9f8601240d50f9b719bc0c",
+      "restored_metadata_sha256": "2988d4794bb0cc912d36c09a92ea31986b727f1d4b45a7283db16177f6656f29",
+      "restored_image_path": "/generated/visuals/2026-10-29-poem.webp"
+    },
+    {
+      "key": "2026-10-29-dream",
+      "source_hash": "ac1a724d6b02cfc461a6d5bc51c27c12d6a1d2b052aa89daa210915c2115ed53",
+      "generated_image_sha256": "934be8be87783becb45c7cca28fe13f28d709564625a364a921a42f11305853e",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-29-dream.webp",
+      "rejected_metadata_sha256": "89a6b13b3ecdce87b14c25bc8affed8a664a6a3ab81433530acf8fd4ee530e88",
+      "restored_metadata_sha256": "6733725523089fe9b516cc44b20c4f6ea3d970d8913e313dad57298d09a73d2a",
+      "restored_image_path": "/generated/visuals/2026-10-29-dream.webp"
+    },
+    {
+      "key": "2026-10-30-poem",
+      "source_hash": "cc88a009dc47faaabb86e5802191c2856beea18842005cea58c08988aa4839c0",
+      "generated_image_sha256": "eb99dd4d84bff46c7b0a600ac97dcd76c26ae21f77e71e16ce5b6c620718c660",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-30-poem.webp",
+      "rejected_metadata_sha256": "9c9ddd08c374566d748875caec1383d471619e2f6bb228cd116a24e54e97055e",
+      "restored_metadata_sha256": "3c8579c5c28a2903adad19bda051b73f07fd7062a480f6280cb177e5b192d432",
+      "restored_image_path": "/generated/visuals/2026-10-30-poem.webp"
+    },
+    {
+      "key": "2026-10-30-dream",
+      "source_hash": "1693446118da4b04aee8166a7a4a686c2f33fb1b4b11d89cfa3f1ee50702c1cd",
+      "generated_image_sha256": "ae18d7baab4e84613478c1b7488ef89ae04bec0bf85fe8978ed4028fd2b44565",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-30-dream.webp",
+      "rejected_metadata_sha256": "2a59e5bf4d9b1d745c453ab91ce973b30d51df58cd9fdbdc5844ce733b166449",
+      "restored_metadata_sha256": "c9b9326c2fc34172d2e87b1dfb64099f30ebcb9ca2b6cf9ab12b2eedba286bbc",
+      "restored_image_path": "/generated/visuals/2026-10-30-dream.webp"
+    },
+    {
+      "key": "2026-10-31-poem",
+      "source_hash": "0d6963af2367f9001459a9f0785b2faeae97ff5053b3eb4912a338e6bc1c181c",
+      "generated_image_sha256": "e8f709e051a997ee5569c0ea1219cbd51aa56d15b11d1c6d9bf7259f8b093f59",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-31-poem.webp",
+      "rejected_metadata_sha256": "c1927fc3d336eb45271a78c0933070d4679ea9ae41538cc7930c0a2baab256a5",
+      "restored_metadata_sha256": "c770dfa55d60ca1fdcde221e988feae4586dfb7beba39f78942869a7b62196c3",
+      "restored_image_path": "/generated/visuals/2026-10-31-poem.webp"
+    },
+    {
+      "key": "2026-10-31-dream",
+      "source_hash": "f4339b3a0a98b60e98fb4816a8f0390e6699043f41f1955bd646f07056134933",
+      "generated_image_sha256": "5c1716bd4281ce611229d0a0b1480422760c89128ff3c5b9b5d0a7193dce6fa1",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-31-dream.webp",
+      "rejected_metadata_sha256": "8fdb7c0f7d126cf7f6e7036d8e720d2fde64032a7164d0d248373f7ac2a397b1",
+      "restored_metadata_sha256": "8fc18ec736fde9c8343776233586cfe83f57c93ca629329a49f27e51cfa593a1",
+      "restored_image_path": "/generated/visuals/2026-10-31-dream.webp"
+    },
+    {
+      "key": "2026-11-01-poem",
+      "source_hash": "ea352b939214562d16f8300e197538800df8ab52bf1c52485cc8b1a034859c6a",
+      "generated_image_sha256": "88b6b31556a1657eb311950b34a21ccda8fed032908488a5d4f57318fa595594",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-11-01-poem.webp",
+      "rejected_metadata_sha256": "3cf55e37f8b565b8dfc4fbdccac96290fc44ce54ee402ebdd3962790622bd141",
+      "restored_metadata_sha256": "6540886a1a132e36356145375d6cf0608eb79bcd57f6b7d02845f8f51dde3bda",
+      "restored_image_path": "/generated/visuals/2026-11-01-poem.webp"
+    },
+    {
+      "key": "2026-11-01-dream",
+      "source_hash": "5b36af3132a0931ee9f177f6c44310004c1b7ca92ad64e55238914239c12af9f",
+      "generated_image_sha256": "3e6843189912ffa1192afb7d0c0baf10b0ec61f54caf1a06d5e3bc186305dc19",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-11-01-dream.webp",
+      "rejected_metadata_sha256": "ffab048e96e603c6994f1f4719c2c587595fcd21315c794a8c207b0a1b09d021",
+      "restored_metadata_sha256": "09008e7204a862230690a054495f3d04461ac1c4ca3f30d8d28fe4409696b097",
+      "restored_image_path": "/generated/visuals/2026-11-01-dream.webp"
+    },
+    {
+      "key": "2026-11-02-poem",
+      "source_hash": "d87d808f686d06bd54dd6e7413b85ea9ee369a543cc29aef86e1784f7de8337e",
+      "generated_image_sha256": "25f178fb3ff8b7d64f05e2e6836196903842f27f870e2e2046b45fecd38de0cd",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-11-02-poem.webp",
+      "rejected_metadata_sha256": "25f3a61f532a85ea913d6c5827fa989a6cf6794b5ca0035faee0c508a6f45171",
+      "restored_metadata_sha256": "93e0a04f42d41fb8a793bfbf3078452a7e3b70f534fd155f07348d45c102ee85",
+      "restored_image_path": "/generated/visuals/2026-11-02-poem.webp"
+    },
+    {
+      "key": "2026-11-02-dream",
+      "source_hash": "d6885aefa02d9ab4ce14017e48460c9da46b288bc0a9ebf92408aa5dc06a7fb0",
+      "generated_image_sha256": "e96c28c96720ba2f04a412b63d238a760c2779613814428b9519630df1c635e2",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-11-02-dream.webp",
+      "rejected_metadata_sha256": "c3d4d81788c0fc41f102f9cc861f85c8667aed3454572e6c446f603b9ca3c1a9",
+      "restored_metadata_sha256": "c5328a29b0436c5bc521ac23daf6dba1117515b41329ff7a6a3e96489cdfc739",
+      "restored_image_path": "/generated/visuals/2026-11-02-dream.webp"
+    },
+    {
+      "key": "2026-11-03-poem",
+      "source_hash": "fc777f71e6978d356b232eea6d458cf6e806f1cbec48f90d0d9373b0ba847c83",
+      "generated_image_sha256": "466fba945fd8025f80e9b972b50624eedee82754bd530233c1ee98e2d6af44e7",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-11-03-poem.webp",
+      "rejected_metadata_sha256": "592205e1e752e88b1b92c0802f195452010d2c66756b08c357c8e70d864ddbef",
+      "restored_metadata_sha256": "25faa6f880da31c000fc32337ce36e4962d7c5173a4dba4389e3d564bb59a3ec",
+      "restored_image_path": "/generated/visuals/2026-11-03-poem.webp"
+    },
+    {
+      "key": "2026-11-03-dream",
+      "source_hash": "e39a3cc070c6f31dfc8fc60045335cb5ffffefc98ddeacc91739c1f92a2f8232",
+      "generated_image_sha256": "5f1c0a6a211743efb0e434078421ebe71b3555bbeacaccadaa8f25fbce42cc38",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-11-03-dream.webp",
+      "rejected_metadata_sha256": "8bdae3c032a561a42c58fa71e591de74864de30b886206b3f2db683cd3547c81",
+      "restored_metadata_sha256": "c72d058f51b3b9dd757fa661f7e89e30e6e0201a0b6cb819e44f103be99b4da0",
+      "restored_image_path": "/generated/visuals/2026-11-03-dream.webp"
+    },
+    {
+      "key": "2026-11-04-poem",
+      "source_hash": "5d114ab5eef737849372ea694d7a0429b56e0ce7d80e9bb268c81310384d85c9",
+      "generated_image_sha256": "da10ef079508998cd8956a74b0b1496e06bb5a504c68e4f1a69ef0ac3972dbbe",
+      "generated_image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-11-04-poem.webp",
+      "rejected_metadata_sha256": "53a1e5ba86b92cc9a6f4ad23fce1d3d6aa421611db887189148088d83a09c628",
+      "restored_metadata_sha256": "4a06da13aa8f18b3ccdf95e2706eac4bf5c1e7713c4d4a1f52f02ef71cdc21e0",
+      "restored_image_path": "/generated/visuals/2026-11-04-poem.webp"
+    }
+  ],
+  "retained_audit_files": {
+    "versioned_images": true,
+    "original_result_journal": true,
+    "original_paused_request": true
+  },
+  "replacement_campaign": {
+    "request_path": "data/visual_refresh/requests/airbrush-varied-2026-12-04.json",
+    "request_sha256": "d8b754b474fccf52cf149ac2698bc644fd713754b5d38e8d91a6679fe617ad21",
+    "id": "airbrush-varied-2026-12-04",
+    "style_version": "airbrush-v4-spray-2026-12-04",
+    "concept_version": "airbrush-concept-v5",
+    "max_items_per_run": 4,
+    "preview_only": true,
+    "activation": "Create the request in a separate activation commit after the runtime code is merged; exclude this local untracked request from the code PR."
+  },
+  "immutability": {
+    "protected_data_and_genetic_changes": [],
+    "source_hashes_verified": 84,
+    "poems_dreams_state_memory_sources_unchanged": true
+  }
+}

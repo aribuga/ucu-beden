@@ -6,6 +6,7 @@ import sharp from "sharp";
 
 import { buildVisualPrompt } from "./visualEngine";
 import { readVisualConcept, VISUAL_CONCEPT_VERSION } from "./visualFeeling";
+import { planVisualDirection, type RecentVisualScene } from "./visualDirection";
 import { listFiles, readJsonFile, resolvePath, storagePaths } from "./fileStorage";
 import { loadVisualReferences, type VisualReferenceBundle } from "./visualStyleReferences";
 import { requestVisualJson } from "./visualProviderRequest";
@@ -132,14 +133,15 @@ async function requestImage(args: {
   return Buffer.from(encoded, "base64");
 }
 
-async function recentScenes(visual: VisualMetadata): Promise<string[]> {
+async function recentScenes(visual: VisualMetadata): Promise<RecentVisualScene[]> {
   const current = `${visual.date}-${visual.type}.json`;
   const files = (await listFiles(storagePaths.visuals, ".json"))
     .filter(file => /^\d{4}-\d{2}-\d{2}-(poem|dream)\.json$/u.test(path.basename(file)) &&
       path.basename(file) !== current && path.basename(file).slice(0, 10) <= visual.date)
     .reverse().slice(0, 12);
   const records = await Promise.all(files.map(file => readJsonFile<VisualMetadata | null>(file, null)));
-  return records.map(record => record?.visual_concept?.scene).filter((scene): scene is string => Boolean(scene)).slice(0, 4);
+  return records.flatMap(record => record?.visual_concept?.scene
+    ? [{ scene: record.visual_concept.scene, form_family: record.visual_concept.form_family }] : []).slice(0, 4);
 }
 
 export async function generateVisualImage(
@@ -166,7 +168,9 @@ export async function generateVisualImage(
 
   const source = sourceText?.trim() ?? "";
   const sourceHash = promptHash(visual.type + "\n" + source);
-  let concept = visual.visual_concept?.source_hash === sourceHash && visual.visual_concept.version === VISUAL_CONCEPT_VERSION
+  const direction = planVisualDirection(visual.date, visual.type);
+  let concept = visual.visual_concept?.source_hash === sourceHash && visual.visual_concept.version === VISUAL_CONCEPT_VERSION &&
+    visual.visual_concept.form_family === direction.form.id && visual.visual_concept.composition_family === direction.composition.id
     ? visual.visual_concept : undefined;
   let reference: VisualReferenceBundle["provenance"] | undefined;
   let prompt = "";
@@ -175,7 +179,7 @@ export async function generateVisualImage(
   try {
     if (!apiKey) throw new Error("OPENAI_API_KEY is not configured.");
     if (!source) throw new Error("Visual reading requires the published text.");
-    concept ??= await readVisualConcept(apiKey, visual.type, source, sourceHash, await recentScenes(visual));
+    concept ??= await readVisualConcept(apiKey, visual.type, source, sourceHash, direction, await recentScenes(visual));
     const references = await loadVisualReferences({ date: visual.date, kind: visual.type, sourceHash, previous: visual.style_reference });
     reference = references.provenance;
     if (options.requireStyleReferences && (!references.references.length || !["arena", "cache"].includes(reference.status))) {

@@ -558,8 +558,11 @@ export type VisualMetadata = {
 
 /** A compact reading of a work, followed by one physical visual proposition. */
 export type VisualConcept = {
-  version: "airbrush-concept-v2" | "airbrush-concept-v3" | "airbrush-concept-v4";
+  version: "airbrush-concept-v2" | "airbrush-concept-v3" | "airbrush-concept-v4" | "airbrush-concept-v5";
   source_hash: string;
+  /** Deterministic editorial direction; assigned by code, never chosen by the reader. */
+  form_family?: string;
+  composition_family?: string;
   feeling: string;
   anchor: string;
   scene: string;
