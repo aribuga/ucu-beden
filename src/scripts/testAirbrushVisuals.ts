@@ -24,6 +24,7 @@ process.chdir(dir);
 try {
   const { writeJsonFile } = await import("../lib/fileStorage");
   const { createPoemVisual, createDreamVisual, buildVisualPrompt } = await import("../lib/visualEngine");
+  const { parseVisualConcept } = await import("../lib/visualFeeling");
   const { generateVisualImage } = await import("../lib/openaiImageProvider");
   const { visualImageIsUsable } = await import("../lib/visualFileStatus");
   const poem: DailyPoem = JSON.parse(await fs.readFile(path.join(repo, "data/generated_poems", date + ".json"), "utf8"));
@@ -41,10 +42,41 @@ try {
     poem: "Impatience gives way to an uneasy tenderness.",
     dream: "Brief relief slips away before it can settle."
   };
+  const conceptFor = (feeling: string) => ({
+    feeling,
+    anchor: "A small pressure held inside tenderness.",
+    scene: "One opaque mauve bowl folds inward around a small wax shape.",
+    composition: "Close crop, a quiet painted field, one small bend.",
+    palette: "Muted green with a pale coral accent."
+  });
+  const conceptPayload = (concept: ReturnType<typeof conceptFor>) => ({
+    status: "completed",
+    output_text: JSON.stringify(concept)
+  });
   const readingFor = (feeling: string) => Response.json({
     status: "completed",
-    output: [{ content: [{ type: "output_text", text: JSON.stringify({ feeling, anchor: "A small pressure held inside tenderness.", scene: "One translucent bowl folds inward around a small wax shape.", composition: "Close crop, a quiet field, one small bend.", palette: "Muted green with a pale coral accent." }) }] }]
+    output: [{ content: [{ type: "output_text", text: JSON.stringify(conceptFor(feeling)) }] }]
   });
+  // These are the exact failed scenes from the first production canary. Keep
+  // the other fields within current limits so rejection proves the scene guard,
+  // rather than an unrelated length failure in the old dream composition.
+  const rejectedCanaryScenes = [
+    {
+      kind: "poem" as const,
+      scene: "A close-up of a tired mouth, lips barely curved in a fragile, uncertain smile; beside it, a small, gentle hand rests quietly like a silent visitor, poised on the edge of the frame."
+    },
+    {
+      kind: "dream" as const,
+      scene: "A translucent, cracked glass heart resting on a bed of softly folded, whisper-thin paper sheets, the edges curling irregularly as if holding unfinished sentences; subtle light refracts through the cracks casting delicate shadows shaped like fractured words onto a dark wooden table."
+    }
+  ];
+  for (const canary of rejectedCanaryScenes) {
+    assert.throws(() => parseVisualConcept(conceptPayload({ ...conceptFor(feelings[canary.kind]), scene: canary.scene }), poem.poem_text),
+      /photographic or literal-emblem scene/, `${canary.kind} canary must fail the painted-scene guard`);
+  }
+  assert.doesNotThrow(() => parseVisualConcept(conceptPayload({
+    ...conceptFor(feelings.poem), scene: "A detached waxy thumb, painted cobalt, folds around a small matte ring."
+  }), poem.poem_text), "an invented painted body fragment remains allowed");
   let read = (input: string) => readingFor(input === poem.poem_text.trim() ? feelings.poem : feelings.dream);
   let reply = () => Response.json({ data: [{ b64_json: png.toString("base64") }] });
   globalThis.fetch = async (url, init) => {
@@ -92,7 +124,7 @@ try {
     assert.match(String(prompt), /painted airbrush illustration/i);
     assert.equal(prompt, buildVisualPrompt(visual.type, ready.visual_concept!, ready.style_reference!));
     assert.ok(String(prompt).includes(feelings[visual.type]));
-    assert.match(String(prompt), /translucent bowl folds inward/);
+    assert.ok(String(prompt).includes(conceptFor(feelings[visual.type]).scene));
     assert.equal(ready.style_reference?.status, "legacy");
     assert.ok(ready.style_reference?.references[0].sha256);
     assert.ok(ready.input_hash);
@@ -101,8 +133,18 @@ try {
     assert.doesNotMatch(String(prompt), /attached pigment swatch|data:image\//i);
     assert.match(String(prompt), /vertical 4:5 frame/i);
     assert.match(String(prompt), /Fallback paint-detail board/i);
-    assert.match(String(prompt), /fine uneven pigment grain/i);
-    assert.match(ready.negative_prompt, /photorealistic skin/i);
+    const promptText = String(prompt);
+    const mediumAt = promptText.indexOf("MEDIUM");
+    const referenceAt = promptText.indexOf("PAINT REFERENCE");
+    const sceneAt = promptText.indexOf("PHYSICAL SCENE");
+    assert.equal(mediumAt, 0, "paint handling governs the prompt before a subject is introduced");
+    assert.ok(referenceAt > mediumAt && referenceAt < sceneAt, "reference medium precedes scene description");
+    assert.match(promptText.slice(0, referenceAt), /background[^.]*sprayed pigment/i, "the background is painted too");
+    assert.match(promptText.slice(0, referenceAt), /painted value zones|broad painted modelling/i);
+    assert.match(promptText.slice(0, referenceAt), /pigment mottling|pigment grain/i);
+    for (const forbiddenLook of [/photographic skin/i, /3D renders/i, /ray-traced glass/i, /camera depth of field/i]) {
+      assert.match(ready.negative_prompt, forbiddenLook);
+    }
     assert.ok(String(prompt).includes(`Avoid ${ready.negative_prompt}.`));
     assert.ok(!String(prompt).includes(source.trim()));
     assert.doesNotMatch(String(prompt), /Günlük görsel brief|misplaced domestic object|\breadable silhouette\b|duyusal olayı görüntünün merkezine al/i);
@@ -115,6 +157,49 @@ try {
   }
   const missing = { ...createPoemVisual(poem), date: "2026-11-12", visual_prompt: "Archived prompt from a previous generation" };
   const longSource = "Kırmızı şemsiyemi ayakkabılığa bıraktım. ".repeat(370) + "Sabaha bir nefes kaldı.";
+
+  // An invalid concept gets one corrective reading. A valid second reading
+  // reaches the image provider exactly once, with the replacement scene only.
+  const beforeConceptRetry = readings.length;
+  const beforeRetryImage = requests.length;
+  let conceptAttempts = 0;
+  read = () => {
+    conceptAttempts += 1;
+    return conceptAttempts === 1
+      ? Response.json(conceptPayload({ ...conceptFor(feelings.poem), scene: rejectedCanaryScenes[0].scene }))
+      : readingFor(feelings.poem);
+  };
+  const corrected = await generateVisualImage({ ...missing, date: "2026-11-08" }, "Katlanan bir ses kendi ağırlığında bekledi.");
+  assert.equal(corrected.provider, "openai");
+  assert.equal(conceptAttempts, 2);
+  assert.equal(readings.length, beforeConceptRetry + 2);
+  assert.match(readings[beforeConceptRetry + 1].instructions, /previous proposal.*painted-form constraints/i);
+  assert.equal(requests.length, beforeRetryImage + 1);
+  assert.equal(corrected.visual_concept?.scene, conceptFor(feelings.poem).scene);
+  assert.ok(!corrected.visual_prompt.includes(rejectedCanaryScenes[0].scene));
+
+  // Both real canary failures remain invalid on a second reading. A rejected
+  // literary interpretation must never consume an Image API request.
+  for (const [index, canary] of rejectedCanaryScenes.entries()) {
+    const beforeReading = readings.length;
+    const beforeImage = requests.length;
+    conceptAttempts = 0;
+    read = () => {
+      conceptAttempts += 1;
+      return Response.json(conceptPayload({ ...conceptFor(feelings[canary.kind]), scene: canary.scene }));
+    };
+    const visual = canary.kind === "poem" ? createPoemVisual(poem) : createDreamVisual(dream);
+    const rejected = await generateVisualImage({ ...visual, date: `2026-11-${String(9 + index).padStart(2, "0")}` },
+      canary.kind === "poem" ? poem.poem_text : dream.dream_text);
+    assert.equal(rejected.provider, "metadata-fallback");
+    assert.match(rejected.error!, /photographic or literal-emblem scene/);
+    assert.equal(conceptAttempts, 2, "invalid concepts get exactly one corrective reading");
+    assert.equal(readings.length, beforeReading + 2);
+    assert.equal(requests.length, beforeImage, "invalid concepts never reach either image endpoint");
+    assert.equal(rejected.image_path, null);
+    assert.equal(rejected.visual_concept, undefined);
+  }
+
   const imageCount = requests.length;
   read = () => Response.json({ error: { code: "insufficient_quota" } }, { status: 429 });
   const beforeQuota = readings.length;
@@ -122,8 +207,10 @@ try {
   assert.equal(readings.length, beforeQuota + 1);
   for (const invalid of ["", longSource, "word ".repeat(61)]) {
     read = () => readingFor(invalid);
+    const beforeInvalidReading = readings.length;
     const failed = await generateVisualImage(missing, longSource);
     assert.match(failed.error!, /Visual reading/);
+    assert.equal(readings.length, beforeInvalidReading + 2, "malformed concepts share the two-reading budget");
     assert.equal(failed.feeling, undefined);
     assert.equal(failed.visual_prompt, "");
   }
@@ -217,9 +304,11 @@ try {
 
   // Invalid structured concepts never become an image request.
   const countBeforeInvalid = requests.length;
+  const readingsBeforeIncomplete = readings.length;
   read = () => Response.json({ status: "completed", output_text: JSON.stringify({ feeling: "Only a feeling, with no scene." }) });
   const incomplete = await generateVisualImage({ ...missing, date: "2026-11-15" }, "Eski bir eşyanın ağırlığı değişti.");
   assert.equal(incomplete.provider, "metadata-fallback");
+  assert.equal(readings.length, readingsBeforeIncomplete + 2);
   assert.equal(requests.length, countBeforeInvalid);
   await writeJsonFile("data/dreams/" + date + ".json", dream);
   const plan = (...args: string[]) => spawnSync(process.execPath, ["--import", path.join(repo, "node_modules/tsx/dist/loader.mjs"),
@@ -239,7 +328,7 @@ try {
   await writeJsonFile("data/dreams/" + date + ".json", dream);
   assert.notEqual(plan("--reviewed", ...flags).status, 0);
   assert.notEqual(plan("--reviewed").status, 0);
-  console.log("Poem, dream, archived image, quota, blank output and reviewed dry-run checks passed.");
+  console.log("Painted medium priority, rejected production canaries, bounded concept retries, poem/dream images, archived cover preservation, quota, blank output and reviewed dry-run checks passed.");
 } finally {
   globalThis.fetch = fetchOriginal;
   process.chdir(repo);

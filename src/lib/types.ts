@@ -558,7 +558,7 @@ export type VisualMetadata = {
 
 /** A compact reading of a work, followed by one physical visual proposition. */
 export type VisualConcept = {
-  version: "airbrush-concept-v2";
+  version: "airbrush-concept-v2" | "airbrush-concept-v3";
   source_hash: string;
   feeling: string;
   anchor: string;

@@ -28,6 +28,7 @@ export type VisualRefreshRequest = {
   to: string;
   style_version: string;
   max_items_per_run: number;
+  preview_only?: boolean;
   items: VisualRefreshItem[];
 };
 type RefreshEntry = {
@@ -67,6 +68,7 @@ function validateRequest(value: unknown, id: string): asserts value is VisualRef
   if (!object(value) || value.version !== 1 || value.id !== id || typeof value.style_version !== "string" ||
       !value.style_version.trim() || !Number.isSafeInteger(value.max_items_per_run) ||
       Number(value.max_items_per_run) < 1 || Number(value.max_items_per_run) > 100 ||
+      ("preview_only" in value && typeof value.preview_only !== "boolean") ||
       !Array.isArray(value.items) || !value.items.length || value.items.length > 200) {
     throw new Error("Invalid or unbounded visual refresh request");
   }
@@ -144,8 +146,9 @@ export async function runVisualRefresh(options: {
   const raw = await readJsonFile<unknown>(`data/visual_refresh/requests/${options.requestId}.json`, null);
   validateRequest(raw, options.requestId);
   const request = raw;
+  const previewOnly = request.preview_only === true;
   const items = [...request.items].sort((a, b) => a.date.localeCompare(b.date) || Number(a.kind === "dream") - Number(b.kind === "dream"));
-  // Batch size may grow after a canary; approved content and style must stay fixed.
+  // Batch size and preview approval may change after a canary; content and style stay fixed.
   const scopeHash = sha(JSON.stringify({ version: 1, id: request.id, from: request.from, to: request.to,
     style_version: request.style_version, items }));
   const settings = await readJsonFile<{ version?: string }>("data/settings/visual_style.json", {});
@@ -191,9 +194,13 @@ export async function runVisualRefresh(options: {
     }
     records.set(keyFor(item), { record, text });
   }
+  const count = (status: RefreshEntry["status"]) => items.filter(item => result.items[keyFor(item)]?.status === status).length;
+  const remainingPreviewSlots = () => Math.max(0, request.max_items_per_run - count("generated") - count("complete"));
   if (options.dryRun) return { status: "dry_run", total: items.length,
-    completed: items.filter(item => result.items[keyFor(item)]?.status === "complete").length,
-    attempted: 0, failed: 0, next_items: items.filter(item => result.items[keyFor(item)]?.status !== "complete").slice(0, request.max_items_per_run).map(keyFor) };
+    completed: count("complete"), previewed: count("generated"), attempted: 0, failed: 0,
+    next_items: items.filter(item => result.items[keyFor(item)]?.status !== "complete" &&
+      (!previewOnly || result.items[keyFor(item)]?.status !== "generated"))
+      .slice(0, previewOnly ? remainingPreviewSlots() : request.max_items_per_run).map(keyFor) };
   if (options.checkpointGit && (process.env.GITHUB_ACTIONS !== "true" || process.env.GITHUB_REF !== "refs/heads/main")) {
     throw new Error("Git checkpoints require the main-branch Actions workflow");
   }
@@ -212,7 +219,13 @@ export async function runVisualRefresh(options: {
     const key = keyFor(item);
     let entry = result.items[key];
     if (entry?.status === "complete") continue;
-    if (entry?.status === "generated") { await publish(item, entry); continue; }
+    if (entry?.status === "generated") {
+      if (!previewOnly) await publish(item, entry);
+      continue;
+    }
+    // Preview limits are cumulative. Retrying a reviewed two-image canary
+    // cannot create two more images or publish the staged candidates.
+    if (previewOnly && remainingPreviewSlots() === 0) break;
     if (attempted >= request.max_items_per_run) break;
     if ((entry?.attempts ?? 0) >= 3) throw new Error(`Refresh attempt limit reached; inspect ${key} before retrying`);
     const { record, text } = records.get(key)!;
@@ -248,9 +261,15 @@ export async function runVisualRefresh(options: {
     }
     result.items[key] = entry;
     await writeJsonFile(resultPath, result);
+    if (previewOnly && options.checkpointGit) await checkpoint([resultPath, publicPathToDiskPath(entry.visual!.image_path!)]);
     await hooks.afterGenerated?.();
+    if (previewOnly) {
+      console.log(JSON.stringify({ stage: "visual_refresh", status: "preview", item: key, image_path: entry.visual!.image_path }));
+      continue;
+    }
     await publish(item, entry);
   }
-  const completed = items.filter(item => result.items[keyFor(item)]?.status === "complete").length;
-  return { status: failed ? "failed" : completed === items.length ? "complete" : "partial", total: items.length, completed, attempted, failed };
+  const completed = count("complete");
+  return { status: failed ? "failed" : previewOnly ? "preview" : completed === items.length ? "complete" : "partial",
+    total: items.length, completed, previewed: count("generated"), attempted, failed };
 }

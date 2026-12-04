@@ -19,12 +19,12 @@ const palettes: Array<[string, string, string]> = [
   ["#cf7ac8", "#8dd3e7", "#4b315f"]
 ];
 
-const negativePrompt = "photorealistic skin or pores, glossy product advertising, cinematic film stills, generic fantasy scenery, uniform Gaussian blur, vector cut-paper shapes, low-poly game rendering, typography, logos, watermarks, reference collages";
+const negativePrompt = "photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, uniform blur, vector cut-paper shapes, typography, logos, watermarks, reference collages";
 
 export const airbrushStyle = [
-  "An original painted airbrush illustration in a vertical 4:5 frame. Its world is tactile, slightly awkward and quietly uncanny. Let the physical scene carry the feeling without illustrating every line of the text.",
-  "Build simple, rounded volumes with broad sprayed color transitions and fine uneven pigment grain. Most contours gently lose themselves into adjacent color; keep just a few overlaps or tiny highlights crisp. The softness belongs to the paint and the shape, not a blur filter across the whole image. Retain dimensional, touchable forms rather than flat cut-paper silhouettes or a featureless gradient.",
-  "Use shallow space, an intimate crop and a small, deliberate palette. A tiny waxy, wet or translucent accent may glint against a quieter matte field. Painted bodies or body fragments are welcome when the scene calls for them: simplified anatomy, no photographic skin detail, no automatic portrait. Preserve the object's oddness and the unoccupied space; do not beautify it into an advertisement.",
+  "An original painted airbrush illustration in a vertical 4:5 frame. Every visible surface, including the empty background, is sprayed pigment on a continuous painted support. The result must read immediately as an invented painting, with tactile, slightly awkward shapes.",
+  "Construct volume from three or four broad painted value zones joined by soft sprayed transitions. Keep visible uneven pigment mottling inside the forms, soft overspray at some contours and a few deliberate firm edges. Highlights are small painted patches. Background and objects share the same grain and painted color; there is no lens focus or physically simulated illumination.",
+  "Simplify and distort anatomy and objects into plump, asymmetrical silhouettes. If a body fragment appears, give it invented pigment colors and the material of a painted prop. Use compressed shallow space and one clear physical tension. Preserve a little naivety in the modelling. Do not polish the picture into a realistic photograph or a commercial render.",
   `Avoid ${negativePrompt}.`
 ].join(" ");
 
@@ -36,20 +36,20 @@ export function buildVisualPrompt(kind: VisualKind, concept: VisualConcept, refe
     const scope = item.role === "legacy"
       ? "Fallback paint-detail board: borrow pigment and edge behavior only."
       : item.role === "primary"
-        ? "Primary paint reference: borrow soft volume, contour behavior and the balance of matte and glint."
+        ? "Primary paint reference: closely follow its visible pigment, broad painted modelling, contour softness and simplified shape language."
         : "Secondary material reference only: borrow a small amount of its surface behavior.";
     return `Image ${index + 1}: ${scope} ${item.note}`;
   });
   return [
+    `MEDIUM — THIS GOVERNS THE ENTIRE IMAGE\n${airbrushStyle}`,
+    referenceNotes.length
+      ? `PAINT REFERENCE\n${referenceNotes.join("\n")}\nRepaint the new subject below in this painted language. Borrow the medium, not the reference's objects, anatomy, pose, layout, lettering or signature. Any realistic material named in the scene must be translated into opaque or softly waxy painted color. Deliver one continuous painting.`
+      : "PAINT REFERENCE\nNo reference image is attached. Follow the painted medium above throughout.",
     `WORK\n${role}`,
-    `FEELING\n${concept.feeling}`,
     `PHYSICAL SCENE\n${concept.scene}`,
     `COMPOSITION\n${concept.composition}`,
     `PALETTE\n${concept.palette}`,
-    `PAINT LANGUAGE\n${airbrushStyle}`,
-    referenceNotes.length
-      ? `REFERENCE ROLES\n${referenceNotes.join("\n")}\nUse the attached images as paint-language references only. Create the scene described above independently. Do not copy their subject, pose, layout, lettering or signature. The palette above leads; a compatible reference color may remain. Deliver one continuous image, never a board of samples.`
-      : "REFERENCE ROLES\nNo reference image is attached. Follow the written paint language and the scene above."
+    `INNER TENSION\n${concept.feeling}\nExpress this through the relation of painted shapes, never by adding a human facial expression or a familiar emotional symbol.`
   ].join("\n\n");
 }
 
