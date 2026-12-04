@@ -21,25 +21,25 @@ The existing image model and quality default are preserved. `OPENAI_VISUAL_BRIEF
 
 The reading model receives the complete published Turkish text, plus up to four recent visual scenes for variety. It returns five bounded English fields:
 
-- `feeling`: the particular felt movement, up to 45 words.
+- `feeling`: the particular felt movement, up to 32 words.
 - `anchor`: a sensation or relationship that motivates the image, up to 24 words.
-- `scene`: one drawable physical proposition, up to 65 words.
-- `composition`: crop, scale, quiet space and one tension, up to 35 words.
+- `scene`: one simple form and at most one counterform, changed by one physical action, up to 45 words.
+- `composition`: crop, shallow space, a meaningful gap and a painted field, up to 28 words.
 - `palette`: one dominant field and at most two accents, up to 20 words.
 
-A source hash and concept version let image retries reuse a valid reading. Missing, incomplete, overlong or copied readings do not trigger an image request. The anchor stays in metadata for review; the image prompt uses the feeling, scene, composition, palette and shared paint language. The original literary text is not passed to the image model.
+A source hash and concept version let image retries reuse a valid reading. Missing, incomplete, overlong, copied or photographic/literal-emblem readings receive one bounded semantic retry; if that also fails, no image is requested. Concept v3 translates feeling into material behavior, such as pressure, folding or a displaced gap. The anchor stays in metadata for review. The original literary text is not passed to the image model.
 
-`buildVisualPrompt()` in `src/lib/visualEngine.ts` builds both poem and dream prompts. The shared style emphasizes soft painted volume, uneven fine spray grain, softly lost contours, a few crisp overlaps/highlights and tactile, slightly awkward forms. Painted body fragments are allowed when the scene calls for them. Flat vector shapes, blanket blur and photographic product polish are not the target. Poems hold one suspended physical relationship; dreams may distort a physical rule while retaining the same paint language.
+`buildVisualPrompt()` in `src/lib/visualEngine.ts` builds both poem and dream prompts. Medium and paint references come first, followed by the work's role, physical scene, composition, palette and inner tension. Objects and background share continuous sprayed pigment. Broad painted value zones, uneven mottling and a few firm edges create deliberately simplified volume. Painted body fragments use invented colors. Smiling faces, glass hearts, optical refraction and commercial product staging are excluded. Poems hold one suspended physical relationship; dreams may distort a physical rule while retaining the same paint language.
 
 ## Curated references
 
 The source channel is [airbrush_style](https://www.are.na/yasin-aribuga/airbrush_style). Its 83-block snapshot on 2026-12-04 contained 82 images and one failed ZIP upload represented as Text. It also mixed soft airbrush, chrome/gel, naive figures and low-poly imagery. Selecting uniformly from all blocks would change the visual identity unpredictably.
 
-`data/settings/visual_style.json` therefore enables 12 distinct reviewed images (13 role entries):
+`data/settings/visual_style.json` v3 enables five reviewed primary images: 53811027, 53811010, 53810987, 53810994 and 53811061. Disabled entries retain the earlier curation history.
 
-- A poem receives one primary paint reference.
-- A dream receives one primary and, when available, a different material reference.
-- Low-poly references are not part of the active pool.
+- Both a poem and a dream receive one primary paint reference.
+- Material references are disabled. The loader still supports a secondary material role if a later curation explicitly enables it.
+- Low-poly, photographic-hand and glass-heart references are not part of the active pool.
 - Only enabled IDs observed as `Image` members of the configured channel are eligible. New channel additions remain candidates until explicitly added to the manifest.
 - The seed includes date, work kind, source-text hash and curation version. References used in the last four calendar days are deprioritized; a small pool can be reused with an explicit warning.
 - Retries pin the previous block IDs and image hashes when the selection key still matches. If original bytes cannot be reproduced, the loader records the fallback instead of silently treating changed bytes as the original reference.
@@ -64,6 +64,8 @@ Usable existing covers are skipped by default. A failed forced replacement prese
 
 `docs/examples/visual-concepts.json` contains two manually art-directed concepts based on the published 2026-12-03 poem and dream. Their review images were produced in ChatGPT with the shared prompt builder and the named Are.na reference images. They show the proposed paint language, not measured quality of an unattended `gpt-image-2.6-flare` API run. They do not replace the published covers or texts.
 
+The first live archive canary, `airbrush-2026-12-04`, passed file/provider checks but failed visual review: its poem became a beauty photograph and its dream a glass-heart product render. That campaign remains capped at two. Its files and result journal remain for audit; its two canonical metadata records were restored. The separate `airbrush-painted-2026-12-04` campaign uses concept v3, the narrower painted reference pool and preview-only staging before publication.
+
 ## Historical backfill
 
 ```bash
@@ -83,16 +85,16 @@ A merge commit containing `[publish-only]` builds/deploys committed files withou
 Missing-image backfill never replaces a working cover. For a requested style refresh, use an explicit reviewed request in `data/visual_refresh/requests/ID.json`:
 
 ```bash
-npm run refresh:visuals -- --request=airbrush-2026-12-04 --dry-run
+npm run refresh:visuals -- --request=airbrush-painted-2026-12-04 --dry-run
 ```
 
-The 23 October–4 December 2026 request pins 84 published texts (42 poems and 42 dreams) by text hash and style version. There are no poem/dream records for 1 December. The first run permits two images for live provider and visual review; increasing `max_items_per_run` preserves the reviewed scope and resumes the same campaign.
+The 23 October–4 December 2026 request pins 84 published texts (42 poems and 42 dreams) by text hash and style version. There are no poem/dream records for 1 December. The first run sets `preview_only: true` and permits two images for live provider and visual review. Preview candidates are journaled as `generated` without changing canonical metadata or deploying. The preview limit is cumulative: repeating that request does not generate another pair. After visual review, setting `preview_only: false` publishes those exact candidates without another image call; increasing `max_items_per_run` resumes the remaining reviewed scope. Both controls are excluded from the immutable scope hash.
 
 Archive illustration is separate from publishing new writing. Legacy mock metadata and historic aesthetic warnings remain unchanged. Every target's actual title and text must still pass current Turkish, source, genetic-copy and self-explanation checks before any paid generation. The review records are in `docs/reviews/visual-refresh-2026-12-04.json`.
 
-The main-only **Refresh published covers** workflow runs when a request is pushed or manually dispatched. It loads the existing Actions secrets and requires verified Are.na references. Each replacement receives a new URL under `public/generated/visuals/refresh-ID/`; the former image is retained. A generated candidate and its image hash are journaled before the visual metadata is switched. Failure, including a provider response that merely preserved the old cover, cannot count as a completed refresh.
+The main-only **Refresh published covers** workflow runs when exactly one request JSON is pushed or is manually dispatched. Pushes resolve the ID from the changed request and verify it against the filename. The workflow loads the existing Actions secrets and requires verified Are.na references. Each replacement receives a new URL under `public/generated/visuals/refresh-ID/`; the former image is retained. A generated candidate and its image hash are journaled before the visual metadata is switched. Failure, including a provider response that merely preserved the old cover, cannot count as a completed refresh.
 
-The workflow checkpoints each successful image and its metadata to Git. `data/visual_refresh/results/ID.json` makes completed targets reusable without another model call; the same request resumes interrupted candidates. Source, style, metadata and image hashes are checked on resume. Each item has at most three campaign attempts, and a provider failure stops the batch. A failed workflow keeps a recovery artifact and does not deploy. A successful batch can be partial; the result counts distinguish it from the complete campaign. Source poems, dreams, age and memory are never edited by this command.
+The workflow checkpoints each successful image and its journal to Git; canonical metadata is included only in publication mode. `data/visual_refresh/results/ID.json` makes completed targets reusable without another model call; the same request resumes interrupted candidates. Source, style, metadata and image hashes are checked on resume. Each item has at most three campaign attempts, and a provider failure stops the batch. A failed or preview-only workflow does not deploy. A successful publication batch can be partial; the result counts distinguish it from the complete campaign. Source poems, dreams, age and memory are never edited by this command.
 
 ## Verification
 
@@ -100,6 +102,7 @@ The workflow checkpoints each successful image and its metadata to Git. `data/vi
 npm run typecheck
 npm run test:visuals
 npm run test:visual-references
+npm run test:visual-refresh
 npm run test:memory-safety
 npm run test:creative-memory
 npm run build

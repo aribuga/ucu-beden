@@ -219,7 +219,7 @@ try {
   const run = (requestId: string, hooks: Parameters<typeof runVisualRefresh>[1] = { generate: makeReplacement }) =>
     runVisualRefresh({ requestId, checkpointGit: false }, hooks);
 
-  const main = requestFor("full-eighty-four", items);
+  const main: VisualRefreshRequest = { ...requestFor("full-eighty-four", items), preview_only: true };
   await saveRequest(main);
   const beforeDryRun = await treeSnapshot();
   const dry = await runVisualRefresh({ requestId: main.id, dryRun: true, checkpointGit: false }, { generate: makeReplacement });
@@ -237,24 +237,48 @@ try {
   await saveRequest(wrongStyle);
   await assert.rejects(run(wrongStyle.id), /style changed/);
   assert.equal(providerHookCalls, 0);
+  for (const invalid of ["true", null, 1]) {
+    await storage.writeJsonFile("data/visual_refresh/requests/invalid-preview.json", { ...main, id: "invalid-preview", preview_only: invalid });
+    await assert.rejects(run("invalid-preview"), /Invalid or unbounded/);
+  }
+  assert.equal(providerHookCalls, 0, "a present preview flag must be a strict boolean");
 
+  const beforePreviewMetadata = new Map(await Promise.all(items.map(async (item) => [metadataPath(item), await fs.readFile(metadataPath(item), "utf8")] as const)));
   const canary = await run(main.id);
-  assert.deepEqual({ status: canary.status, total: canary.total, completed: canary.completed, attempted: canary.attempted, failed: canary.failed },
-    { status: "partial", total: 84, completed: 2, attempted: 2, failed: 0 });
+  assert.deepEqual({ status: canary.status, total: canary.total, completed: canary.completed, previewed: canary.previewed, attempted: canary.attempted, failed: canary.failed },
+    { status: "preview", total: 84, completed: 0, previewed: 2, attempted: 2, failed: 0 });
   const canaryResult = (await readResult(main.id))!;
-  assert.equal(Object.values(canaryResult.items).filter((entry) => entry.status === "complete").length, 2);
+  assert.equal(Object.values(canaryResult.items).filter((entry) => entry.status === "generated").length, 2);
+  assert.equal(Object.values(canaryResult.items).filter((entry) => entry.status === "complete").length, 0);
   assert.equal(canaryResult.items[keyFor(items[0])].previous_image_path, "/generated/visuals/" + keyFor(items[0]) + ".png");
   assert.equal(canaryResult.items[keyFor(items[1])].previous_image_path, "/generated/visuals/" + keyFor(items[1]) + ".png");
+  for (const [file, text] of beforePreviewMetadata) assert.equal(await fs.readFile(file, "utf8"), text, "preview cannot publish over a canonical cover");
+  for (const item of items.slice(0, 2)) assert.equal((await inspectVisualImagePath(canaryResult.items[keyFor(item)].visual!.image_path!)).usable, true);
+  const previewSnapshot = await treeSnapshot();
+  const previewAgain = await run(main.id, { generate: async () => { throw new Error("repeating the preview must not call the provider"); } });
+  assert.equal(previewAgain.status, "preview");
+  assert.equal(previewAgain.previewed, 2);
+  assert.equal(previewAgain.completed, 0);
+  assert.equal(previewAgain.attempted, 0);
+  const previewDryRun = await runVisualRefresh({ requestId: main.id, dryRun: true, checkpointGit: false });
+  assert.deepEqual(previewDryRun.next_items, [], "the preview cap is cumulative across invocations");
+  assert.deepEqual(await treeSnapshot(), previewSnapshot, "repeating a preview must not write or publish anything");
+  assert.equal(providerHookCalls, 2);
 
-  // Growing the authorized batch size after the canary must preserve the same
-  // content/style scope and resume, rather than regenerate its first covers.
-  await saveRequest({ ...main, max_items_per_run: 10 });
+  // Approving the preview and growing its batch size preserves the same scope.
+  // The first two staged images publish without being regenerated.
+  await saveRequest({ ...main, preview_only: false, max_items_per_run: 10 });
   let batches = 1;
   for (;;) {
     const next = await run(main.id);
     batches += 1;
     assert.ok(next.attempted <= 10);
     assert.equal(next.failed, 0);
+    if (batches === 2) {
+      assert.equal(next.completed, 12, "the two preview images publish in addition to ten newly generated images");
+      assert.equal(next.attempted, 10);
+      assert.equal(providerHookCalls, 12);
+    }
     if (next.status === "complete") break;
     assert.equal(next.status, "partial");
     assert.ok(batches < 12, "the bounded campaign must make progress");
@@ -343,6 +367,7 @@ try {
     status: "passed", reviewed_items: 84, canary_items: 2, batches, real_image_requests_mocked: realImageRequests,
     reference_requests_mocked: referenceRequests, provider_hook_calls: providerHookCalls,
     checks: ["dry_run_has_no_writes", "source_and_style_preflight", "reviewed_mock_archive_is_immutable",
+      "preview_preserves_canonical_metadata", "repeated_preview_respects_cumulative_cap", "approved_preview_publishes_without_regeneration",
       "canary_then_bounded_resume", "completed_skip_without_provider", "false_success_preserves_old_metadata",
       "crash_after_generation_resumes_without_provider", "tampered_result_image_rejected",
       "fresh_source_guards", "provider_requires_verified_references", "provider_uses_new_version_url"],

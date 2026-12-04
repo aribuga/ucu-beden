@@ -11,7 +11,7 @@ on:
       request_id:
         description: "Approved visual refresh request ID"
         required: true
-        default: "airbrush-2026-12-04"
+        default: "airbrush-painted-2026-12-04"
         type: string
 
 permissions:
@@ -29,8 +29,10 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    outputs:
+      publish: ${{ steps.prepare.outputs.publish }}
     env:
-      REQUEST_ID: ${{ inputs.request_id || 'airbrush-2026-12-04' }}
+      REQUEST_ID: ${{ inputs.request_id || '' }}
     steps:
       - name: Checkout current main
         uses: actions/checkout@v4
@@ -48,18 +50,36 @@ jobs:
         run: npm ci
       - name: Validate request and prepare checkpoints
         id: prepare
+        env:
+          PUSH_BEFORE: ${{ github.event.before || '' }}
+          PUSH_AFTER: ${{ github.sha }}
         run: |
           node <<'NODE'
           const fs = require('node:fs');
           const { execFileSync } = require('node:child_process');
-          const requestId = process.env.REQUEST_ID;
-          if (!requestId || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(requestId)) {
+          let requestId = process.env.REQUEST_ID;
+          if (!requestId) {
+            if (process.env.GITHUB_EVENT_NAME !== 'push') throw new Error('A manual refresh requires a request ID.');
+            const before = process.env.PUSH_BEFORE;
+            const after = process.env.PUSH_AFTER;
+            if (!/^[a-f0-9]{40}$/.test(before || '') || /^0+$/.test(before) || !/^[a-f0-9]{40}$/.test(after || '')) {
+              throw new Error('Cannot resolve the changed refresh request from this push.');
+            }
+            const changed = execFileSync('git', ['diff', '--name-only', '-z', before, after, '--', 'data/visual_refresh/requests/*.json'], { encoding: 'utf8' })
+              .split('\0').filter(file => /^data\/visual_refresh\/requests\/[^/]+\.json$/.test(file));
+            if (changed.length !== 1) throw new Error('A refresh push must change exactly one request JSON file.');
+            requestId = changed[0].slice('data/visual_refresh/requests/'.length, -'.json'.length);
+          }
+          if (!/^[a-z0-9][a-z0-9-]{0,59}$/.test(requestId)) {
             throw new Error('Invalid visual refresh request ID.');
           }
           const requestPath = `data/visual_refresh/requests/${requestId}.json`;
           if (!fs.statSync(requestPath).isFile()) throw new Error('Visual refresh request is missing.');
+          const request = JSON.parse(fs.readFileSync(requestPath, 'utf8'));
+          if (!request || request.id !== requestId) throw new Error('Visual refresh request ID does not match its filename.');
           const base = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-          fs.appendFileSync(process.env.GITHUB_OUTPUT, `base_sha=${base}\n`);
+          fs.appendFileSync(process.env.GITHUB_ENV, `REQUEST_ID=${requestId}\n`);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `base_sha=${base}\npublish=${request.preview_only !== true}\n`);
           NODE
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -136,6 +156,7 @@ jobs:
 
   deploy:
     needs: refresh
+    if: ${{ needs.refresh.result == 'success' && needs.refresh.outputs.publish == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment:
