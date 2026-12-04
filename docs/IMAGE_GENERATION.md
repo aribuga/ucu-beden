@@ -19,7 +19,7 @@ The existing image model and quality default are preserved. `OPENAI_VISUAL_BRIEF
 
 ## Prompt structure
 
-The reading model receives the complete published Turkish text, plus up to four recent visual scenes for variety. It returns five bounded English fields:
+The reading model receives the complete published Turkish text, plus up to four recent visual scenes across poems and dreams for variety. The other work from the same date may be included; the current visual and future dates are excluded. It returns five bounded English fields:
 
 - `feeling`: the particular felt movement, up to 32 words.
 - `anchor`: a sensation or relationship that motivates the image, up to 24 words.
@@ -27,7 +27,7 @@ The reading model receives the complete published Turkish text, plus up to four 
 - `composition`: crop, shallow space, a meaningful gap and a painted field, up to 28 words.
 - `palette`: one dominant field and at most two accents, up to 20 words.
 
-A source hash and concept version let image retries reuse a valid reading. Missing, incomplete, overlong, copied or photographic/literal-emblem readings receive one bounded semantic retry; if that also fails, no image is requested. The concept translates feeling into material behavior, such as pressure, folding or a displaced gap. The anchor stays in metadata for review. The original literary text is not passed to the image model.
+A source hash and concept version let image retries reuse a valid reading. The requested word targets sit below these hard limits, leaving room for counting errors. Missing, incomplete, overlong, copied or photographic/literal-emblem readings receive one bounded semantic retry with the validator's exact field diagnostic and shorter word targets; if that also fails, no image is requested. Raw rejected model text is never repeated as an instruction. The concept translates feeling into material behavior, such as pressure, folding or a displaced gap. The anchor stays in metadata for review. The original literary text is not passed to the image model.
 
 `buildVisualPrompt()` in `src/lib/visualEngine.ts` builds both poem and dream prompts. Medium and paint references come first, followed by the work's role, physical scene, composition, palette and inner tension. The target medium is continuous fine airbrush spray across both forms and background, with full pigment coverage and a smooth satin surface. Joined sprayed tonal gradients, subtle overspray and restrained painted highlights create simplified volume. Fine pigment grain must not become visible paper texture, chalk, dry pastel, crayon or coarse mottling. Painted body fragments use invented colors. Photographic skin, polished 3D materials, smiling faces, glass hearts, optical refraction and commercial product staging are excluded. Poems hold one suspended physical relationship; dreams may distort a physical rule while retaining the same spray language.
 

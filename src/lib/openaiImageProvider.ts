@@ -133,8 +133,10 @@ async function requestImage(args: {
 }
 
 async function recentScenes(visual: VisualMetadata): Promise<string[]> {
+  const current = `${visual.date}-${visual.type}.json`;
   const files = (await listFiles(storagePaths.visuals, ".json"))
-    .filter(file => file.endsWith(`-${visual.type}.json`) && path.basename(file).slice(0, 10) < visual.date)
+    .filter(file => /^\d{4}-\d{2}-\d{2}-(poem|dream)\.json$/u.test(path.basename(file)) &&
+      path.basename(file) !== current && path.basename(file).slice(0, 10) <= visual.date)
     .reverse().slice(0, 12);
   const records = await Promise.all(files.map(file => readJsonFile<VisualMetadata | null>(file, null)));
   return records.map(record => record?.visual_concept?.scene).filter((scene): scene is string => Boolean(scene)).slice(0, 4);

@@ -181,6 +181,39 @@ try {
   const missing = { ...createPoemVisual(poem), date: "2026-11-12", visual_prompt: "Archived prompt from a previous generation" };
   const longSource = "Kırmızı şemsiyemi ayakkabılığa bıraktım. ".repeat(370) + "Sabaha bir nefes kaldı.";
 
+  // Poem and dream covers share a visual history. A same-day dream and the
+  // preceding day's dream must inform a poem refresh, while its current cover
+  // and future records must never constrain that reading.
+  const historyDate = "2026-11-20";
+  const history = [
+    { date: "2026-11-21", kind: "dream" as const, scene: "A silver cube rests above a peach spiral.", include: false },
+    { date: historyDate, kind: "poem" as const, scene: "A turquoise arch compresses a crimson cylinder.", include: false },
+    { date: historyDate, kind: "dream" as const, scene: "A coral cone balances on a thin lavender loop.", include: true },
+    { date: "2026-11-19", kind: "dream" as const, scene: "Two lime cylinders lean across a cobalt ridge.", include: true },
+    { date: "2026-11-19", kind: "poem" as const, scene: "A vermilion bead presses into a broad green saddle.", include: true },
+    { date: "2026-11-18", kind: "dream" as const, scene: "One amber crescent stretches above a flattened violet mound.", include: true },
+    { date: "2026-11-17", kind: "dream" as const, scene: "A magenta wedge tilts inside an olive oval.", include: false }
+  ];
+  for (const record of history) {
+    await writeJsonFile(`data/visuals/${record.date}-${record.kind}.json`, {
+      ...(record.kind === "poem" ? createPoemVisual(poem) : createDreamVisual(dream)),
+      date: record.date,
+      visual_concept: { ...conceptFor(feelings[record.kind]), scene: record.scene, version: "airbrush-concept-v4", source_hash: "history-fixture" }
+    });
+  }
+  const beforeHistoryReading = readings.length;
+  const beforeHistoryImage = requests.length;
+  const historyAware = await generateVisualImage({ ...createPoemVisual(poem), date: historyDate }, poem.poem_text);
+  assert.equal(historyAware.provider, "openai");
+  assert.equal(readings.length, beforeHistoryReading + 1);
+  assert.equal(requests.length, beforeHistoryImage + 1);
+  const historyInstructions = readings[beforeHistoryReading].instructions;
+  for (const record of history) {
+    assert.equal(historyInstructions.includes(record.scene), record.include,
+      `${record.date} ${record.kind} must ${record.include ? "inform" : "stay outside"} the four-scene visual history`);
+    await fs.unlink(path.join(dir, `data/visuals/${record.date}-${record.kind}.json`));
+  }
+
   // An invalid concept gets one corrective reading. A valid second reading
   // reaches the image provider exactly once, with the replacement scene only.
   const beforeConceptRetry = readings.length;
@@ -222,6 +255,51 @@ try {
     assert.equal(rejected.image_path, null);
     assert.equal(rejected.visual_concept, undefined);
   }
+
+  // The live batch failure was a 28-word composition limit, not an invalid
+  // subject. Keep the guard intact and send the exact safe reason to the one
+  // corrective reading, without echoing the rejected model-written content.
+  const overlongComposition = "Close crop of the rounded form resting slightly left of center with an uninterrupted cool field surrounding it and one narrow warm gap holding the remaining visual tension quietly.";
+  assert.equal(overlongComposition.split(/\s+/u).length, 29);
+  const overlongCompositionPayload = conceptPayload({ ...conceptFor(feelings.dream), composition: overlongComposition });
+  let compositionFeedback = "";
+  assert.throws(() => parseVisualConcept(overlongCompositionPayload, dream.dream_text), (error: unknown) => {
+    assert.ok(error instanceof Error);
+    compositionFeedback = error.message;
+    assert.match(compositionFeedback, /overlong composition/i);
+    assert.match(compositionFeedback, /29 words; limit 28/);
+    assert.ok(!compositionFeedback.includes(overlongComposition));
+    return true;
+  });
+  const beforeCompositionRetry = readings.length;
+  const beforeCompositionImage = requests.length;
+  let compositionAttempts = 0;
+  read = () => {
+    compositionAttempts += 1;
+    return compositionAttempts === 1 ? Response.json(overlongCompositionPayload) : readingFor(feelings.dream);
+  };
+  const concise = await generateVisualImage({ ...createDreamVisual(dream), date: "2026-11-17" }, dream.dream_text);
+  assert.equal(concise.provider, "openai");
+  assert.equal(compositionAttempts, 2);
+  assert.equal(readings.length, beforeCompositionRetry + 2);
+  assert.equal(requests.length, beforeCompositionImage + 1);
+  const correctiveInstructions = readings[beforeCompositionRetry + 1].instructions;
+  assert.ok(correctiveInstructions.includes(compositionFeedback), "retry feedback identifies the failed composition and unchanged 28-word limit");
+  assert.ok(!correctiveInstructions.includes(overlongComposition), "safe validation feedback never echoes model-written content");
+  assert.equal(concise.visual_concept?.composition, conceptFor(feelings.dream).composition);
+
+  const beforeRepeatedComposition = readings.length;
+  const beforeRepeatedCompositionImage = requests.length;
+  compositionAttempts = 0;
+  read = () => { compositionAttempts += 1; return Response.json(overlongCompositionPayload); };
+  const stillOverlong = await generateVisualImage({ ...createDreamVisual(dream), date: "2026-11-18" }, dream.dream_text);
+  assert.equal(stillOverlong.provider, "metadata-fallback");
+  assert.equal(compositionAttempts, 2);
+  assert.equal(readings.length, beforeRepeatedComposition + 2);
+  assert.equal(requests.length, beforeRepeatedCompositionImage, "two overlong compositions never consume an Image API request");
+  assert.ok(stillOverlong.error?.includes(compositionFeedback));
+  assert.equal(stillOverlong.image_path, null);
+  assert.equal(stillOverlong.visual_concept, undefined);
 
   const imageCount = requests.length;
   read = () => Response.json({ error: { code: "insufficient_quota" } }, { status: 429 });
