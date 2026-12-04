@@ -145,7 +145,7 @@ try {
       return Response.json({ status: "completed", output_text: JSON.stringify({
         feeling: "Hesitation continues pressing inward before it can settle.",
         anchor: "A withheld answer has acquired a small physical weight.",
-        scene: "A folded paper form leans into one translucent bead.",
+        scene: "A rounded satin-painted form leans into one small opaque bead.",
         composition: "Close crop, soft silhouette and wide quiet space.",
         palette: "Muted yellow, pale coral and deep teal."
       }) });
