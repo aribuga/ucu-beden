@@ -304,10 +304,15 @@ try {
     ...conceptFor(feelings.poem), scene: `A swollen waxy oval leans around a small ${missingForm.form.noun}.`
   }), poem.poem_text, { direction: missingForm }), /generic oval or bubble/,
   "putting the assigned object in a counterform does not legitimize a generic main blob");
-  assert.throws(() => parseVisualConcept(conceptPayload({
-    ...conceptFor(feelings.poem), scene: `A ${missingForm.form.noun}-shaped bubble leans against a small bead.`
-  }), poem.poem_text, { direction: missingForm }), /generic oval or bubble/,
-  "an object-shaped descriptor does not turn a bubble into the planned main object");
+  for (const separator of ["-", " ", "\u2011", "\u2013", "_"]) {
+    assert.throws(() => parseVisualConcept(conceptPayload({
+      ...conceptFor(feelings.poem), scene: `A ${missingForm.form.noun}${separator}shaped bubble leans against a small bead.`
+    }), poem.poem_text, { direction: missingForm }), /generic oval or bubble/,
+    "an object-shaped descriptor does not turn a bubble into the planned main object");
+  }
+  assert.doesNotThrow(() => parseVisualConcept(conceptPayload({
+    ...conceptFor(feelings.poem), scene: `A ${missingForm.form.noun} shaped by pressure leans against a small bead.`
+  }), poem.poem_text, { direction: missingForm }), "shaped as a verb must keep a legitimate main object eligible");
 
   // An invalid concept gets one corrective reading. A valid second reading
   // reaches the image provider exactly once, with the replacement scene only.

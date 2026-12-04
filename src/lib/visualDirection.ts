@@ -105,7 +105,7 @@ export function assertVisualForm(scene: string, direction?: VisualDirection): vo
   const generic = /\b(?:oval|ovoid|bubble|blob|orb|sphere|spheroid|ellipsoid)\b/iu.exec(scene);
   // A noun must be an object, not a substring or a descriptor such as
   // "spoon-shaped" attached to the same generic bubble we are replacing.
-  const noun = direction ? new RegExp(`(?<![\\p{L}\\p{N}-])${direction.form.noun}(?![\\p{L}\\p{N}-])`, "iu").exec(scene) : null;
+  const noun = direction ? new RegExp(`(?<![\\p{L}\\p{N}\\p{Pd}\\p{Pc}])${direction.form.noun}(?![\\p{L}\\p{N}\\p{Pd}\\p{Pc}])(?!\\s+(?:shaped|like)\\b(?!\\s+(?:by|with|under)\\b))`, "iu").exec(scene) : null;
   if (generic && (!noun || generic.index < noun.index)) {
     throw new Error("Visual reading chose a generic oval or bubble as the main form; use the assigned recognizable object and its defining parts.");
   }
