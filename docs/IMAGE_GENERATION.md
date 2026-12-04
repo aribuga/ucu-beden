@@ -19,7 +19,7 @@ The existing image model and quality default are preserved. `OPENAI_VISUAL_BRIEF
 
 ## Prompt structure
 
-The reading model receives the complete published Turkish text, plus up to four recent visual scenes across poems and dreams for variety. The other work from the same date may be included; the current visual and future dates are excluded. It returns five bounded English fields:
+The reading model receives the complete published Turkish text and a deterministic visual direction. Concept version `airbrush-concept-v5` assigns one of 24 recognizable form families and one of six framing patterns by date and work kind. The source text still determines the feeling, physical action, relationship and pigment colors. The assigned object must be the main form, with its identifying geometry preserved. It returns five bounded English fields:
 
 - `feeling`: the particular felt movement, up to 32 words.
 - `anchor`: a sensation or relationship that motivates the image, up to 24 words.
@@ -27,7 +27,9 @@ The reading model receives the complete published Turkish text, plus up to four 
 - `composition`: crop, shallow space, a meaningful gap and a painted field, up to 28 words.
 - `palette`: one dominant field and at most two accents, up to 20 words.
 
-A source hash and concept version let image retries reuse a valid reading. The requested word targets sit below these hard limits, leaving room for counting errors. Missing, incomplete, overlong, copied or photographic/literal-emblem readings receive one bounded semantic retry with the validator's exact field diagnostic and shorter word targets; if that also fails, no image is requested. Raw rejected model text is never repeated as an instruction. The concept translates feeling into material behavior, such as pressure, folding or a displaced gap. The anchor stays in metadata for review. The original literary text is not passed to the image model.
+A source hash and concept version let image retries reuse a valid reading. Up to four recent visual scenes across poems and dreams are checked for repeated wording; only allowlisted form-family labels enter the reading instructions. The other work from the same date may be included; the current visual and future dates are excluded. Missing assigned forms, generic oval/bubble leads and substantial four-word phrase overlap are rejected before the image request. This check catches repeated descriptions, not visual similarity in rendered pixels.
+
+The requested word targets sit below the hard limits, leaving room for counting errors. Missing, incomplete, overlong, copied, repetitive or photographic/literal-emblem readings receive one bounded semantic retry with the validator's exact field diagnostic and shorter word targets; if that also fails, no image is requested. Raw rejected model text is never repeated as an instruction. The concept translates feeling into material behavior, such as pressure, folding or a displaced gap. The anchor stays in metadata for review. The original literary text is not passed to the image model.
 
 `buildVisualPrompt()` in `src/lib/visualEngine.ts` builds both poem and dream prompts. Medium and paint references come first, followed by the work's role, physical scene, composition, palette and inner tension. The target medium is continuous fine airbrush spray across both forms and background, with full pigment coverage and a smooth satin surface. Joined sprayed tonal gradients, subtle overspray and restrained painted highlights create simplified volume. Fine pigment grain must not become visible paper texture, chalk, dry pastel, crayon or coarse mottling. Painted body fragments use invented colors. Photographic skin, polished 3D materials, smiling faces, glass hearts, optical refraction and commercial product staging are excluded. Poems hold one suspended physical relationship; dreams may distort a physical rule while retaining the same spray language.
 
@@ -52,7 +54,7 @@ Cache files live under `.cache/visual-references/` and are ignored by Git. Gener
 
 Images are written to `public/generated/visuals/YYYY-MM-DD-poem.webp` and `YYYY-MM-DD-dream.webp`. Metadata remains under `data/visuals/` and includes:
 
-- `visual_concept`: structured reading, source hash and concept version.
+- `visual_concept`: structured reading, source hash, concept version and optional `form_family` / `composition_family` labels.
 - `style_reference`: curation version, selection key, actual reference IDs/roles/source URLs/byte hashes and warnings.
 - `visual_prompt`, `prompt_hash`: actual submitted prompt and its text hash.
 - `input_hash`: fingerprint including prompt, source hash, reference bytes, model, API size and quality.
@@ -68,7 +70,9 @@ The first live archive canary, `airbrush-2026-12-04`, passed file/provider check
 
 The second canary, `airbrush-painted-2026-12-04`, was also rejected: its treatment drifted into pastel and paper texture. Both candidates remain in its preview journal and versioned image folder. They were never published to canonical metadata.
 
-The active campaign, `airbrush-spray-2026-12-04`, uses `airbrush-v4-spray-2026-12-04` and targets continuous fine spray with a satin surface. It starts with `preview_only: true` and a cumulative limit of two candidates. Its results must pass visual review before publication or expansion to the remaining archive.
+The third campaign, `airbrush-spray-2026-12-04`, reached the intended continuous spray and satin surface, but the expanded batch repeated forms and compositions. It was paused after 25 completed covers. The first three approved works—23 October poem and dream, and 24 October poem—are retained. The other 22 canonical metadata files were restored byte for byte from `80329123050fc1572c2ab1a451e3807661490929`; their rejected images and the original result journal remain for audit. The paused request remains in preview mode with a limit of one and must not be resumed for publication.
+
+The replacement campaign, `airbrush-varied-2026-12-04`, keeps style `airbrush-v4-spray-2026-12-04` and uses concept v5 to vary recognizable forms and framing. Its 81 targets comprise the 22 restored works and 59 works never generated by the spray campaign. It starts in preview mode with a cumulative limit of four, requiring another visual review before publication. The [diversity review record](reviews/visual-refresh-diversity-2026-12-04.json) pins the decisions, source/image/metadata hashes and pause commit. Poems, dreams, source records, age and memory remain unchanged.
 
 ## Historical backfill
 
@@ -89,10 +93,12 @@ A merge commit containing `[publish-only]` builds/deploys committed files withou
 Missing-image backfill never replaces a working cover. For a requested style refresh, use an explicit reviewed request in `data/visual_refresh/requests/ID.json`:
 
 ```bash
-npm run refresh:visuals -- --request=airbrush-spray-2026-12-04 --dry-run
+npm run refresh:visuals -- --request=airbrush-varied-2026-12-04 --dry-run
 ```
 
-The 23 October–4 December 2026 request pins 84 published texts (42 poems and 42 dreams) by text hash and style version. There are no poem/dream records for 1 December. The first run sets `preview_only: true` and permits two images for live provider and visual review. Preview candidates are journaled as `generated` without changing canonical metadata or deploying. The preview limit is cumulative: repeating that request does not generate another pair. After visual review, setting `preview_only: false` publishes those exact candidates without another image call; increasing `max_items_per_run` resumes the remaining reviewed scope. Both controls are excluded from the immutable scope hash.
+The original 23 October–4 December 2026 scope contains 84 published texts (42 poems and 42 dreams), with no records for 1 December. The replacement request excludes the three approved covers and pins the remaining 81 texts (40 poems and 41 dreams) by their unchanged text hashes and style version. The prepared request is activated in a separate commit after the runtime changes merge; it is excluded from the code PR. Its first run sets `preview_only: true` and permits four candidates for live provider and visual review.
+
+Preview candidates are journaled as `generated` without changing canonical metadata or deploying. The preview limit is cumulative: repeating the request does not generate another batch. After visual review, setting `preview_only: false` publishes those exact candidates without another image call; increasing `max_items_per_run` resumes the remaining reviewed scope. Both controls are excluded from the immutable scope hash.
 
 Archive illustration is separate from publishing new writing. Legacy mock metadata and historic aesthetic warnings remain unchanged. Every target's actual title and text must still pass current Turkish, source, genetic-copy and self-explanation checks before any paid generation. The review records are in `docs/reviews/visual-refresh-2026-12-04.json`.
 

@@ -142,10 +142,12 @@ try {
       realConceptRequests += 1;
       const body = JSON.parse(String(init?.body));
       assert.equal(body.text.format.name, "visual_concept");
+      const requiredNoun = /Required primary noun: "([^"]+)"/u.exec(String(body.instructions))?.[1];
+      assert.ok(requiredNoun, "the real reader request must specify its planned main form");
       return Response.json({ status: "completed", output_text: JSON.stringify({
         feeling: "Hesitation continues pressing inward before it can settle.",
         anchor: "A withheld answer has acquired a small physical weight.",
-        scene: "A rounded satin-painted form leans into one small opaque bead.",
+        scene: `A satin-painted ${requiredNoun} leans into one small opaque bead.`,
         composition: "Close crop, soft silhouette and wide quiet space.",
         palette: "Muted yellow, pale coral and deep teal."
       }) });
