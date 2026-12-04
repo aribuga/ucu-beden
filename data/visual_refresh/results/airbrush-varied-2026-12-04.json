@@ -4090,6 +4090,99 @@
         "input_hash": "c6b65b2a370e3a5f16aa1d9610ffebd157d8916d05eee35bc804664fbc0f6bb0"
       },
       "image_sha256": "ba62140768da7681d1eca2324296d31903d2afe9160af14cddf9f1abd3fe84fe"
+    },
+    "2026-11-12-poem": {
+      "status": "complete",
+      "attempts": 1,
+      "source_hash": "160b532b26ec2702ef18493b957725e4a2fe9508b14568419419a92a9e210b5d",
+      "previous_image_path": "/generated/visuals/2026-11-12-poem.webp",
+      "error": null,
+      "visual": {
+        "date": "2026-11-12",
+        "type": "poem",
+        "aspect_ratio": "4:5",
+        "source_id": "2026-11-12",
+        "title": "unutulmaz anların yorgunluğunda",
+        "generated_at": "2026-12-04T14:39:06.346Z",
+        "visual_prompt": "MEDIUM — THIS GOVERNS THE ENTIRE IMAGE\nAn original painted airbrush illustration in a vertical 4:5 frame. Use a hand-sprayed paint technique: smooth swollen volume, luminous color and extremely fine pigment grain. The background is softly blended sprayed pigment too. Build rounded volume with continuous sprayed tonal transitions, without separated flat facets. Keep the spray micrograin subtle, visible on close inspection, while the smooth satin paint surface dominates. Let some contours dissolve through delicate overspray; retain a few firm overlaps and small crisp painted glints. A softly luminous edge may carry a second pigment color. Background and forms belong to one continuous airbrushed picture. Use plump, slightly asymmetrical invented shapes and compressed shallow space. Painted body fragments have artificial color and simplified anatomy. Preserve a little naivety. Keep colors clear and sensuous; express unease through shape and spacing. Render the subject as a softly modelled airbrush painting, never as a photograph, coarse pastel drawing or cut-paper craft. Avoid photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages.\n\nPAINT REFERENCE\nImage 1: Primary paint reference: closely follow its fine spray, smooth tonal modelling, soft contours, satin color and simplified shape language. Luminous cobalt painted volume and naive simplified modelling against a dark field. Translate its texture into finer spray and a smooth satin finish; do not borrow the fountain, birds or crowded layout.\nRepaint the new subject below in this airbrush language. Borrow the technique, not the reference's objects, pose, layout, lettering or signature. Translate materials into smooth opaque, waxy or satin painted color. Deliver one continuous painting.\n\nWORK\nOne suspended moment, one main physical relationship. Let the rhythm appear in spacing and tension.\n\nPHYSICAL SCENE\nA thimble angled diagonally across the canvas, its open rim and enlarged surface dimples rendered in smooth satin texture, countered by a wavy translucent ribbon weaving beneath it, suggesting fleeting numbers and shifting lines.\n\nCOMPOSITION\nDiagonal thimble, counterpoint ribbon weaving softly below, shallow blended backdrop.\n\nPALETTE\nCool slate gray, vivid teal, warm coral accent.\n\nINNER TENSION\nSubtle tension of fleeting memories lingering with fragile clarity, softly unraveling within the mind's quiet dance.\nExpress this through the relation of painted shapes, never by adding a human facial expression or a familiar emotional symbol.\n\nEDITORIAL FORM AND FRAMING\nRequired primary noun: \"thimble\". Make this the unmistakable main form, never a minor prop beside a generic mass. Keep its identifying geometry: A tapered finger cap with an open lower rim and a few deliberately enlarged surface dimples. Framing: Run the form on a strong diagonal between opposite corners, keeping its two identifying ends visible. Preserve this silhouette and framing while translating the work's physical action into the painted medium above.",
+        "negative_prompt": "photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages",
+        "alt_text": "unutulmaz anların yorgunluğunda şiirinin duygusal iklimini ve hafıza basıncını taşıyan airbrush yorumu.",
+        "image_path": "/generated/visuals/refresh-airbrush-varied-2026-12-04/2026-11-12-poem.webp",
+        "provider": "openai",
+        "model": "gpt-image-2.6-flare",
+        "size": "768x960",
+        "quality": "low",
+        "output_format": "webp",
+        "fallback": false,
+        "error": null,
+        "visual_brief": null,
+        "visual_brief_generation": null,
+        "style_tags": [
+          "airbrush",
+          "painted soft volume",
+          "pigment grain",
+          "selective highlights",
+          "uncanny everyday objects",
+          "tactile airbrush"
+        ],
+        "fallback_palette": [
+          "#f5d45f",
+          "#c56ecf",
+          "#15385f"
+        ],
+        "fallback_seed": 315622736,
+        "api_size": "768x960",
+        "prompt_hash": "c1650c63d9fd619f519191fd0f7a111974978fb0e9887b1a70dc7d9bc6cdc454",
+        "image_status": "ready",
+        "finishing": {
+          "crop": {
+            "left": 131,
+            "top": 192,
+            "width": 522,
+            "height": 653
+          },
+          "rotation": 0,
+          "cool_hue_shift": -36,
+          "warm_hue_shift": 13,
+          "saturation": 0.96
+        },
+        "visual_concept": {
+          "feeling": "Subtle tension of fleeting memories lingering with fragile clarity, softly unraveling within the mind's quiet dance.",
+          "anchor": "The delicate tactile sensation of a thimble's textured dimples pressed gently against the finger.",
+          "scene": "A thimble angled diagonally across the canvas, its open rim and enlarged surface dimples rendered in smooth satin texture, countered by a wavy translucent ribbon weaving beneath it, suggesting fleeting numbers and shifting lines.",
+          "composition": "Diagonal thimble, counterpoint ribbon weaving softly below, shallow blended backdrop.",
+          "palette": "Cool slate gray, vivid teal, warm coral accent.",
+          "version": "airbrush-concept-v5",
+          "source_hash": "160b532b26ec2702ef18493b957725e4a2fe9508b14568419419a92a9e210b5d",
+          "form_family": "thimble",
+          "composition_family": "bold_diagonal"
+        },
+        "style_reference": {
+          "version": "airbrush-v4-spray-2026-12-04",
+          "status": "cache",
+          "references": [
+            {
+              "block_id": 53811061,
+              "source_url": "https://www.are.na/block/53811061",
+              "family": "naive_grotesque",
+              "role": "primary",
+              "note": "Luminous cobalt painted volume and naive simplified modelling against a dark field. Translate its texture into finer spray and a smooth satin finish; do not borrow the fountain, birds or crowded layout.",
+              "sha256": "6845c0b507801f6c38c8424481be17828b4246acae72e3a03713c0415e53a592"
+            }
+          ],
+          "warnings": [
+            "Reference 53811061 reused because no unused candidate was available."
+          ],
+          "selection_key": "79337c8d541b6f0df49dc06c00139e7e23b536824a655c0e55a33a6ed99b3c01"
+        },
+        "last_attempt_error": null,
+        "feeling": {
+          "text": "Subtle tension of fleeting memories lingering with fragile clarity, softly unraveling within the mind's quiet dance.",
+          "source_hash": "160b532b26ec2702ef18493b957725e4a2fe9508b14568419419a92a9e210b5d"
+        },
+        "input_hash": "717d727554c02b6f3111eb797394e424436938879e9cfe4046dd304f0b5dfe54"
+      },
+      "image_sha256": "3bd5a4b3fb56ae2d440f491c0c92df4cb47102c18dfca182421e834d4459af5c"
     }
   }
 }
