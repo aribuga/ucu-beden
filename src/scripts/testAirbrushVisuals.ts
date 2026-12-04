@@ -74,6 +74,29 @@ try {
     assert.throws(() => parseVisualConcept(conceptPayload({ ...conceptFor(feelings[canary.kind]), scene: canary.scene }), poem.poem_text),
       /photographic or literal-emblem scene/, `${canary.kind} canary must fail the painted-scene guard`);
   }
+  // Exact scene/composition pairs from the v3 preview drifted into paper craft.
+  // Their lengths fit the limits, so this regression must exercise the subject
+  // guard rather than accidentally pass on an overlong-field rejection.
+  const rejectedPaperCanaries = [
+    {
+      kind: "poem" as const,
+      scene: "a large fragile waxed paper sheet rests folded with irregular creases against a weighted hand-shaped form pressing gently on its corner, causing subtle bulges and stretched folds",
+      composition: "tightly cropped, flattened perspective focusing on the crease intersection and hand's press, with a deep open gap revealing textured paper beneath a matte color field"
+    },
+    {
+      kind: "dream" as const,
+      scene: "A singular large, matte paper sheet with irregular torn edges, gently swollen in the center by a faint trapped breath, a narrow torn gap displaced along one edge revealing a soft underlayer.",
+      composition: "Bold cropped silhouette of swollen paper center, spacious with a meaningful torn gap off-center, a smooth uninterrupted muted warm ochre background field."
+    }
+  ];
+  for (const canary of rejectedPaperCanaries) {
+    assert.throws(() => parseVisualConcept(conceptPayload({
+      ...conceptFor(feelings[canary.kind]), scene: canary.scene, composition: canary.composition
+    }), poem.poem_text), /photographic or literal-emblem scene/, `${canary.kind} v3 paper canary must be rejected`);
+    assert.throws(() => parseVisualConcept(conceptPayload({
+      ...conceptFor(feelings[canary.kind]), composition: canary.composition
+    }), poem.poem_text), /photographic or literal-emblem scene/, "paper staging in composition must not bypass the scene guard");
+  }
   assert.doesNotThrow(() => parseVisualConcept(conceptPayload({
     ...conceptFor(feelings.poem), scene: "A detached waxy thumb, painted cobalt, folds around a small matte ring."
   }), poem.poem_text), "an invented painted body fragment remains allowed");
@@ -140,8 +163,8 @@ try {
     assert.equal(mediumAt, 0, "paint handling governs the prompt before a subject is introduced");
     assert.ok(referenceAt > mediumAt && referenceAt < sceneAt, "reference medium precedes scene description");
     assert.match(promptText.slice(0, referenceAt), /background[^.]*sprayed pigment/i, "the background is painted too");
-    assert.match(promptText.slice(0, referenceAt), /painted value zones|broad painted modelling/i);
-    assert.match(promptText.slice(0, referenceAt), /pigment mottling|pigment grain/i);
+    assert.match(promptText.slice(0, referenceAt), /continuous sprayed tonal transitions|smooth rounded volume/i);
+    assert.match(promptText.slice(0, referenceAt), /fine pigment grain/i);
     for (const forbiddenLook of [/photographic skin/i, /3D renders/i, /ray-traced glass/i, /camera depth of field/i]) {
       assert.match(ready.negative_prompt, forbiddenLook);
     }

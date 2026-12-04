@@ -19,12 +19,12 @@ const palettes: Array<[string, string, string]> = [
   ["#cf7ac8", "#8dd3e7", "#4b315f"]
 ];
 
-const negativePrompt = "photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, uniform blur, vector cut-paper shapes, typography, logos, watermarks, reference collages";
+const negativePrompt = "photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages";
 
 export const airbrushStyle = [
-  "An original painted airbrush illustration in a vertical 4:5 frame. Every visible surface, including the empty background, is sprayed pigment on a continuous painted support. The result must read immediately as an invented painting, with tactile, slightly awkward shapes.",
-  "Construct volume from three or four broad painted value zones joined by soft sprayed transitions. Keep visible uneven pigment mottling inside the forms, soft overspray at some contours and a few deliberate firm edges. Highlights are small painted patches. Background and objects share the same grain and painted color; there is no lens focus or physically simulated illumination.",
-  "Simplify and distort anatomy and objects into plump, asymmetrical silhouettes. If a body fragment appears, give it invented pigment colors and the material of a painted prop. Use compressed shallow space and one clear physical tension. Preserve a little naivety in the modelling. Do not polish the picture into a realistic photograph or a commercial render.",
+  "An original painted airbrush illustration in a vertical 4:5 frame. Use a hand-sprayed paint technique: smooth swollen volume, luminous color and extremely fine pigment grain. The background is softly blended sprayed pigment too.",
+  "Build rounded volume with continuous sprayed tonal transitions, without separated flat facets. Keep the spray micrograin subtle, visible on close inspection, while the smooth satin paint surface dominates. Let some contours dissolve through delicate overspray; retain a few firm overlaps and small crisp painted glints. A softly luminous edge may carry a second pigment color. Background and forms belong to one continuous airbrushed picture.",
+  "Use plump, slightly asymmetrical invented shapes and compressed shallow space. Painted body fragments have artificial color and simplified anatomy. Preserve a little naivety. Keep colors clear and sensuous; express unease through shape and spacing. Render the subject as a softly modelled airbrush painting, never as a photograph, coarse pastel drawing or cut-paper craft.",
   `Avoid ${negativePrompt}.`
 ].join(" ");
 
@@ -36,14 +36,14 @@ export function buildVisualPrompt(kind: VisualKind, concept: VisualConcept, refe
     const scope = item.role === "legacy"
       ? "Fallback paint-detail board: borrow pigment and edge behavior only."
       : item.role === "primary"
-        ? "Primary paint reference: closely follow its visible pigment, broad painted modelling, contour softness and simplified shape language."
+        ? "Primary paint reference: closely follow its fine spray, smooth tonal modelling, soft contours, satin color and simplified shape language."
         : "Secondary material reference only: borrow a small amount of its surface behavior.";
     return `Image ${index + 1}: ${scope} ${item.note}`;
   });
   return [
     `MEDIUM — THIS GOVERNS THE ENTIRE IMAGE\n${airbrushStyle}`,
     referenceNotes.length
-      ? `PAINT REFERENCE\n${referenceNotes.join("\n")}\nRepaint the new subject below in this painted language. Borrow the medium, not the reference's objects, anatomy, pose, layout, lettering or signature. Any realistic material named in the scene must be translated into opaque or softly waxy painted color. Deliver one continuous painting.`
+      ? `PAINT REFERENCE\n${referenceNotes.join("\n")}\nRepaint the new subject below in this airbrush language. Borrow the technique, not the reference's objects, pose, layout, lettering or signature. Translate materials into smooth opaque, waxy or satin painted color. Deliver one continuous painting.`
       : "PAINT REFERENCE\nNo reference image is attached. Follow the painted medium above throughout.",
     `WORK\n${role}`,
     `PHYSICAL SCENE\n${concept.scene}`,

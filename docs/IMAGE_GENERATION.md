@@ -27,15 +27,15 @@ The reading model receives the complete published Turkish text, plus up to four 
 - `composition`: crop, shallow space, a meaningful gap and a painted field, up to 28 words.
 - `palette`: one dominant field and at most two accents, up to 20 words.
 
-A source hash and concept version let image retries reuse a valid reading. Missing, incomplete, overlong, copied or photographic/literal-emblem readings receive one bounded semantic retry; if that also fails, no image is requested. Concept v3 translates feeling into material behavior, such as pressure, folding or a displaced gap. The anchor stays in metadata for review. The original literary text is not passed to the image model.
+A source hash and concept version let image retries reuse a valid reading. Missing, incomplete, overlong, copied or photographic/literal-emblem readings receive one bounded semantic retry; if that also fails, no image is requested. The concept translates feeling into material behavior, such as pressure, folding or a displaced gap. The anchor stays in metadata for review. The original literary text is not passed to the image model.
 
-`buildVisualPrompt()` in `src/lib/visualEngine.ts` builds both poem and dream prompts. Medium and paint references come first, followed by the work's role, physical scene, composition, palette and inner tension. Objects and background share continuous sprayed pigment. Broad painted value zones, uneven mottling and a few firm edges create deliberately simplified volume. Painted body fragments use invented colors. Smiling faces, glass hearts, optical refraction and commercial product staging are excluded. Poems hold one suspended physical relationship; dreams may distort a physical rule while retaining the same paint language.
+`buildVisualPrompt()` in `src/lib/visualEngine.ts` builds both poem and dream prompts. Medium and paint references come first, followed by the work's role, physical scene, composition, palette and inner tension. The target medium is continuous fine airbrush spray across both forms and background, with full pigment coverage and a smooth satin surface. Joined sprayed tonal gradients, subtle overspray and restrained painted highlights create simplified volume. Fine pigment grain must not become visible paper texture, chalk, dry pastel, crayon or coarse mottling. Painted body fragments use invented colors. Photographic skin, polished 3D materials, smiling faces, glass hearts, optical refraction and commercial product staging are excluded. Poems hold one suspended physical relationship; dreams may distort a physical rule while retaining the same spray language.
 
 ## Curated references
 
 The source channel is [airbrush_style](https://www.are.na/yasin-aribuga/airbrush_style). Its 83-block snapshot on 2026-12-04 contained 82 images and one failed ZIP upload represented as Text. It also mixed soft airbrush, chrome/gel, naive figures and low-poly imagery. Selecting uniformly from all blocks would change the visual identity unpredictably.
 
-`data/settings/visual_style.json` v3 enables five reviewed primary images: 53811027, 53811010, 53810987, 53810994 and 53811061. Disabled entries retain the earlier curation history.
+`data/settings/visual_style.json` version `airbrush-v4-spray-2026-12-04` narrows the reviewed primary pool around continuous sprayed shading and a smooth satin paint surface. Disabled entries retain the earlier curation history.
 
 - Both a poem and a dream receive one primary paint reference.
 - Material references are disabled. The loader still supports a secondary material role if a later curation explicitly enables it.
@@ -64,7 +64,11 @@ Usable existing covers are skipped by default. A failed forced replacement prese
 
 `docs/examples/visual-concepts.json` contains two manually art-directed concepts based on the published 2026-12-03 poem and dream. Their review images were produced in ChatGPT with the shared prompt builder and the named Are.na reference images. They show the proposed paint language, not measured quality of an unattended `gpt-image-2.6-flare` API run. They do not replace the published covers or texts.
 
-The first live archive canary, `airbrush-2026-12-04`, passed file/provider checks but failed visual review: its poem became a beauty photograph and its dream a glass-heart product render. That campaign remains capped at two. Its files and result journal remain for audit; its two canonical metadata records were restored. The separate `airbrush-painted-2026-12-04` campaign uses concept v3, the narrower painted reference pool and preview-only staging before publication.
+The first live archive canary, `airbrush-2026-12-04`, passed file/provider checks but failed visual review: its poem became a beauty photograph and its dream a glass-heart product render. That campaign remains capped at two. Its files and result journal remain for audit; its two canonical metadata records were restored.
+
+The second canary, `airbrush-painted-2026-12-04`, was also rejected: its treatment drifted into pastel and paper texture. Both candidates remain in its preview journal and versioned image folder. They were never published to canonical metadata.
+
+The active campaign, `airbrush-spray-2026-12-04`, uses `airbrush-v4-spray-2026-12-04` and targets continuous fine spray with a satin surface. It starts with `preview_only: true` and a cumulative limit of two candidates. Its results must pass visual review before publication or expansion to the remaining archive.
 
 ## Historical backfill
 
@@ -85,7 +89,7 @@ A merge commit containing `[publish-only]` builds/deploys committed files withou
 Missing-image backfill never replaces a working cover. For a requested style refresh, use an explicit reviewed request in `data/visual_refresh/requests/ID.json`:
 
 ```bash
-npm run refresh:visuals -- --request=airbrush-painted-2026-12-04 --dry-run
+npm run refresh:visuals -- --request=airbrush-spray-2026-12-04 --dry-run
 ```
 
 The 23 October–4 December 2026 request pins 84 published texts (42 poems and 42 dreams) by text hash and style version. There are no poem/dream records for 1 December. The first run sets `preview_only: true` and permits two images for live provider and visual review. Preview candidates are journaled as `generated` without changing canonical metadata or deploying. The preview limit is cumulative: repeating that request does not generate another pair. After visual review, setting `preview_only: false` publishes those exact candidates without another image call; increasing `max_items_per_run` resumes the remaining reviewed scope. Both controls are excluded from the immutable scope hash.
