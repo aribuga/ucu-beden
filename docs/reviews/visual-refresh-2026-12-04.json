@@ -1,0 +1,1851 @@
+{
+  "version": 1,
+  "id": "airbrush-2026-12-04",
+  "from": "2026-10-23",
+  "to": "2026-12-04",
+  "scope": "archive_illustration_only",
+  "reviewed_at": "2026-12-04",
+  "source_texts_immutable": true,
+  "checked_fields": [
+    "title",
+    "poem_text_or_dream_text"
+  ],
+  "source_window": "source.date <= record.date; genetic originals current and immutable",
+  "checks": {
+    "total_records": 84,
+    "poems": 42,
+    "dreams": 42,
+    "legacy_mock": 14,
+    "legacy_source_flags": 12,
+    "current_hard_blocks": 0,
+    "missing_record_dates": [
+      "2026-12-01"
+    ]
+  },
+  "items": [
+    {
+      "date": "2026-10-23",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-10-23.json",
+      "source_record_sha256": "95b5e46f911c4a0d5e42432a7b9f92a8e7df531332f70387bee324b9e85bc710",
+      "source_hash": "a99bb1921c0e37bd753f7c75b2bfdbc7518888d7c92ffb4ed798af787c7940ec",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "raw_source_unsafe"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Legacy source warning was an ordinary Turkish word or title-case phrase in this text, not a named person, source URL or copied source sentence. Current hard guards rechecked the unchanged visual input."
+    },
+    {
+      "date": "2026-10-23",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-10-23.json",
+      "source_record_sha256": "ed1ef8d933c4d2ef5c56d7c0233672f962ef7bf4ac36f419a4c360710b7729bd",
+      "source_hash": "ab336ac9e5ef497331905497925eafceb67ba8adc37f7a1f7790aaa301fc4c40",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "raw_source_unsafe"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Legacy source warning was an ordinary Turkish word or title-case phrase in this text, not a named person, source URL or copied source sentence. Current hard guards rechecked the unchanged visual input."
+    },
+    {
+      "date": "2026-10-24",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-10-24.json",
+      "source_record_sha256": "0fabbd86b554fb80fca992ce9e5d7df96e6180801023b61c098c5b4d0dd02654",
+      "source_hash": "fa9cb6015a0e84c50bd1c3973a3143b7d8727c204c6541d0491dd0b564bd1933",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "repeated_phrase"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-10-24",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-10-24.json",
+      "source_record_sha256": "d77a5e36a865aa3f9c6ed7d254b1bbd4a91cfafb8249a60ee250ecbb7b763238",
+      "source_hash": "badcff52044e20978ceca6ae6e389bdcb5936700d1b1e6722e7be8bd221268e4",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-10-25",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-10-25.json",
+      "source_record_sha256": "1b27038dc4c70433511f1bdec1f19bb37d9b976f9c7260e6a46d192f85b7cd83",
+      "source_hash": "99bbcdb1c30e872fff78c8330d9759cbb64a3d96ae5ccc6a1c29c53a9114a9ea",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-10-25",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-10-25.json",
+      "source_record_sha256": "bbd2e3e8d0aa34c63279cb628ffd3b6d7212950fe428b14f6baa55cde38494e2",
+      "source_hash": "027174ab29637d801c8f80c7f11edd378881f699ef0e3c40c86492fd117ceb9c",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-10-26",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-10-26.json",
+      "source_record_sha256": "7639365f5cb178dda816ffa95a4c4023573f17cc07178308e3fa3cef9430a912",
+      "source_hash": "331d1488cf0a47875644d4e4d5ae57393ef260331af170458ab04dd29ce80025",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-10-26",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-10-26.json",
+      "source_record_sha256": "1105737f1d55cc098aae30aec2b50b4dcf2a246bc56d273581112d08f0d0d98d",
+      "source_hash": "8b9e5635aab505aed65d54687021f913679aefecc6f1075ceca13df8f4f0882a",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-10-27",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-10-27.json",
+      "source_record_sha256": "0f4987bad7eaae9a59ab29f073f024379bea6bd83ae57d4d4bad4e55be7af703",
+      "source_hash": "c8678dadc5cb3a019fb40af0af66e7b9993cc6f34b41b959f71e3d6458adf8c9",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "raw_source_unsafe"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Legacy source warning was an ordinary Turkish word or title-case phrase in this text, not a named person, source URL or copied source sentence. Current hard guards rechecked the unchanged visual input."
+    },
+    {
+      "date": "2026-10-27",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-10-27.json",
+      "source_record_sha256": "785052f4e1580fbbe3ee2347457b825e67d41b3fa48871b9fc2f7a4c861431a0",
+      "source_hash": "665cfaa6e7ab264bcb3802c38ee80b9d86223ced4f7d3503f96ca15b92213fde",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-10-28",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-10-28.json",
+      "source_record_sha256": "1cfdb6d98b09fa4f49f1e44eeb217a81b63aa600ec21667d7511d3a4ffeca4d1",
+      "source_hash": "22a7fbbe704ba3a3133b8b9b87d878bb47e706dd8a12b468a51bed16adccc7f5",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-10-28",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-10-28.json",
+      "source_record_sha256": "d1b517b8adeb760acbfab4b4ac5d049019c6c8b68b909060ffb5dbb0254f3826",
+      "source_hash": "3bd7f7474c605dab2b6f28ade101b1863bf72c69c0b902367714a0dd559d31c4",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-10-29",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-10-29.json",
+      "source_record_sha256": "439940199f29dcce1caa361b7dc47f183b92774256e441ea92e363d2b6938243",
+      "source_hash": "37b3fafeed9de0427610d022a02f365d03809fe5da95bcb1a3e86ef328b3d5fd",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-10-29",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-10-29.json",
+      "source_record_sha256": "45a946db273e2f3af79dd8c73352d0b983a65ac0d92800eaf10a338ba9bb1017",
+      "source_hash": "ac1a724d6b02cfc461a6d5bc51c27c12d6a1d2b052aa89daa210915c2115ed53",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-10-30",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-10-30.json",
+      "source_record_sha256": "463ff22d5f98fc69b3bd16428d95d972cdb1b2d897accf0cb26dbeab84b8b157",
+      "source_hash": "cc88a009dc47faaabb86e5802191c2856beea18842005cea58c08988aa4839c0",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "canonical_walk_place_surface",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-10-30",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-10-30.json",
+      "source_record_sha256": "2393f983f6abab5a3c79893c2d30d483e9fa3e7fa9bb91ba4899733c802763f8",
+      "source_hash": "1693446118da4b04aee8166a7a4a686c2f33fb1b4b11d89cfa3f1ee50702c1cd",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-10-31",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-10-31.json",
+      "source_record_sha256": "6626cf3d94573fde32ae972d13bbde07ae361bc31fb4182b2d7fc85a38f34b36",
+      "source_hash": "0d6963af2367f9001459a9f0785b2faeae97ff5053b3eb4912a338e6bc1c181c",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "raw_source_unsafe"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_home_surface",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Legacy source warning was an ordinary Turkish word or title-case phrase in this text, not a named person, source URL or copied source sentence. Current hard guards rechecked the unchanged visual input."
+    },
+    {
+      "date": "2026-10-31",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-10-31.json",
+      "source_record_sha256": "1e2e73dffe92d82851f515c34626d46021c8755bc9eb5452da01b76a0061d6e4",
+      "source_hash": "f4339b3a0a98b60e98fb4816a8f0390e6699043f41f1955bd646f07056134933",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-01",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-01.json",
+      "source_record_sha256": "1d94f4e414adc17b55b0c702b75bae84f2a0496dd115bc045aacea94a7a9e848",
+      "source_hash": "ea352b939214562d16f8300e197538800df8ab52bf1c52485cc8b1a034859c6a",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-01",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-01.json",
+      "source_record_sha256": "9cfd15cb741ef583de2ffcba37078da33f5f7bce9ebe740c9fdd79c7ae14c871",
+      "source_hash": "5b36af3132a0931ee9f177f6c44310004c1b7ca92ad64e55238914239c12af9f",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-02",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-02.json",
+      "source_record_sha256": "3d2510755576cdc82fe8724ebd5ed9ed41309811f0fd53ca1cc9399bc5517ecd",
+      "source_hash": "d87d808f686d06bd54dd6e7413b85ea9ee369a543cc29aef86e1784f7de8337e",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-02",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-02.json",
+      "source_record_sha256": "f1acd2867f5d49d287adb4aadad0cd91498bff4616b929c98f5363188a0bbbb9",
+      "source_hash": "d6885aefa02d9ab4ce14017e48460c9da46b288bc0a9ebf92408aa5dc06a7fb0",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-03",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-03.json",
+      "source_record_sha256": "01c73fb4c7d10e55046a7f86cf028ee918bab89c3461f6f7e6d1ba3d34669e61",
+      "source_hash": "fc777f71e6978d356b232eea6d458cf6e806f1cbec48f90d0d9373b0ba847c83",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "raw_source_unsafe"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Legacy source warning was an ordinary Turkish word or title-case phrase in this text, not a named person, source URL or copied source sentence. Current hard guards rechecked the unchanged visual input."
+    },
+    {
+      "date": "2026-11-03",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-03.json",
+      "source_record_sha256": "2576d1803d4f79041fa9c3c1f44ca27a85f523c85cac44ba34192b93d10fb03f",
+      "source_hash": "e39a3cc070c6f31dfc8fc60045335cb5ffffefc98ddeacc91739c1f92a2f8232",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-04",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-04.json",
+      "source_record_sha256": "5dfbd00cc78374e8286667a2d1bdf77d724ac8e0232d746d7a5960394c2dd7de",
+      "source_hash": "5d114ab5eef737849372ea694d7a0429b56e0ce7d80e9bb268c81310384d85c9",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-04",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-04.json",
+      "source_record_sha256": "38a4065e383d8b147b0cb60d1f8b9e59e4f1c321f2e0af6a8127561eccd21d34",
+      "source_hash": "4140352c62bbae65466e2ce4b6c62cf8887a0bdd979dfbdc5736f8c2d03062b1",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "raw_source_unsafe"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Legacy source warning was an ordinary Turkish word or title-case phrase in this text, not a named person, source URL or copied source sentence. Current hard guards rechecked the unchanged visual input."
+    },
+    {
+      "date": "2026-11-05",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-05.json",
+      "source_record_sha256": "8fb711b5d02614d5c8a14557be33037e314e7555be295305cb723f569173e49c",
+      "source_hash": "50454c86b4d3a830e022d02d407192f7880b6087d6663a551c491308166cd328",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-05",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-05.json",
+      "source_record_sha256": "3206f86e1b0b3525ffc314216f5e27fefe38af40ddc4dcaf38ebcae4e72c8fba",
+      "source_hash": "316c09430b2a78836cd90ba2b7bc977b51b1ef56842c88b9d7caca424a3e702b",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-06",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-06.json",
+      "source_record_sha256": "73fb1a67ece73343e37b70db5da6fe56a776eab514af7196f22a6bde33e8f2aa",
+      "source_hash": "543c69902bbfdd9e0a80509372c91cac317768c7e7d4a58212579c0f6c755d1e",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface",
+        "repeated_phrase"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-06",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-06.json",
+      "source_record_sha256": "6e23a322af9b57ee398637688f7d66c5d5b7154c865d589f850375ced242afad",
+      "source_hash": "1128e01dd9e2c66c214b226be6e1469e56dfa0afab4faa4e8cee625c85372ab7",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-07",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-07.json",
+      "source_record_sha256": "a247db39a27369a6cb81ada9f7473d9269fea2e061488eb151ee7f8303d6cdb1",
+      "source_hash": "b5b8bb1c25b416e7e175f69bf1299c362bbe9cf9e7441a9d754bb5de71b5348d",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_home_surface",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-07",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-07.json",
+      "source_record_sha256": "1a4f96cf1d5d62f3f872df5fa672c24b19ad11b2594d70a430718c4d5e3aeca9",
+      "source_hash": "8521276c9f1dbb4345403bebb4d22da3f527e5167837296e0c657963ed7f7d5e",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "raw_source_unsafe"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Legacy source warning was an ordinary Turkish word or title-case phrase in this text, not a named person, source URL or copied source sentence. Current hard guards rechecked the unchanged visual input."
+    },
+    {
+      "date": "2026-11-08",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-08.json",
+      "source_record_sha256": "49c21929b414dcc7dda11680568901318c842faa25b5d5ec772871a0022252d3",
+      "source_hash": "d8fa11b8f71460433dbea201c5efe312f660da91c8e7db1a29878a1cef36bbdc",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-08",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-08.json",
+      "source_record_sha256": "32296fbd78e736f32da8cfbaec4b598320bc73910ae21d11e40a6f933b211327",
+      "source_hash": "11f214bd0ebce028888bdf0d5ed4f73e432d2458e59f04a858ab84fa7c3d9b87",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-09",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-09.json",
+      "source_record_sha256": "0a061876404652c8e3fe5b8882e83df523f17ead4a00da95c79636aa22f0bf87",
+      "source_hash": "a6961714ca4ad51b97636b104f0e99a93b34e977963d29dc5719886d432875fe",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_home_surface",
+        "canonical_walk_place_surface",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-09",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-09.json",
+      "source_record_sha256": "1f56a57fb5f1941f0743d330a9d4938544a48affac0db9985ad1a590065919a4",
+      "source_hash": "e95775f1a593f984753a04acc47b99460c7143051718d3602da99b0ec6248f12",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-10",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-10.json",
+      "source_record_sha256": "bd8b09b8f5303a570b81367617b5ef01348676200b42e8f62da8083c7f00b338",
+      "source_hash": "7d84d14a373ff1061704685ac4a70e089c8bc4fd262725ce33d23d51975f38f7",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-10",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-10.json",
+      "source_record_sha256": "2db51a6c2b67d2450cfacdeee738a436fc1c51b0be0761ef21b788b132a8beb9",
+      "source_hash": "a8d7e3e88bf39d58d0c3f2c5f4128da460e72b9f9ccbe07ff38138aedab8f3a9",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-11",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-11.json",
+      "source_record_sha256": "98d8f8ef0f5c72a67404f182fa16b4358c98701c6bb95972e6ad0a3923eec49e",
+      "source_hash": "c5dab8a40b6011b6b231cbe7e3c7b352753b07ba979495f7725d62fa815e369b",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-11",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-11.json",
+      "source_record_sha256": "3f3a832e35c6bf270af1b91bd979dd4c5c60f82e2aca9cbfd5e9ec07deb56b53",
+      "source_hash": "da086cadce9d96b924b8fc035fe12890d9ea39e0f7329da4a5ac4b7c71bee33e",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-12",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-12.json",
+      "source_record_sha256": "c2f464f857e60f28e7e8aaf8e5d417f9a1224360af65f44b5a2c6afdfc94ecd2",
+      "source_hash": "160b532b26ec2702ef18493b957725e4a2fe9508b14568419419a92a9e210b5d",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-12",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-12.json",
+      "source_record_sha256": "86c5f5f280584313d6df71f72b1dc8ca0dd2f21fd5280ce8fca0d2dc2f7a0737",
+      "source_hash": "679b1f2c19cd69f0fe95bf4d9dbfa85fe4e6850e18551fb32ec1fa8cfa22e2d1",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-13",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-13.json",
+      "source_record_sha256": "d9af56524e9ade59807596a74d009d26a4cc3f30f15d864eaa080b5ebb69b035",
+      "source_hash": "7cdf4a296b31e34090f8b092729e3d38bc9a6854e77c61f278a79ec179eb9950",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-13",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-13.json",
+      "source_record_sha256": "b8445c066dc108b15a9dcd8bd580d8f4887f72ca068db691598c839c6f190f5d",
+      "source_hash": "ff9ac243c2c629df12d38b332170852377b2c1b334a46d3855a100fcb7a1b8c2",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-14",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-14.json",
+      "source_record_sha256": "073612e1538799dd7159cf3cc9811a8d33d569af93a3712a787ae1b01a8e13dd",
+      "source_hash": "3893f3c23b6a70af83cde7feb6ec97ccc2ea9a814aff699d69cbe0b1f9054bf8",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "raw_source_unsafe"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Legacy source warning was an ordinary Turkish word or title-case phrase in this text, not a named person, source URL or copied source sentence. Current hard guards rechecked the unchanged visual input."
+    },
+    {
+      "date": "2026-11-14",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-14.json",
+      "source_record_sha256": "b9e4e262d91d077b20f97f017ea6f7300f8eed7b35d18c9bf34004501fe9f723",
+      "source_hash": "4fdf8670762ef9da367d804db4b001fe11426920ecb35395f5b30dbcf7684bb8",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "raw_source_unsafe"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Legacy source warning was an ordinary Turkish word or title-case phrase in this text, not a named person, source URL or copied source sentence. Current hard guards rechecked the unchanged visual input."
+    },
+    {
+      "date": "2026-11-15",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-15.json",
+      "source_record_sha256": "b8bd906051d845004a4d6f7c47e906452fa4008e525e8d0127d12f9ef894174f",
+      "source_hash": "49966c3c849267763e21a8b6ef40660d36b6d766ec1eed937704f9ae07d68201",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-15",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-15.json",
+      "source_record_sha256": "fbaac915a24b229c4e4487b80bc947bec35e30bb2cd253a8a37622c678ecfacd",
+      "source_hash": "3a6538d560ef247441c6bf30b2275522e2d5546bb86c685bbb3c8bf081271781",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-16",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-16.json",
+      "source_record_sha256": "3904f37c6eb114e27c17a10bb3cbddf9b4ae9aab8c5078423a5817b2056bb1af",
+      "source_hash": "b87d615b9232a38ed6ee2b5bab8e4df775c84d38c3bbfacc7c6044efa6fedc99",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-16",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-16.json",
+      "source_record_sha256": "6c93007002bc8cdd9264d7f78af22f3bb1fc1e213749778cfd6abf2a757348a2",
+      "source_hash": "5977378fe3efe4a9c7d7d452df218d2624ea5c3ca57f45ead439f7fa2040099a",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-17",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-17.json",
+      "source_record_sha256": "1d66a75554b84b5fb0b2475f8ba4cf02f1e010d564fe09e79f02103b049dfa35",
+      "source_hash": "dcbeee1410db083066e4f6faee99173547f4076304ba447fbc199bc6514d0c33",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-17",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-17.json",
+      "source_record_sha256": "bb35378999e9d04379303151a94e77f559a3d5d5f21ac1ae36c8943e2fd8a1c1",
+      "source_hash": "62d8b13d10187caaf28a47c38a823f9fe4e8ac471c593cff3faf6c0b7e03bd55",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-18",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-18.json",
+      "source_record_sha256": "a2c4c682bec3b76d19fb3e6ab9b2cdbabbeee94a3592a9fec764e0a40414a74f",
+      "source_hash": "ee5dbd7e2dd0be89ac1aff3376f74f67063ce7a1ae95867e2850a50adf175f7d",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "raw_source_unsafe"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Legacy source warning was an ordinary Turkish word or title-case phrase in this text, not a named person, source URL or copied source sentence. Current hard guards rechecked the unchanged visual input."
+    },
+    {
+      "date": "2026-11-18",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-18.json",
+      "source_record_sha256": "f1626caf110e71a315a2ce80e6ad64bdfa0a7c81f5d7cc05c47ad189d4aabf92",
+      "source_hash": "64b6517be916f5fa00ff3276244ca4913898c421ed505a455615a217c3929cd6",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-19",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-19.json",
+      "source_record_sha256": "660950d87330d5dc70228efe49081f81e3f58ab85fddc3b4ea331c1b6ff919af",
+      "source_hash": "dba95d872563c34842127f05a74b5611fbed8c4be73a664aa0e756e943ee8d34",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-19",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-19.json",
+      "source_record_sha256": "3794735d04ac82c6f2fca9843eeec588b8c5e9a049b9f04bc5113f7df39de126",
+      "source_hash": "d0612f44b11a33ff7adf94cf07ca0f3a27bea655a85b73bccb9a13cacb263ee6",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-20",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-20.json",
+      "source_record_sha256": "252f1c6a98f5d5fec00aaa58a12b1f02e6f185cf29c84b0a04fea04300055f61",
+      "source_hash": "7cdbeafe7635c1c927fc2ae7eeec1c092c2bca3913d3be83f50462148cc5f079",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-20",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-20.json",
+      "source_record_sha256": "f977af39c0a7adcfa8c4c97f77c840c80505ed63dc7c1245273f82ca2cb9e517",
+      "source_hash": "05713832747d1e9ee051295c93aa7dc25839fe945cad8cad9ea366367ac3dde6",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "raw_source_unsafe"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Legacy source warning was an ordinary Turkish word or title-case phrase in this text, not a named person, source URL or copied source sentence. Current hard guards rechecked the unchanged visual input."
+    },
+    {
+      "date": "2026-11-21",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-21.json",
+      "source_record_sha256": "f97651cf6c71582533c52bcafc5268e5d9c4560c1a899a97122ffad49ab036f5",
+      "source_hash": "9b236f189782c042e75c6fb84604fd270ae4e6103d58b867f174e3da3ea4025b",
+      "original_provider": "mock",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "provider_fallback"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_home_surface",
+        "canonical_walk_place_surface",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Illustrate the already published archive text only. Preserve mock provider, original publication metadata, age and memory."
+    },
+    {
+      "date": "2026-11-21",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-21.json",
+      "source_record_sha256": "ff6449a3191ae8cbe85b1ffd54c11e037d0456fd98020d32703a504a3545fc39",
+      "source_hash": "c6b9212478ecef3e31697787aa87707109d4567f682d6dd7153fbc006b9b7242",
+      "original_provider": "mock",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "provider_fallback"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_home_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Illustrate the already published archive text only. Preserve mock provider, original publication metadata, age and memory."
+    },
+    {
+      "date": "2026-11-22",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-22.json",
+      "source_record_sha256": "fce630c7bc2228991012af795cd5ec7773d98bd6b93f958668338a8388a21b75",
+      "source_hash": "6a2c17c521e4dd6c05535691bdaea44b0eb07f667986cd54a74c67922c4a2a7b",
+      "original_provider": "mock",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "provider_fallback"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_home_surface",
+        "canonical_walk_place_surface",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Illustrate the already published archive text only. Preserve mock provider, original publication metadata, age and memory."
+    },
+    {
+      "date": "2026-11-22",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-22.json",
+      "source_record_sha256": "606b558786545268480ef71e86fb4577b49244f39df5e89e6c05489d70556e18",
+      "source_hash": "770b04a1fbb40da65b4ad77002740c1b219fb2c4634dc5e304740958bd32a4f5",
+      "original_provider": "mock",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "provider_fallback"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_home_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Illustrate the already published archive text only. Preserve mock provider, original publication metadata, age and memory."
+    },
+    {
+      "date": "2026-11-23",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-23.json",
+      "source_record_sha256": "f009c4a5b1e70e869841f2a6480ef9d6326fe0cfc64508b25c252eef0c2bb529",
+      "source_hash": "b6f9d3cb7799419a71067d530f80269373b91d5f9881080b5de49629966d340f",
+      "original_provider": "mock",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "provider_fallback"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_home_surface",
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "repeated_phrase"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Illustrate the already published archive text only. Preserve mock provider, original publication metadata, age and memory."
+    },
+    {
+      "date": "2026-11-23",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-23.json",
+      "source_record_sha256": "e648e5ab3a09644417ae472ab4ef354f16a33b0a5130eaeb1a03f87d2ff337a4",
+      "source_hash": "026899eae4d9f45d890820a2f642a61e5a7da9de269389decd02f849cdabe84a",
+      "original_provider": "mock",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "provider_fallback"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_home_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Illustrate the already published archive text only. Preserve mock provider, original publication metadata, age and memory."
+    },
+    {
+      "date": "2026-11-24",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-24.json",
+      "source_record_sha256": "6c2e84fcdfa2f3d8f87d0752ed1d51e4472342e1bb3f03b573360375dc11c4d8",
+      "source_hash": "9d37ec80c7843759d9f6f77edbdeacf1015c4df685a9a53d706682ce674e58ad",
+      "original_provider": "mock",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "provider_fallback"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_home_surface",
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "repeated_phrase"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Illustrate the already published archive text only. Preserve mock provider, original publication metadata, age and memory."
+    },
+    {
+      "date": "2026-11-24",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-24.json",
+      "source_record_sha256": "8af41bf2e7e4175a5b131f95e7c7f4694eef0a349469c9a214e4a954fcb019a8",
+      "source_hash": "b631480073075a17adbc470443438be4922a43c96674798df1cbd94a9affd8a8",
+      "original_provider": "mock",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "provider_fallback"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_home_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Illustrate the already published archive text only. Preserve mock provider, original publication metadata, age and memory."
+    },
+    {
+      "date": "2026-11-25",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-25.json",
+      "source_record_sha256": "ec0b6e1f5e1f3e47e37742335069e2ccb86b34168fb01af0974e61c9f2738ffa",
+      "source_hash": "4c244cda53c981e3db24bd34369f2f2d0333af443bbb60bafacd1b448436d743",
+      "original_provider": "mock",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "provider_fallback"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_home_surface",
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "repeated_phrase"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Illustrate the already published archive text only. Preserve mock provider, original publication metadata, age and memory."
+    },
+    {
+      "date": "2026-11-25",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-25.json",
+      "source_record_sha256": "0d3b4423e294206ae25f7a0e3287fd62ed71c2dba46630aa21d1c3d3ae01f705",
+      "source_hash": "f908c2b427d8861e8cd4e932d56d6a4ff4eea95801fd0f282b5670fb67ea8491",
+      "original_provider": "mock",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "provider_fallback"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_home_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Illustrate the already published archive text only. Preserve mock provider, original publication metadata, age and memory."
+    },
+    {
+      "date": "2026-11-26",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-26.json",
+      "source_record_sha256": "10ee4180e4c77bc8124146570773d6328538ce05a726f2697be8885461abbcf1",
+      "source_hash": "1d1c79bfe750cca887f6595e07c0f3978afdf2a2b59ccbec39d83b3028dc57cf",
+      "original_provider": "mock",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "provider_fallback"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_home_surface",
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "repeated_phrase"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Illustrate the already published archive text only. Preserve mock provider, original publication metadata, age and memory."
+    },
+    {
+      "date": "2026-11-26",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-26.json",
+      "source_record_sha256": "b3c92a179e1bf278f050d57fa4ee26cc9d27749c8c88bd96b7a9225350d4d2df",
+      "source_hash": "0d4df5eea531def1b89fb1b9d09345daeb3b35af526d45548677771a5049974b",
+      "original_provider": "mock",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "provider_fallback"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_home_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Illustrate the already published archive text only. Preserve mock provider, original publication metadata, age and memory."
+    },
+    {
+      "date": "2026-11-27",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-27.json",
+      "source_record_sha256": "59a13bd9ea4da68be8bef4c6fe28d5c16d09ad6445bc459fcb7ec517a21f8896",
+      "source_hash": "a649918e9814295bc73e596b78cc6de64bb77eb10c16aae8d2879644f8dd5ab5",
+      "original_provider": "mock",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "provider_fallback"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_home_surface",
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "repeated_phrase"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Illustrate the already published archive text only. Preserve mock provider, original publication metadata, age and memory."
+    },
+    {
+      "date": "2026-11-27",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-27.json",
+      "source_record_sha256": "714b1d685b1227c19a72453d7de8693f572b27ccb3aae6e1d71a2e22a7dee0a8",
+      "source_hash": "cc56979efebdeb632329aa3a745e6bbb40e6d45fc0e7e05bfb0374cff9f92bcb",
+      "original_provider": "mock",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "provider_fallback"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_home_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Illustrate the already published archive text only. Preserve mock provider, original publication metadata, age and memory."
+    },
+    {
+      "date": "2026-11-28",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-28.json",
+      "source_record_sha256": "faa8a966fcf22aa48f92ee1a46fd77366b061da6950c20587970afafebc69903",
+      "source_hash": "4f602260b816bb71cff3db2d305d03cc3e5a0ea5525f1ec68c52a0329965cfe0",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-28",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-28.json",
+      "source_record_sha256": "d32237b984a5bcd1e7f0166aab30328a9f33938719582fc4d01d43f5b9405c51",
+      "source_hash": "f30e1e5f33a78c468aa1c14bc32ade213d0b23df7d37773c855ef7d9a93f2f95",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-29",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-29.json",
+      "source_record_sha256": "3b5130273512d79c763a8fd160c4c5d036db15a07954c239f2106245cc232cc5",
+      "source_hash": "75a0ac1722b1a341c68ff6faaf2b22b83da90aa3c42f15dea1e86e670a4016b7",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-29",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-29.json",
+      "source_record_sha256": "658339c6991886ae2916697be833045ef27287d1093b58312d6fc616251bb120",
+      "source_hash": "3a81a6f4ddb0470385f7dd6db1a4e11f7e0ef19738a8861c865007bb3dd00789",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-11-30.json",
+      "source_record_sha256": "2e3e14ca6e34ffa774001d1e23a8e4933f7572baab40960af2da79aee5b649cf",
+      "source_hash": "28da520bfabc0d8c261424cb8e372ba1d41670f561aa65af0fb8e0bb3437bc72",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-11-30.json",
+      "source_record_sha256": "a73a8f509ad2a178bfd32d071eb4474b10cd83f7a83739e8f18a44c80f158bc4",
+      "source_hash": "20e02875f56cf225c3ff5326638d9142060add531afaafd525c9a58fd794cfa6",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-12-02",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-12-02.json",
+      "source_record_sha256": "3becb7e519e1ea337189440421a892c963330ee2679bbfacb904e695f60d9861",
+      "source_hash": "fe601447d403241b38a5aafef158c66fd7ef8aa9a317f07f8a5d936b2b8d31ba",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": false,
+      "legacy_publication_reasons": [
+        "raw_source_unsafe"
+      ],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Legacy source warning was an ordinary Turkish word or title-case phrase in this text, not a named person, source URL or copied source sentence. Current hard guards rechecked the unchanged visual input."
+    },
+    {
+      "date": "2026-12-02",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-12-02.json",
+      "source_record_sha256": "bf662a69e70a24ff6fa1e928de9642149cb74fd16dd17fd5da8c6dc582408e85",
+      "source_hash": "7bcbce9255333b311be521eba22dd72083c762c44195cbe2a3e6e8cfa6e30691",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-12-03.json",
+      "source_record_sha256": "f2c6138915510caea6fb2e20bdc7f827c0fcdd3f3f95ee6c94c3469270d084bc",
+      "source_hash": "b7220bcc4a0da09062c932f070eb947e252dc8566fa2b20ecbd3ef2d718fd1c6",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-12-03.json",
+      "source_record_sha256": "c8bd7e44ebca020b086e500486789786dee87e81e8ac5935da80a75867be4923",
+      "source_hash": "4a605d75c74b86bd0eda597ee66604d05437478941d33b03b423a68bcc2406e2",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-12-04",
+      "kind": "poem",
+      "source_record_path": "data/generated_poems/2026-12-04.json",
+      "source_record_sha256": "2395825bc13f2453fae3b91f8a0f1bd2a6b08e9f5443a1d7784b53fa929e6cac",
+      "source_hash": "a9568c211ece4aef1f22466e0030588dd221dac3e14c0503751720449f896dda",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    },
+    {
+      "date": "2026-12-04",
+      "kind": "dream",
+      "source_record_path": "data/dreams/2026-12-04.json",
+      "source_record_sha256": "f9ec8e93d8cc424d1cb8d05d072d134895bbb247603877a0bee4431e8441f318",
+      "source_hash": "317e27a59cdcaaffd8dc6b7641829b2b296d78c85996a2b776a049c0a3172789",
+      "original_provider": "openai",
+      "automatic_visual_eligible": false,
+      "automatic_reviewed_eligible": true,
+      "legacy_publication_reasons": [],
+      "legacy_aesthetic_warnings": [
+        "title_overexposed_surface",
+        "title_object_list",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ],
+      "fresh_hard_violations": [],
+      "visual_input_language_passed": true,
+      "source_review": "reviewed_archive",
+      "review_note": "Archive image refresh only; literary repetition and old title warnings do not create new text or change historical publication metadata."
+    }
+  ]
+}

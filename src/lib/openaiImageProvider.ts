@@ -25,6 +25,9 @@ type OpenAIImageSize = "768x960" | "1024x1024" | "1024x1536" | "1536x1024";
 
 type GenerateVisualOptions = {
   force?: boolean;
+  /** Reviewed archive refreshes publish a new URL and retain the old image. */
+  outputNamespace?: string;
+  requireStyleReferences?: boolean;
 };
 
 type OpenAIImageResponse = {
@@ -142,6 +145,9 @@ export async function generateVisualImage(
   sourceText: string,
   options: GenerateVisualOptions = {}
 ): Promise<VisualMetadata> {
+  if (options.outputNamespace !== undefined && !/^refresh-[a-z0-9][a-z0-9-]{0,70}$/u.test(options.outputNamespace)) {
+    throw new Error("Invalid visual output namespace");
+  }
   const apiKey = process.env.OPENAI_API_KEY?.trim();
   const model = process.env.OPENAI_IMAGE_MODEL?.trim() || "gpt-image-2.6-flare";
   const requestedSize = process.env.OPENAI_IMAGE_SIZE?.trim() || "768x960";
@@ -170,12 +176,17 @@ export async function generateVisualImage(
     concept ??= await readVisualConcept(apiKey, visual.type, source, sourceHash, await recentScenes(visual));
     const references = await loadVisualReferences({ date: visual.date, kind: visual.type, sourceHash, previous: visual.style_reference });
     reference = references.provenance;
+    if (options.requireStyleReferences && (!references.references.length || !["arena", "cache"].includes(reference.status))) {
+      throw new Error("Reviewed refresh requires a verified Are.na style reference; original cover retained.");
+    }
     prompt = buildVisualPrompt(visual.type, concept, reference);
     inputHash = promptHash(JSON.stringify({ prompt, sourceHash, model, apiSize, quality, style: reference.version,
       references: reference.references.map(item => ({ id: item.block_id, sha256: item.sha256, role: item.role })) }));
     const fileName = `${visual.date}-${visual.type}.${format}`;
-    const publicPath = publicVisualImagePath(visual.date, visual.type, format);
-    const diskPath = resolvePath(`public/generated/visuals/${fileName}`);
+    const publicPath = options.outputNamespace
+      ? `/generated/visuals/${options.outputNamespace}/${fileName}`
+      : publicVisualImagePath(visual.date, visual.type, format);
+    const diskPath = resolvePath(`public${publicPath}`);
     await fs.mkdir(path.dirname(diskPath), { recursive: true });
 
     let lastInspection: VisualImageInspection | null = null;
