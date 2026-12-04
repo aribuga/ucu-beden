@@ -5283,6 +5283,99 @@
         "input_hash": "e2abb8ca6bca54b7a146d31e04dc4ebe001ab259890ac8e8ecb6f1a1d868794a"
       },
       "image_sha256": "01864630f2fcb1de10eca95cb935cd3a33925f690640a6f34b85acfbb9e5fd85"
+    },
+    "2026-11-18-dream": {
+      "status": "complete",
+      "attempts": 1,
+      "source_hash": "64b6517be916f5fa00ff3276244ca4913898c421ed505a455615a217c3929cd6",
+      "previous_image_path": "/generated/visuals/2026-11-18-dream.webp",
+      "error": null,
+      "visual": {
+        "date": "2026-11-18",
+        "type": "dream",
+        "aspect_ratio": "4:5",
+        "source_id": "2026-11-18",
+        "title": "şaka tortusu",
+        "generated_at": "2026-12-04T14:41:30.825Z",
+        "visual_prompt": "MEDIUM — THIS GOVERNS THE ENTIRE IMAGE\nAn original painted airbrush illustration in a vertical 4:5 frame. Use a hand-sprayed paint technique: smooth swollen volume, luminous color and extremely fine pigment grain. The background is softly blended sprayed pigment too. Build rounded volume with continuous sprayed tonal transitions, without separated flat facets. Keep the spray micrograin subtle, visible on close inspection, while the smooth satin paint surface dominates. Let some contours dissolve through delicate overspray; retain a few firm overlaps and small crisp painted glints. A softly luminous edge may carry a second pigment color. Background and forms belong to one continuous airbrushed picture. Use plump, slightly asymmetrical invented shapes and compressed shallow space. Painted body fragments have artificial color and simplified anatomy. Preserve a little naivety. Keep colors clear and sensuous; express unease through shape and spacing. Render the subject as a softly modelled airbrush painting, never as a photograph, coarse pastel drawing or cut-paper craft. Avoid photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages.\n\nPAINT REFERENCE\nImage 1: Primary paint reference: closely follow its fine spray, smooth tonal modelling, soft contours, satin color and simplified shape language. Simplified invented volumes, smooth blue sprayed tonal transitions and softly dissolving contours. Borrow the airbrush paint language, not the body or layout.\nRepaint the new subject below in this airbrush language. Borrow the technique, not the reference's objects, pose, layout, lettering or signature. Translate materials into smooth opaque, waxy or satin painted color. Deliver one continuous painting.\n\nWORK\nOne remembered dream fragment. Break one physical rule through scale, material or gravity; keep the rest of the scene quiet and coherent.\n\nPHYSICAL SCENE\na single detached ear with its rim slightly fractured, inner folds softly blurred as if echoing faint cracked words\n\nCOMPOSITION\ncentral flat view with gentle blending around ear edges\n\nPALETTE\nmuted lavender, soft teal, and vivid coral highlights\n\nINNER TENSION\na delicate unrest between clarity and obscurity, like whispers in a shadowed memory\nExpress this through the relation of painted shapes, never by adding a human facial expression or a familiar emotional symbol.\n\nEDITORIAL FORM AND FRAMING\nRequired primary noun: \"ear\". Make this the unmistakable main form, never a minor prop beside a generic mass. Keep its identifying geometry: A detached artificial ear with a clear outer rim, inner fold and lobe; use invented pigment colors. Framing: Look straight down onto the form, spread its defining parts across a shallow painted plane, and omit any horizon. Preserve this silhouette and framing while translating the work's physical action into the painted medium above.",
+        "negative_prompt": "photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages",
+        "alt_text": "şaka tortusu rüyasından uyanırken kalan hissin airbrush yorumu.",
+        "image_path": "/generated/visuals/refresh-airbrush-varied-2026-12-04/2026-11-18-dream.webp",
+        "provider": "openai",
+        "model": "gpt-image-2.6-flare",
+        "size": "768x960",
+        "quality": "low",
+        "output_format": "webp",
+        "fallback": false,
+        "error": null,
+        "style_tags": [
+          "airbrush",
+          "painted soft volume",
+          "pigment grain",
+          "selective highlights",
+          "uncanny everyday objects",
+          "tactile airbrush",
+          "fragmentary",
+          "subconscious"
+        ],
+        "fallback_palette": [
+          "#f19aa8",
+          "#74b7d5",
+          "#483d78"
+        ],
+        "fallback_seed": 1390203762,
+        "api_size": "768x960",
+        "prompt_hash": "cb54271e4292003d828de0f4130f9613321a18bfa38bb36394b9fb27b0acf69d",
+        "image_status": "ready",
+        "finishing": {
+          "crop": {
+            "left": 146,
+            "top": 434,
+            "width": 476,
+            "height": 381
+          },
+          "rotation": 90,
+          "cool_hue_shift": 15,
+          "warm_hue_shift": 1,
+          "saturation": 0.82
+        },
+        "visual_concept": {
+          "feeling": "a delicate unrest between clarity and obscurity, like whispers in a shadowed memory",
+          "anchor": "smooth detached ear's outer rim, inner fold, and lobe spread flat",
+          "scene": "a single detached ear with its rim slightly fractured, inner folds softly blurred as if echoing faint cracked words",
+          "composition": "central flat view with gentle blending around ear edges",
+          "palette": "muted lavender, soft teal, and vivid coral highlights",
+          "version": "airbrush-concept-v5",
+          "source_hash": "64b6517be916f5fa00ff3276244ca4913898c421ed505a455615a217c3929cd6",
+          "form_family": "ear",
+          "composition_family": "overhead"
+        },
+        "style_reference": {
+          "version": "airbrush-v4-spray-2026-12-04",
+          "status": "cache",
+          "references": [
+            {
+              "block_id": 53810987,
+              "source_url": "https://www.are.na/block/53810987",
+              "family": "soft_airbrush",
+              "role": "primary",
+              "note": "Simplified invented volumes, smooth blue sprayed tonal transitions and softly dissolving contours. Borrow the airbrush paint language, not the body or layout.",
+              "sha256": "8ae6cf2d3299ed4735a0ef9eafb563c4474faeb94b044fc5565f387899377a63"
+            }
+          ],
+          "warnings": [
+            "Reference 53810987 reused because no unused candidate was available."
+          ],
+          "selection_key": "85a1a35a8f50ab827277017f2f425f00c0fe3251ba7fb644c90f177c5ea4fe6e"
+        },
+        "last_attempt_error": null,
+        "feeling": {
+          "text": "a delicate unrest between clarity and obscurity, like whispers in a shadowed memory",
+          "source_hash": "64b6517be916f5fa00ff3276244ca4913898c421ed505a455615a217c3929cd6"
+        },
+        "input_hash": "6b9e2297a69af30ce377b8f625f0d34c0b50d47632182554ecf89018d9fbf2f7"
+      },
+      "image_sha256": "0a1b9d52e5dfce79c33fcf9faab392656431a29d693698997ed5cb096c9a75ea"
     }
   }
 }
