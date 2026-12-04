@@ -20,11 +20,14 @@ const palettes: Array<[string, string, string]> = [
   ["#cf7ac8", "#8dd3e7", "#4b315f"]
 ];
 
-const negativePrompt = "literal retellings, photographic lighting, typography, logos, watermarks, grid layouts";
+const negativePrompt = "photographic portraits, pensive seated figures, photographic skin and hair detail, lens blur, cinematic lighting, literal retellings, typography, logos, watermarks, grid layouts";
 
-export const airbrushStyle =
-  "Make a dreamlike digital airbrush illustration in a vertical 4:5 frame. Let the feeling suggest a gesture, an object, or an odd encounter. Give the forms simple, readable silhouettes, with an occasional awkward angle. Inside those edges, model volume with a large soft airbrush: broad pools of color, blurred shadows, and sparse surface detail. Choose one small detail to bring sharply into focus. Let an unexpected color bleed softly into a nearby surface. Draw the palette and the crop from the feeling of this particular piece. The attached board contains twelve isolated details of paint handling. Take only their edges, shading and highlights. Invent the subject, palette and composition from the feeling. Fill one continuous frame." +
-  ` Avoid ${negativePrompt}.`;
+export const airbrushStyle = [
+  "Make a dreamlike digital airbrush illustration in a vertical 4:5 frame. Start with the change in feeling. Give it a physical consequence: something may lose its weight, change scale or meet another form in an impossible way. Invent that relationship anew for this work.",
+  "Draw the outer shapes as if cut by hand from a mask. Leave broad areas of flat color; spray soft, uneven pigment into just part of a shape and let the rest stay bare. Put a small, crisp overlap beside a feathered edge. Let the pigment show where the spray runs out. Keep the depth shallow and choose the palette from this feeling.",
+  "The attached board contains twelve isolated details of paint handling. Study the edge of the paint in all twelve. Invent the subject and framing independently. If a human detail is essential, draw it as a cropped graphic fragment. Fill one continuous frame.",
+  `Avoid ${negativePrompt}.`
+].join(" ");
 
 export function createPoemVisual(poem: DailyPoem): VisualMetadata {
   const palette = palettes[hashSeed(`${poem.date}:poem-visual`) % palettes.length];

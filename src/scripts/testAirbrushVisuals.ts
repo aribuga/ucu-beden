@@ -80,6 +80,9 @@ try {
     assert.doesNotMatch(String(prompt), /attached pigment swatch|data:image\//i);
     assert.match(String(prompt), /vertical 4:5 frame/i);
     assert.match(String(prompt), /board contains twelve isolated details/i);
+    assert.match(String(prompt), /spray soft, uneven pigment/i);
+    assert.match(ready.negative_prompt, /photographic portraits/i);
+    assert.ok(String(prompt).includes(`Avoid ${ready.negative_prompt}.`));
     assert.ok(!String(prompt).includes(source.trim()));
     assert.doesNotMatch(String(prompt), /Günlük görsel brief|misplaced domestic object|\breadable silhouette\b|duyusal olayı görüntünün merkezine al/i);
     assert.equal(await visualImageIsUsable(ready), true);
