@@ -4450,6 +4450,97 @@
         "input_hash": "e65462f7adf535c8e9262b26ad79400567c5b6dc61a57cc2c624084eba4e9339"
       },
       "image_sha256": "729db8d7fc1bff7a69b5f701b5cb10360e865d1264229d3bc89a19a006f83e6e"
+    },
+    "2026-11-14-poem": {
+      "status": "complete",
+      "attempts": 1,
+      "source_hash": "3893f3c23b6a70af83cde7feb6ec97ccc2ea9a814aff699d69cbe0b1f9054bf8",
+      "previous_image_path": "/generated/visuals/2026-11-14-poem.webp",
+      "error": null,
+      "visual": {
+        "date": "2026-11-14",
+        "type": "poem",
+        "aspect_ratio": "4:5",
+        "source_id": "2026-11-14",
+        "title": "Kusurlu Canlılık",
+        "generated_at": "2026-12-04T14:39:51.845Z",
+        "visual_prompt": "MEDIUM — THIS GOVERNS THE ENTIRE IMAGE\nAn original painted airbrush illustration in a vertical 4:5 frame. Use a hand-sprayed paint technique: smooth swollen volume, luminous color and extremely fine pigment grain. The background is softly blended sprayed pigment too. Build rounded volume with continuous sprayed tonal transitions, without separated flat facets. Keep the spray micrograin subtle, visible on close inspection, while the smooth satin paint surface dominates. Let some contours dissolve through delicate overspray; retain a few firm overlaps and small crisp painted glints. A softly luminous edge may carry a second pigment color. Background and forms belong to one continuous airbrushed picture. Use plump, slightly asymmetrical invented shapes and compressed shallow space. Painted body fragments have artificial color and simplified anatomy. Preserve a little naivety. Keep colors clear and sensuous; express unease through shape and spacing. Render the subject as a softly modelled airbrush painting, never as a photograph, coarse pastel drawing or cut-paper craft. Avoid photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages.\n\nPAINT REFERENCE\nImage 1: Primary paint reference: closely follow its fine spray, smooth tonal modelling, soft contours, satin color and simplified shape language. Smooth swollen blue volume, very fine spray grain, soft tonal modelling and small crisp painted glints. Borrow the satin paint handling, not the soap or bubbles.\nRepaint the new subject below in this airbrush language. Borrow the technique, not the reference's objects, pose, layout, lettering or signature. Translate materials into smooth opaque, waxy or satin painted color. Deliver one continuous painting.\n\nWORK\nOne suspended moment, one main physical relationship. Let the rhythm appear in spacing and tension.\n\nPHYSICAL SCENE\nA paintbrush angled from the lower left corner towards the center; bristle fan gently curved outward like a fragile wave, handle with soft wear marks.\n\nCOMPOSITION\nAsymmetric crop placing paintbrush along left edge, ample empty space on right, soft background blending.\n\nPALETTE\nDeep indigo, muted rose, soft cream, with bright teal highlights creating tension.\n\nINNER TENSION\nA restless tension between weariness and resilient hope, pulsing beneath fluctuating attention and inner struggle.\nExpress this through the relation of painted shapes, never by adding a human facial expression or a familiar emotional symbol.\n\nEDITORIAL FORM AND FRAMING\nRequired primary noun: \"paintbrush\". Make this the unmistakable main form, never a minor prop beside a generic mass. Keep its identifying geometry: A long handle, short ferrule and broad bristle fan with a few readable bristle divisions. Framing: Crop the main form asymmetrically against one frame edge, preserving its identifying feature; leave unequal breathing room. Preserve this silhouette and framing while translating the work's physical action into the painted medium above.",
+        "negative_prompt": "photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages",
+        "alt_text": "Kusurlu Canlılık şiirinin duygusal iklimini ve hafıza basıncını taşıyan airbrush yorumu.",
+        "image_path": "/generated/visuals/refresh-airbrush-varied-2026-12-04/2026-11-14-poem.webp",
+        "provider": "openai",
+        "model": "gpt-image-2.6-flare",
+        "size": "768x960",
+        "quality": "low",
+        "output_format": "webp",
+        "fallback": false,
+        "error": null,
+        "visual_brief": null,
+        "visual_brief_generation": null,
+        "style_tags": [
+          "airbrush",
+          "painted soft volume",
+          "pigment grain",
+          "selective highlights",
+          "uncanny everyday objects",
+          "tactile airbrush"
+        ],
+        "fallback_palette": [
+          "#f5d45f",
+          "#c56ecf",
+          "#15385f"
+        ],
+        "fallback_seed": 1413746466,
+        "api_size": "768x960",
+        "prompt_hash": "d7a3699837c592913c93c6f13a1b6bdeaf74aa61fcf882998eb85e666955684f",
+        "image_status": "ready",
+        "finishing": {
+          "crop": {
+            "left": 315,
+            "top": 0,
+            "width": 384,
+            "height": 480
+          },
+          "rotation": 0,
+          "cool_hue_shift": -5,
+          "warm_hue_shift": 1,
+          "saturation": 0.98
+        },
+        "visual_concept": {
+          "feeling": "A restless tension between weariness and resilient hope, pulsing beneath fluctuating attention and inner struggle.",
+          "anchor": "The paintbrush's textured bristles slightly splayed, their fibers flexing under subtle strain.",
+          "scene": "A paintbrush angled from the lower left corner towards the center; bristle fan gently curved outward like a fragile wave, handle with soft wear marks.",
+          "composition": "Asymmetric crop placing paintbrush along left edge, ample empty space on right, soft background blending.",
+          "palette": "Deep indigo, muted rose, soft cream, with bright teal highlights creating tension.",
+          "version": "airbrush-concept-v5",
+          "source_hash": "3893f3c23b6a70af83cde7feb6ec97ccc2ea9a814aff699d69cbe0b1f9054bf8",
+          "form_family": "paintbrush",
+          "composition_family": "asymmetric_crop"
+        },
+        "style_reference": {
+          "version": "airbrush-v4-spray-2026-12-04",
+          "status": "cache",
+          "references": [
+            {
+              "block_id": 53811027,
+              "source_url": "https://www.are.na/block/53811027",
+              "family": "soft_airbrush",
+              "role": "primary",
+              "note": "Smooth swollen blue volume, very fine spray grain, soft tonal modelling and small crisp painted glints. Borrow the satin paint handling, not the soap or bubbles.",
+              "sha256": "29feaeec5e0a05a22681ffb735621f5933778e123965298a62857981cd55dd7e"
+            }
+          ],
+          "warnings": [],
+          "selection_key": "426ffa3ec2ce451177575190bd4396f329059a7702685f8e699c482097842a28"
+        },
+        "last_attempt_error": null,
+        "feeling": {
+          "text": "A restless tension between weariness and resilient hope, pulsing beneath fluctuating attention and inner struggle.",
+          "source_hash": "3893f3c23b6a70af83cde7feb6ec97ccc2ea9a814aff699d69cbe0b1f9054bf8"
+        },
+        "input_hash": "2c5bac9ef8991d163a8896568c543dcd11439607e15678e5cbf2e4631e71e45d"
+      },
+      "image_sha256": "2e20ca7c0b14f64690fb0b78706862e2bb0c177d342ab517f88945ea46231962"
     }
   }
 }
