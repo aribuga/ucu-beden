@@ -1,0 +1,163 @@
+name: Refresh published covers
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/visual_refresh/requests/*.json"
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: "Approved visual refresh request ID"
+        required: true
+        default: "airbrush-2026-12-04"
+        type: string
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ucu-beden-generation-and-pages
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      REQUEST_ID: ${{ inputs.request_id || 'airbrush-2026-12-04' }}
+    steps:
+      - name: Checkout current main
+        uses: actions/checkout@v4
+        with:
+          # A queued batch must see checkpoints from every preceding batch.
+          ref: main
+          fetch-depth: 0
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        id: install
+        run: npm ci
+      - name: Validate request and prepare checkpoints
+        id: prepare
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const { execFileSync } = require('node:child_process');
+          const requestId = process.env.REQUEST_ID;
+          if (!requestId || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(requestId)) {
+            throw new Error('Invalid visual refresh request ID.');
+          }
+          const requestPath = `data/visual_refresh/requests/${requestId}.json`;
+          if (!fs.statSync(requestPath).isFile()) throw new Error('Visual refresh request is missing.');
+          const base = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `base_sha=${base}\n`);
+          NODE
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Cache curated style references
+        uses: actions/cache@v4
+        with:
+          path: .cache/visual-references
+          key: ${{ runner.os }}-visual-refs-${{ hashFiles('data/settings/visual_style.json') }}-${{ github.run_id }}
+          restore-keys: |
+            ${{ runner.os }}-visual-refs-${{ hashFiles('data/settings/visual_style.json') }}-
+      - name: Refresh approved covers with per-item checkpoints
+        id: refresh
+        timeout-minutes: 150
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
+          OPENAI_VISUAL_BRIEF_MODEL: ${{ vars.OPENAI_VISUAL_BRIEF_MODEL }}
+          OPENAI_IMAGE_MODEL: ${{ vars.OPENAI_IMAGE_MODEL }}
+          OPENAI_IMAGE_SIZE: ${{ vars.OPENAI_IMAGE_SIZE }}
+          OPENAI_IMAGE_QUALITY: ${{ vars.OPENAI_IMAGE_QUALITY }}
+          OPENAI_IMAGE_FORMAT: ${{ vars.OPENAI_IMAGE_FORMAT }}
+          OPENAI_IMAGE_DELAY_MS: ${{ vars.OPENAI_IMAGE_DELAY_MS }}
+        run: npm run refresh:visuals -- --request="$REQUEST_ID" --checkpoint-git
+      - name: Preserve remaining visual checkpoints
+        if: ${{ always() && steps.prepare.outcome == 'success' && steps.install.outcome == 'success' }}
+        run: |
+          for directory in data/visuals data/visual_refresh/results public/generated/visuals; do
+            if [ -d "$directory" ]; then git add -- "$directory"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "No uncommitted visual checkpoints; retrying any unpushed local checkpoint."
+          else
+            git commit -m "[publish-only] Checkpoint visual refresh $REQUEST_ID"
+          fi
+          git push origin HEAD:main
+      - name: Prepare campaign recovery artifact
+        if: ${{ always() && steps.prepare.outcome == 'success' }}
+        env:
+          BASE_SHA: ${{ steps.prepare.outputs.base_sha }}
+          REFRESH_OUTCOME: ${{ steps.refresh.outcome }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const { execFileSync } = require('node:child_process');
+          const requestId = process.env.REQUEST_ID;
+          const destination = path.join(process.env.RUNNER_TEMP, `ucu-visual-refresh-${requestId}`);
+          fs.mkdirSync(destination, { recursive: true });
+          function copy(relative) {
+            if (!fs.existsSync(relative)) return;
+            const target = path.join(destination, relative);
+            fs.mkdirSync(path.dirname(target), { recursive: true });
+            fs.cpSync(relative, target, { recursive: true });
+          }
+          copy(`data/visual_refresh/results/${requestId}.json`);
+          copy(`public/generated/visuals/refresh-${requestId}`);
+          const changed = execFileSync('git', ['diff', '--name-only', process.env.BASE_SHA, '--', 'data/visuals'], { encoding: 'utf8' });
+          const untracked = execFileSync('git', ['ls-files', '--others', '--exclude-standard', '--', 'data/visuals'], { encoding: 'utf8' });
+          for (const file of new Set(`${changed}\n${untracked}`.split('\n'))) {
+            if (/^data\/visuals\/\d{4}-\d{2}-\d{2}-(poem|dream)\.json$/.test(file)) copy(file);
+          }
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            `## Visual refresh: ${requestId}\n\nGeneration step: ${process.env.REFRESH_OUTCOME || 'not started'}.\n\n` +
+            'The campaign artifact contains its result, versioned images, and changed visual metadata. Retry the same request to resume incomplete items.\n');
+          NODE
+      - name: Upload campaign recovery artifact
+        if: ${{ always() && steps.prepare.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-refresh-${{ env.REQUEST_ID }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ucu-visual-refresh-${{ env.REQUEST_ID }}
+          if-no-files-found: warn
+          retention-days: 14
+
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout checkpointed main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build static site
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH }}
+        run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -52,6 +52,19 @@ const technicalStopWords = new Set(
   )
 );
 
+// These ordinary Turkish words can also occur in a name, quoted headline or
+// all-caps heading. A single occurrence is not evidence that the poem names
+// that source. Full names, URLs and four-word source copying remain checked.
+const ambiguousSourceWords = new Set(tokenize(
+  "sanat dünya derin sanki artık geçmiş canlı fısıltısı kültür evet yolculuk boyun şimdi beyaz sessizlik kapalı iyi ev güncel sergileri sürüyor hayaletler eşiğinde tiyatro çiçek birilerinin kimlik oldu duvarı onları vardı hayır denizi haber çiçeği anlaşması belli"
+));
+const ordinarySourcePhrases = new Set(["terk edilmiş", "koca bir"]);
+
+function ambiguousSourceMatch(value: string): boolean {
+  const text = value.toLocaleLowerCase("tr").replace(/\s+/gu, " ").trim();
+  return ambiguousSourceWords.has(text) || ordinarySourcePhrases.has(text);
+}
+
 const selfExplanationPatterns = [
   /\bbu\s+(şiir|rüya)\b/iu,
   /\b(şiir|rüya)\s+yazıyorum\b/iu,
@@ -104,18 +117,21 @@ function supportedSourceEntityTerms(sources: SourceBundle[], titles: string[]): 
     ...sourceUnsafeTermSet(source.rss?.items ?? [], source),
     ...(source.rss?.dailyMoodSummary.externalKnowledgeFragments ?? []).flatMap((item) => tokenize(item.title))
   ]));
-  const titleWords = titles.map((title) => Array.from(title.matchAll(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu), (match) => match[0]));
-  const lowercaseUses = new Set(titleWords.flatMap((words) => words.filter((word) => /^\p{Ll}/u.test(word)).flatMap(tokenize)));
+  const titleWords = titles.map((title) => ({ title, words: Array.from(title.matchAll(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu)) }));
+  const lowercaseUses = new Set(titleWords.flatMap(({ words }) => words.map((word) => word[0]).filter((word) => /^\p{Ll}/u.test(word)).flatMap(tokenize)));
   const supported = new Set<string>();
-  for (const words of titleWords) {
-    const capitalized = words.filter((word) => /^\p{Lu}/u.test(word));
+  for (const { title, words } of titleWords) {
+    const capitalized = words.filter((word) => /^\p{Lu}/u.test(word[0]));
     const titleCase = words.length >= 3 && capitalized.length / words.length >= 0.7;
-    words.forEach((word, index) => {
+    words.forEach((match, index) => {
+      const word = match[0];
       const acronym = /^\p{Lu}{2,}(?:['’]\p{L}+)?$/u.test(word);
       const properSuffix = /^\p{Lu}\p{L}+['’]\p{L}+$/u.test(word);
-      if (!/^\p{Lu}/u.test(word) || (!acronym && !properSuffix && (index === 0 || titleCase))) return;
+      const clauseStart = index === 0 || /[.:;!?“‘"'’]\s*$/u.test(title.slice(0, match.index));
+      if (!/^\p{Lu}/u.test(word) || (!acronym && !properSuffix && (clauseStart || titleCase))) return;
       for (const term of tokenize(word.split(/['’]/u)[0])) {
-        if (candidates.has(term) && !technicalStopWords.has(term) && (acronym || properSuffix || !lowercaseUses.has(term))) supported.add(term);
+        if (candidates.has(term) && !technicalStopWords.has(term) && !ambiguousSourceMatch(term) &&
+            (acronym || properSuffix || !lowercaseUses.has(term))) supported.add(term);
       }
     });
   }
@@ -315,6 +331,10 @@ export async function analyzeGeneratedPoemSurface(
     : [];
   const publicFields = [poem.title, body, ...(poem.auxiliary_text ?? [])];
   const unsafe = await validateMemoryPromptFragments(publicFields, sources);
+  // The legacy memory matcher can mistake title-case fragments such as “Terk
+  // Edilmiş” or the category heading “Sanat:” for a name. Preserve its other
+  // source/privacy findings, without promoting those ambiguous fragments to a ban.
+  const unsafePublicText = unsafe.unsafe_fragments.some((item) => item.matches.some((match) => !ambiguousSourceMatch(match)));
   const sourceCopies = sourceCopyMatches(publicFields, sources);
   const copiedGenetics = geneticCopyMatches(publicFields.join("\n"), geneticLines);
   const selfExplanation = selfExplanationPatterns.filter((pattern) => pattern.test(publicFields.join("\n"))).map(() => "self_explanation");
@@ -333,7 +353,7 @@ export async function analyzeGeneratedPoemSurface(
     sourcePoemReuse.length >= (context.mode === "dream" ? 3 : 2) ? "severe" : "warning",
     sourcePoemReuse
   );
-  pushViolation(violations, "raw_source_unsafe", "severe", [...(unsafe.valid ? [] : ["unsafe_public_text"]), ...sourceCopies]);
+  pushViolation(violations, "raw_source_unsafe", "severe", [...(unsafePublicText ? ["unsafe_public_text"] : []), ...sourceCopies]);
   pushViolation(violations, "genetic_copy", "severe", copiedGenetics);
   pushViolation(violations, "self_explanation", "severe", selfExplanation);
 

@@ -29,7 +29,9 @@
     "test:lifecycle": "node --preserve-symlinks --preserve-symlinks-main --import ./node_modules/tsx/dist/loader.mjs src/scripts/testGenerationLifecycle.ts",
     "test:episodic-memory": "node --preserve-symlinks --preserve-symlinks-main --import ./node_modules/tsx/dist/loader.mjs src/scripts/testEpisodicMemory.ts",
     "test:character": "node --preserve-symlinks --preserve-symlinks-main --import ./node_modules/tsx/dist/loader.mjs src/scripts/testCharacterEvolution.ts",
-    "test:journey": "node --preserve-symlinks --preserve-symlinks-main --import ./node_modules/tsx/dist/loader.mjs src/scripts/testPoetJourney.ts"
+    "test:journey": "node --preserve-symlinks --preserve-symlinks-main --import ./node_modules/tsx/dist/loader.mjs src/scripts/testPoetJourney.ts",
+    "refresh:visuals": "node --env-file-if-exists=.env.local --preserve-symlinks --preserve-symlinks-main --import ./node_modules/tsx/dist/loader.mjs src/scripts/refreshVisuals.ts",
+    "test:visual-refresh": "node --preserve-symlinks --preserve-symlinks-main --import ./node_modules/tsx/dist/loader.mjs src/scripts/testVisualRefresh.ts"
   },
   "dependencies": {
     "next": "^15.0.0",

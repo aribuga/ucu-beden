@@ -78,6 +78,22 @@ The publication/backfill policy split identified in the [runtime audit](reviews/
 
 A merge commit containing `[publish-only]` builds/deploys committed files without also requesting new text/images. No historical regeneration is required for this change.
 
+## Reviewed archive refresh
+
+Missing-image backfill never replaces a working cover. For a requested style refresh, use an explicit reviewed request in `data/visual_refresh/requests/ID.json`:
+
+```bash
+npm run refresh:visuals -- --request=airbrush-2026-12-04 --dry-run
+```
+
+The 23 October–4 December 2026 request pins 84 published texts (42 poems and 42 dreams) by text hash and style version. There are no poem/dream records for 1 December. The first run permits two images for live provider and visual review; increasing `max_items_per_run` preserves the reviewed scope and resumes the same campaign.
+
+Archive illustration is separate from publishing new writing. Legacy mock metadata and historic aesthetic warnings remain unchanged. Every target's actual title and text must still pass current Turkish, source, genetic-copy and self-explanation checks before any paid generation. The review records are in `docs/reviews/visual-refresh-2026-12-04.json`.
+
+The main-only **Refresh published covers** workflow runs when a request is pushed or manually dispatched. It loads the existing Actions secrets and requires verified Are.na references. Each replacement receives a new URL under `public/generated/visuals/refresh-ID/`; the former image is retained. A generated candidate and its image hash are journaled before the visual metadata is switched. Failure, including a provider response that merely preserved the old cover, cannot count as a completed refresh.
+
+The workflow checkpoints each successful image and its metadata to Git. `data/visual_refresh/results/ID.json` makes completed targets reusable without another model call; the same request resumes interrupted candidates. Source, style, metadata and image hashes are checked on resume. Each item has at most three campaign attempts, and a provider failure stops the batch. A failed workflow keeps a recovery artifact and does not deploy. A successful batch can be partial; the result counts distinguish it from the complete campaign. Source poems, dreams, age and memory are never edited by this command.
+
 ## Verification
 
 ```bash

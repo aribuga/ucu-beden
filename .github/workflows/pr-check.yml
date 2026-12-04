@@ -39,6 +39,9 @@ jobs:
       - name: Curated reference regression tests
         run: npm run test:visual-references
 
+      - name: Approved cover refresh regression tests
+        run: npm run test:visual-refresh
+
       - name: Publication and source safety regression tests
         run: npm run test:publication
 

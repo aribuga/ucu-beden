@@ -110,6 +110,55 @@ try {
   assert.ok(!ambiguousCommonWord.surface_violations.some((entry) => entry.kind === "raw_source_unsafe"),
     "headline capitalization does not turn a common poetic word into a banned entity");
 
+  // Actual headline shapes that previously turned ordinary Turkish words into
+  // permanent source-name bans across the historical archive.
+  const ambiguousHeadlines = [
+    "Herkes İçin Sanat: Anadolu Sergileri",
+    "Nobel ödüllerinde cinsiyet ayrımı var mı: 'İstatistiklere göre cevap: Evet'",
+    "Gelecek Partisi kapanıyor: 'Derin hayal kırıklığı Davutoğlu'nu fesih kararına götürdü'",
+    "Hiroşima'ya atom bombası atılmasının 81. yılı: 'Sanki güneş gözlerimin önünde yere düşmüştü'",
+    "Yıllara göre asgari ücret: Geçmiş yıllarda asgari ücret ne kadardı?",
+    "Uras Kızıl ile “Şeylerin Fısıltısı” sergisi üzerine",
+    "İBB Kültür A.Ş. yöneticisi Erhan Karaal'ın kaçırılması hakkında neler biliniyor?",
+    "2026 Dünya Kupası: 48 kadronun tamamı ve takım profilleri",
+    "Barış Boyun’un ağabeyi Zafer Boyun cezaevinde öldü",
+    "Pera Film: Şimdi Uzaklardasın",
+    "CNN ve Politico, Trump'ın Beyaz Saray yasağına karşı dava açacak",
+    "İsviçreli turist, kutsal Sessizlik Gününü bozduğu için Bali'de hapse atıldı",
+    "Süleymancılar: ‘Kapalı kutu’ olarak tanımlanan cemaat hakkında neler biliniyor?",
+    "“Yönetmen Söyleşili Açık Hava Sineması” Hall EV.ankara’da Başlıyor",
+    "ALTINDA ZAYIF SEYİR SÜRÜYOR | 31 Temmuz 2026 Cuma Güncel Altın Fiyatları",
+    "Perili Köşk’ü Hayaletler “ele geçirirse”",
+    "Sendrom, Avignon Tiyatro Festivali’nde",
+    "Menderes Belediye Başkanı İlkay Çiçek dahil 13 kişi gözaltına alındı",
+    "Ekrem İmamoğlu: 'Birilerinin fon soygununun faillerini koruduğu bir Türkiye'deyiz'",
+    "Queer göç deneyimleri: Kimlik, mekân ve direnişin görsel politikaları",
+    "Hisar Kısa Film Seçkisi 2026 Belli Oldu",
+    "Bilinen En Eski Hamam Terlikleri Hadrianus Duvarı’nda Bulundu",
+    "Avrupa'da gençler sokakta: Onları birleştiren ne?",
+    "Afrika’dan Çıkan İlk İnsanlardan Birinin Sadece Tek Dişi Vardı",
+    "İstanbul dahil 10 şehirde 'Sansüre Hayır, Habere Özgürlük' yürüyüşleri",
+    "Marmara Denizi'ndeki gemi çarpışması: 9 kişi gözaltına alındı",
+    "Sosyal medya hesabı 4'üncü kez erişime engellenen soL Haber'den yurttaşlara çağrı",
+    "Bir Hitit Kabında Sevgi Çiçeği’nin En Eski Tohumları Bulundu",
+    "Koca Bir +18 Ekranıyla Açılmıştı Film…",
+    "Kuzey İberya’da Demir Çağı Yerleşimleri MÖ 400’de Terk Edilmiş",
+    "Tanıklık: 'Dalgınlık gittikçe büyüyor'"
+  ];
+  const corpusSources = structuredClone(sourceFixture);
+  corpusSources.rss!.items.push(...ambiguousHeadlines.map((title) => ({ ...sourceFixture.rss!.items[0], title, keywords: ["sanat", "güncel"] })));
+  const ordinaryWords = "sanat dünya derin sanki artık geçmiş canlı fısıltısı kültür evet yolculuk boyun şimdi beyaz sessizlik kapalı iyi ev güncel sergileri sürüyor hayaletler eşiğinde tiyatro çiçek birilerinin kimlik oldu duvarı onları vardı hayır denizi haber çiçeği anlaşması belli".split(" ");
+  const corpusGuard = { ...sourceGuard, sources: [corpusSources] };
+  const ordinaryReport = await analyzeGeneratedPoemSurface({ title: "Yarım Yanıt", poem_text: "Dalgınlık ince bir düğümde kaldı.",
+    auxiliary_text: [...ordinaryWords.map((word) => `${word} ince bir eğime dönüştü.`), "Terk edilmiş bir kıvrım kaldı.", "Koca bir ses büküldü."] }, corpusGuard);
+  assert.ok(!ordinaryReport.surface_violations.some((entry) => entry.kind === "raw_source_unsafe"),
+    "ordinary Turkish meanings, title-case fragments and quoted sentence starts are not source-name leakage");
+  for (const text of ["Macron ince bir düğümde kaldı.", "Zafer Boyun ince bir düğümde kaldı.", "Kayıp sesleri sıraya dizdi.", "https://example.com/source"]) {
+    const report = await analyzeGeneratedPoemSurface({ title: "Yarım Yanıt", poem_text: text }, corpusGuard);
+    assert.ok(report.surface_violations.some((entry) => entry.kind === "raw_source_unsafe"),
+      "ambiguous word handling cannot disable genuine names, full names, raw clauses or URL guards");
+  }
+
   const acceptedFor = (date: string) => withPublicationDecision({ ...clean, date });
   const planned = selectDreamCatchupDates({
     poems: [{ ...clean, date: "2026-12-01" }, acceptedFor("2026-12-02"), acceptedFor("2026-12-03"), acceptedFor("2026-12-04"), acceptedFor("2026-12-05")],
