@@ -72,9 +72,9 @@ npm run backfill:visuals -- --images-only --from=2026-11-28 --limit=2
 npm run backfill:visuals -- --reviewed --dry-run --kind=poem --from=2026-11-28 --to=2026-11-28
 ```
 
-Backfill preserves usable covers and only attempts missing images. It requires OpenAI text with passing language and surface checks. The existing `--reviewed` exception is limited to one exact date and kind. Scheduled historical backfills remain capped at four attempts.
+Backfill preserves usable covers and only attempts missing images. New records share a versioned publication decision with text generation: language/source/genetic-copy failures are blocked, while aesthetic repetition may be accepted with warnings after retries. Legacy records retain strict eligibility; `--reviewed` is limited to one exact date and kind and only permits explained aesthetic warnings. It cannot override source leakage, genetic copying or language failures. Scheduled historical backfills remain capped at four attempts.
 
-The review found a separate policy conflict: most published texts have surface warnings, so the automatic backfill filter excludes them. This change does not broadly waive those checks; some warnings include raw-source leakage. See the [runtime audit](reviews/runtime-2026-12-04.md) for the required policy split.
+The publication/backfill policy split identified in the [runtime audit](reviews/runtime-2026-12-04.md) is implemented prospectively. Historical texts and covers are not automatically replaced or reclassified. See [EVOLVING_POET.md](EVOLVING_POET.md) for the generation lifecycle.
 
 A merge commit containing `[publish-only]` builds/deploys committed files without also requesting new text/images. No historical regeneration is required for this change.
 

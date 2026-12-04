@@ -19,6 +19,7 @@ import {
   writeJsonFile
 } from "./fileStorage";
 import { tokenize } from "./inputPoems";
+import { episodeMatchesSource, episodePromptResidue } from "./episodicMemory";
 import { sourceInfluencePacketsForBundle } from "./sourceInfluence";
 import type {
   DailyLifeRecord,
@@ -290,17 +291,36 @@ function traceFromDraft(item: TraceDraft): MemoryTrace {
 
 function poemDraft(poem: DailyPoem): TraceDraft | null {
   const images = poem.analysis.new_images.slice(0, 6);
+  const episode = poem.analysis.episode;
+  const residue = episodeMatchesSource(episode, poem.date, poem.poem_text) ? episodePromptResidue(episode) : "";
   return draft({
     date: poem.date,
     source: "poem",
     source_ref: `${storagePaths.generatedPoems}/${poem.date}.json`,
     kind: "episodic",
     text: poem.title,
-    transformed_text: compact([poem.mood_sentence, images.join(", ")].filter(Boolean).join(" | ")),
+    transformed_text: compact(residue || [poem.mood_sentence, images.join(", ")].filter(Boolean).join(" | ")),
     emotional_weight: moodWeight(poem.mood),
     mutation_rate: 0.35,
     mood_tags: dominantMoodTags(poem.mood)
   });
+}
+
+function episodeCompanionDrafts(poem: DailyPoem): TraceDraft[] {
+  const episode = poem.analysis.episode;
+  if (!episodeMatchesSource(episode, poem.date, poem.poem_text)) return [];
+  return [
+    episode.unresolved_tension ? draft({
+      date: poem.date, source: "poem", source_ref: storagePaths.generatedPoems + "/" + poem.date + ".json#analysis.episode.unresolved_tension",
+      kind: "avoidance", text: episode.unresolved_tension.text, transformed_text: episode.unresolved_tension.text,
+      emotional_weight: moodWeight(poem.mood), repression: 0.78, mutation_rate: 0.35, mood_tags: dominantMoodTags(poem.mood)
+    }) : null,
+    episode.language_experiment ? draft({
+      date: poem.date, source: "poem", source_ref: storagePaths.generatedPoems + "/" + poem.date + ".json#analysis.episode.language_experiment",
+      kind: "attention", text: episode.language_experiment.text, transformed_text: episode.language_experiment.text,
+      emotional_weight: 0.45, mutation_rate: 0.25, mood_tags: dominantMoodTags(poem.mood)
+    }) : null
+  ].filter((item): item is TraceDraft => item !== null);
 }
 
 function dailyLifeDrafts(record: DailyLifeRecord): TraceDraft[] {
@@ -464,12 +484,13 @@ function linkDailyTraces(traces: MemoryTrace[], dreams: Awaited<ReturnType<typeo
 
 function applyRecallMetadata(traces: MemoryTrace[], poems: DailyPoem[], dreams: Awaited<ReturnType<typeof listDreams>>): MemoryTrace[] {
   const byId = new Map(traces.map((trace) => [trace.id, trace]));
-  const recall = new Map<string, { times: number; last: string | null; dreamTimes: number; lastDream: string | null }>();
-  const recordRecall = (selection: MemorySelection | undefined, recalledAt: string, dream: boolean) => {
+  const recall = new Map<string, { times: number; last: string | null; dreamTimes: number; lastDream: string | null; dates: string[] }>();
+  const recordRecall = (selection: MemorySelection | undefined, recalledAt: string, date: string, dream: boolean) => {
     if (!selection) return;
     for (const id of distinct(selection.selected_trace_ids)) {
-      const current = recall.get(id) ?? { times: 0, last: null, dreamTimes: 0, lastDream: null };
+      const current = recall.get(id) ?? { times: 0, last: null, dreamTimes: 0, lastDream: null, dates: [] };
       current.times += 1;
+      current.dates.push(date);
       current.last = !current.last || current.last < recalledAt ? recalledAt : current.last;
       if (dream && selection.suppressed_trace_ids.includes(id)) {
         current.dreamTimes += 1;
@@ -478,9 +499,9 @@ function applyRecallMetadata(traces: MemoryTrace[], poems: DailyPoem[], dreams: 
       recall.set(id, current);
     }
   };
-  for (const poem of poems) recordRecall(poem.memory_selection, poem.generated_at, false);
+  for (const poem of poems) recordRecall(poem.memory_selection, poem.generated_at, poem.date, false);
   for (const dream of dreams) {
-    recordRecall(dream.memory_selection, dream.generated_at, true);
+    recordRecall(dream.memory_selection, dream.generated_at, dream.date, true);
     const dreamTrace = traces.find((trace) => trace.source === "dream" && trace.date === dream.date);
     if (!dreamTrace || !dream.memory_selection) continue;
     const returnedIds = dream.memory_selection.suppressed_trace_ids.filter((id) => byId.has(id));
@@ -497,6 +518,7 @@ function applyRecallMetadata(traces: MemoryTrace[], poems: DailyPoem[], dreams: 
           ...trace,
           last_recalled_at: metadata.last,
           times_recalled: metadata.times,
+          recall_dates: metadata.dates.sort().slice(-32),
           last_dream_return_at: metadata.lastDream,
           times_returned_in_dream: metadata.dreamTimes
         }
@@ -504,9 +526,18 @@ function applyRecallMetadata(traces: MemoryTrace[], poems: DailyPoem[], dreams: 
   });
 }
 
+function recallDatesAt(trace: MemoryTrace, date: string): string[] {
+  if (trace.recall_dates) return trace.recall_dates.filter((value) => value <= date);
+  const last = trace.last_recalled_at?.slice(0, 10);
+  // Old files have only lifetime counts and last recall. Conservatively keep
+  // a recently used old trace cooling before releasing it.
+  return last && last <= date ? Array.from({ length: Math.min(4, trace.times_recalled) }, () => last) : [];
+}
+
 function finalizeTraces(traces: MemoryTrace[], builtThrough: string | null): MemoryTrace[] {
   const frequency = new Map<string, number>();
   for (const trace of traces) {
+    if (builtThrough && (trace.date > builtThrough || dateDistance(trace.date, builtThrough) >= 7)) continue;
     const key = compact(trace.transformed_text).toLocaleLowerCase("tr");
     frequency.set(key, (frequency.get(key) ?? 0) + 1);
   }
@@ -516,8 +547,9 @@ function finalizeTraces(traces: MemoryTrace[], builtThrough: string | null): Mem
       const decay = clamp01(age / 120);
       const recallability = clamp01(0.28 + trace.emotional_weight * 0.4 + Math.max(0, 1 - age / 30) * 0.32 - trace.repression * 0.18);
       const repeats = frequency.get(compact(trace.transformed_text).toLocaleLowerCase("tr")) ?? 1;
+      const recentRecalls = builtThrough ? recallDatesAt(trace, builtThrough).filter((date) => dateDistance(date, builtThrough) < 7).length : 0;
       const status: MemoryTraceStatus =
-        trace.times_recalled >= 4
+        recentRecalls >= 4
           ? "overexposed"
           : trace.repression >= 0.72
           ? "suppressed"
@@ -533,6 +565,53 @@ function finalizeTraces(traces: MemoryTrace[], builtThrough: string | null): Mem
       return { ...trace, recallability, decay, status };
     })
     .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+}
+
+export function coolMemoryTraces(traces: MemoryTrace[], date: string): MemoryTrace[] {
+  return finalizeTraces(traces, date);
+}
+
+export type ActiveMemoryPressure = {
+  value: number;
+  contributing_trace_ids: string[];
+  recent_count: number;
+  unresolved_count: number;
+};
+
+/** Today's limited active field, not the total number of archived documents. */
+export function calculateActiveMemoryPressure(traces: MemoryTrace[], date: string): ActiveMemoryPressure {
+  const ranked = traces.filter((trace) => trace.date <= date).map((trace) => {
+    const age = dateDistance(trace.date, date);
+    const lastRecall = recallDatesAt(trace, date).sort().at(-1);
+    const activation = lastRecall ? Math.max(0, 1 - dateDistance(lastRecall, date) / 7) * 0.8 : 0;
+    const relevance = Math.max(Math.max(0, 1 - age / 21), activation);
+    const unresolved = trace.kind === "avoidance";
+    return { trace, relevance, unresolved, score: relevance * (0.5 + trace.emotional_weight * 0.5 + (unresolved ? 0.2 : 0)) };
+  }).filter((item) => item.relevance > 0)
+    .sort((a, b) => b.score - a.score || a.trace.id.localeCompare(b.trace.id));
+  const selected: typeof ranked = [];
+  const seen = new Set<string>();
+  const sources = new Map<MemoryTraceSource, number>();
+  let externalCount = 0;
+  for (const item of ranked) {
+    const key = normalized(item.trace.transformed_text);
+    const external = item.trace.source === "source" || item.trace.kind === "external_pressure";
+    if (seen.has(key) || (sources.get(item.trace.source) ?? 0) >= 4 || (external && externalCount >= 3)) continue;
+    selected.push(item);
+    seen.add(key);
+    sources.set(item.trace.source, (sources.get(item.trace.source) ?? 0) + 1);
+    externalCount += Number(external);
+    if (selected.length >= 12) break;
+  }
+  const relevance = selected.reduce((sum, item) => sum + item.relevance, 0);
+  const emotional = selected.reduce((sum, item) => sum + item.relevance * item.trace.emotional_weight, 0) / Math.max(1, relevance);
+  const unresolved = selected.reduce((sum, item) => sum + (item.unresolved ? item.relevance : 0), 0) / Math.max(1, relevance);
+  const value = clamp01((emotional * 0.5 + unresolved * 0.3 + relevance / 12 * 0.2) * Math.min(1, relevance / 6));
+  return {
+    value, contributing_trace_ids: selected.map((item) => item.trace.id),
+    recent_count: selected.filter((item) => dateDistance(item.trace.date, date) < 7).length,
+    unresolved_count: selected.filter((item) => item.unresolved).length
+  };
 }
 
 function emptyBuckets<T extends string>(keys: T[]): Record<T, string[]> {
@@ -582,12 +661,13 @@ function buildReport(traces: MemoryTrace[], builtThrough: string | null, sources
   const dreams = publicTraces.filter((trace) => trace.kind === "dream_return" || trace.times_returned_in_dream > 0);
   const indirect = publicTraces.filter((trace) => trace.status === "overexposed");
   const recalled = publicTraces.filter((trace) => trace.recallability >= 0.65 && trace.status !== "overexposed");
+  const activePressure = calculateActiveMemoryPressure(publicTraces, builtThrough ?? "1970-01-01");
   return {
     version: 1,
     built_through: builtThrough,
     trace_count: traces.length,
     climate: {
-      pressure: dimension(average(publicTraces, (trace) => trace.emotional_weight), publicTraces.filter((trace) => trace.emotional_weight >= 0.65).map((trace) => trace.id), "pressure"),
+      pressure: dimension(activePressure.value, activePressure.contributing_trace_ids, "pressure"),
       clarity: dimension(average(publicTraces, (trace) => trace.recallability * (1 - trace.decay)), recalled.map((trace) => trace.id), "clarity"),
       leakage: dimension(publicTraces.length ? external.length / publicTraces.length : 0, external.map((trace) => trace.id), "leakage"),
       decay: dimension(average(publicTraces, (trace) => trace.decay), publicTraces.filter((trace) => trace.decay >= 0.45).map((trace) => trace.id), "decay"),
@@ -609,7 +689,7 @@ async function readDailyLifeRecords(): Promise<DailyLifeRecord[]> {
 }
 
 export async function buildMemoryArchive(): Promise<MemoryArchive> {
-  const [poems, dreams, dailyLife, sources, sourceDigests, externalIntakeRecords] = await Promise.all([
+  const [storedPoems, storedDreams, storedDailyLife, storedSources, sourceDigests, externalIntakeRecords] = await Promise.all([
     listGeneratedPoems(),
     listDreams(),
     readDailyLifeRecords(),
@@ -617,6 +697,13 @@ export async function buildMemoryArchive(): Promise<MemoryArchive> {
     listSourceDigests(),
     listCodexExternalIntakeRecords()
   ]);
+  const isLived = (record: DailyPoem | Awaited<ReturnType<typeof listDreams>>[number]) =>
+    record.generation.publication?.status !== "provisional" && !(record.generation.provider === "mock" && record.generation.publication);
+  const poems = storedPoems.filter(isLived);
+  const dreams = storedDreams.filter(isLived);
+  const provisionalDates = new Set(storedPoems.filter((poem) => !isLived(poem)).map((poem) => poem.date));
+  const dailyLife = storedDailyLife.filter((record) => !provisionalDates.has(record.date));
+  const sources = storedSources.filter((record) => !provisionalDates.has(record.date));
   const poemByDate = new Map(poems.map((poem) => [poem.date, poem]));
   const dailyByDate = new Map(dailyLife.map((record) => [record.date, record]));
   const drafts: TraceDraft[] = [];
@@ -624,6 +711,7 @@ export async function buildMemoryArchive(): Promise<MemoryArchive> {
     const poemItem = poemDraft(poem);
     const walkItem = walkDraft(poem.date, poem.walk_state, poem.mood);
     if (poemItem) drafts.push(poemItem);
+    drafts.push(...episodeCompanionDrafts(poem));
     if (walkItem) drafts.push(walkItem);
   }
   for (const record of dailyLife) drafts.push(...dailyLifeDrafts(record));
@@ -635,7 +723,7 @@ export async function buildMemoryArchive(): Promise<MemoryArchive> {
     if (item) drafts.push(item);
   }
   let traces = drafts.map(traceFromDraft);
-  const poemTracesByDate = new Map(traces.filter((trace) => trace.source === "poem").map((trace) => [trace.date, trace]));
+  const poemTracesByDate = new Map(traces.filter((trace) => trace.source === "poem" && trace.kind === "episodic").map((trace) => [trace.date, trace]));
   for (const poem of poems) {
     const residue = legacyResidueDraft(poem, poemTracesByDate);
     if (residue) traces.push(traceFromDraft(residue));
@@ -676,6 +764,7 @@ export function previewMemoryCycleEffects(params: {
           linked_traces: [...trace.linked_traces],
           mood_tags: [...trace.mood_tags],
           times_recalled: trace.times_recalled + recallDelta,
+          recall_dates: [...(trace.recall_dates ?? []), ...Array.from({ length: recallDelta }, () => params.date)].sort().slice(-32),
           last_recalled_at: recallDelta > 0 ? params.recalled_at : trace.last_recalled_at,
           times_returned_in_dream: trace.times_returned_in_dream + dreamReturnDelta,
           last_dream_return_at: dreamReturnDelta > 0 ? params.recalled_at : trace.last_dream_return_at
@@ -724,6 +813,7 @@ export function memoryArchiveStateSignature(archive: Pick<MemoryArchive, "traces
           linked_traces: [...trace.linked_traces].sort(),
           last_recalled_at: trace.last_recalled_at,
           times_recalled: trace.times_recalled,
+          recall_dates: [...(trace.recall_dates ?? [])].sort(),
           last_dream_return_at: trace.last_dream_return_at,
           times_returned_in_dream: trace.times_returned_in_dream
         })
@@ -825,7 +915,7 @@ export async function selectMemoryForGeneration(params: {
   const externalUnsafeTerms = externalIntakeUnsafePublicTerms(externalRecords);
   const safeForPrompt = (trace: MemoryTrace) => publicTextUnsafeMatches(trace.transformed_text, unsafeTerms, externalUnsafeTerms).length === 0;
   const limit = params.limit ?? (params.mode === "dream" ? 10 : 8);
-  const eligible = traces.filter((trace) => trace.date < params.date);
+  const eligible = finalizeTraces(traces, params.date).filter((trace) => trace.date < params.date);
   const ranked = eligible
     .filter((trace) => trace.status !== "overexposed" && safeForPrompt(trace))
     .map((trace) => ({ trace, score: retrievalScore(trace, params) }))

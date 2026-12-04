@@ -1,16 +1,8 @@
 import { clamp, seededNumber, seededPick } from "./random";
+import { CHARACTER_BASE_MOOD, characterMoodInfluence, type CharacterEvolutionState } from "./characterEvolution";
 import type { InputPoemsAnalysis, Mood, MoodEvent, MoodGenerationMetadata, MoodKey, SourceBundle, UcuBedenState } from "./types";
 
-const defaultMood: Mood = {
-  melancholy: 42,
-  anger: 18,
-  tenderness: 46,
-  fatigue: 52,
-  absurdity: 44,
-  clarity: 32,
-  desire: 30,
-  hope: 34
-};
+const defaultMood: Mood = CHARACTER_BASE_MOOD;
 
 const moodKeys: MoodKey[] = ["melancholy", "anger", "tenderness", "fatigue", "absurdity", "clarity", "desire", "hope"];
 
@@ -249,7 +241,8 @@ function applyAntiFlatness(params: { date: string; state: UcuBedenState; mood: M
   const primary = seededPick(flatness.lowVarianceAxes, `${params.date}:mood:anti-flatness:primary`);
   const secondary = seededPick(moodKeys.filter((key) => key !== primary), `${params.date}:mood:anti-flatness:secondary`);
   const direction = params.mood[primary] > 72 ? -1 : params.mood[primary] < 28 ? 1 : seededNumber(`${params.date}:mood:anti-flatness:direction`) >= 0.5 ? 1 : -1;
-  const amount = 8 + Math.round(seededNumber(`${params.date}:mood:anti-flatness:amount`) * 4);
+  // Variety is a small correction, never a substitute for lived causes.
+  const amount = 2 + Math.round(seededNumber(`${params.date}:mood:anti-flatness:amount`));
   const next = { ...params.mood };
   next[primary] = clamp(next[primary] + direction * amount);
   next[secondary] = clamp(next[secondary] - direction * Math.round(amount * 0.55));
@@ -282,14 +275,19 @@ export function calculateMood(params: {
   state: UcuBedenState;
   sources: SourceBundle;
   inputAnalysis: InputPoemsAnalysis;
+  characterEvolution?: CharacterEvolutionState;
 }): { mood: Mood; sentence: string; metadata: MoodGenerationMetadata } {
-  const previous = params.state.last_mood ?? defaultMood;
+  const supplied = params.characterEvolution ?? params.state.character_evolution;
+  const evolution = supplied?.as_of === params.date && supplied.phase === "before" ? supplied : undefined;
+  const historicalMoods = params.state.mood_history.filter((entry) => entry.date < params.date).sort((a, b) => a.date.localeCompare(b.date));
+  const previous = evolution?.previous_mood ?? historicalMoods.at(-1)?.mood ??
+    (params.state.last_generated_date && params.state.last_generated_date < params.date ? params.state.last_mood : null) ?? defaultMood;
+  const characterInfluence = evolution ? characterMoodInfluence(evolution) : undefined;
   const weather = params.sources.weather;
   const newsWeight = params.sources.turkey_news.emotional_weight;
   const artCuriosity = params.sources.art_world.curiosity;
   const rssScores = params.sources.rss?.dailyMoodSummary.moodScores;
   const geneticTone = params.inputAnalysis.global.tone;
-  const age = params.state.age_months;
   const humidity = weather.humidity_percent ?? 60;
   const wind = weather.wind_kmh ?? 10;
   const memoryDensity = params.state.memory_density;
@@ -300,7 +298,7 @@ export function calculateMood(params: {
   let target: Mood = {
     melancholy: 38 + newsWeight * 0.12 + humidity * 0.05 + (seededNumber(`${params.date}:mood:memory:tilt`) - 0.5) * memoryPressure * 6,
     anger: 10 + newsWeight * 0.14 + (geneticTone.includes("panic-comic") ? 8 : 0),
-    tenderness: 34 + (geneticTone.includes("bedensel") ? 9 : 0) + Math.min(age, 48) * 0.18 + memoryPressure * 5,
+    tenderness: 34 + (geneticTone.includes("bedensel") ? 9 : 0) + memoryPressure * 5,
     fatigue: 38 + humidity * 0.12 + newsWeight * 0.08 + Math.max(0, 18 - wind) * 0.22,
     absurdity: 36 + (geneticTone.includes("absürt") ? 13 : 7),
     clarity: 42 + wind * 0.38 - newsWeight * 0.08 - humidity * 0.04 + (0.5 - memoryPressure) * 3,
@@ -320,6 +318,7 @@ export function calculateMood(params: {
   }
 
   target = applyEffects(target, event.effects);
+  if (characterInfluence) target = applyEffects(target, characterInfluence.background_delta);
   target = moodKeys.reduce((next, key) => {
     next[key] = clamp(target[key] + variation[key]);
     return next;
@@ -330,7 +329,12 @@ export function calculateMood(params: {
     return next;
   }, {} as Mood);
 
-  const antiFlatnessResult = applyAntiFlatness({ date: params.date, state: params.state, mood: drifted });
+  const afterDream = characterInfluence ? moodKeys.reduce((next, key) => {
+    next[key] = clamp(drifted[key] + (characterInfluence.dream_delta[key] ?? 0));
+    return next;
+  }, {} as Mood) : drifted;
+  const causalState = { ...params.state, mood_history: historicalMoods };
+  const antiFlatnessResult = applyAntiFlatness({ date: params.date, state: causalState, mood: afterDream });
   const mood = antiFlatnessResult.mood;
   const delta = moodDelta(mood, previous);
   const metadata: MoodGenerationMetadata = {
@@ -350,9 +354,10 @@ export function calculateMood(params: {
     },
     daily_variation: variation,
     target_mood: target,
-    previous_mood: params.state.last_mood,
+    previous_mood: previous,
     delta_from_previous: delta,
-    anti_flatness: antiFlatnessResult.antiFlatness
+    anti_flatness: antiFlatnessResult.antiFlatness,
+    ...(characterInfluence ? { character_influence: characterInfluence } : {})
   };
 
   return { mood, sentence: moodSentence(params.date, mood, params.sources, metadata), metadata };

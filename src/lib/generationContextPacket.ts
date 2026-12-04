@@ -2,6 +2,7 @@ import { tokenize, topWords } from "./inputPoems";
 import { analyzeGeneratedLanguage } from "./languageValidator";
 import { publicPoeticDigestPromptFragments } from "./sourceDigestion";
 import { sourceInfluencePacketsForBundle } from "./sourceInfluence";
+import { matchesSurfaceNoun } from "./turkishSurface";
 import type {
   DailyLifeRecord,
   DailyPoem,
@@ -103,7 +104,7 @@ const genericSurfacePrefixes = [
   "mahalle",
   "apartman",
   "rota",
-  "yürü",
+  "yürüyüş",
   "adım",
   "ayakkabı",
   "çekmece",
@@ -180,7 +181,7 @@ function sourcePacketPrompt(packet: ReturnType<typeof sourceInfluencePacketsForB
 function identitySurfaceTerms(input: GenerationContextPacketInput): Set<string> {
   const daily = input.daily_life;
   const walk = input.walk_state;
-  const state = input.state;
+  const state = input.state?.last_generated_date && input.state.last_generated_date > input.date ? undefined : input.state;
   const values = [
     daily.location,
     daily.room_light,
@@ -201,7 +202,7 @@ function identitySurfaceTerms(input: GenerationContextPacketInput): Set<string> 
 function concreteIdentitySurfaceTerms(input: GenerationContextPacketInput): Set<string> {
   return new Set(
     Array.from(identitySurfaceTerms(input)).filter(
-      (term) => genericSurfaceTerms.has(term) || genericSurfacePrefixes.some((prefix) => term.startsWith(prefix))
+      (term) => genericSurfaceTerms.has(term) || genericSurfacePrefixes.some((prefix) => matchesSurfaceNoun(term, prefix))
     )
   );
 }
@@ -236,7 +237,7 @@ export function filterGenerationSurfaceTerms(terms: string[], input: GenerationC
         (term) =>
           term.length > 2 &&
           !blocked.has(term) &&
-          !genericSurfacePrefixes.some((prefix) => term.startsWith(prefix)) &&
+          !genericSurfacePrefixes.some((prefix) => matchesSurfaceNoun(term, prefix)) &&
           !/^\d+$/.test(term) &&
           analyzeGeneratedLanguage(term).english_matches.length === 0
       )

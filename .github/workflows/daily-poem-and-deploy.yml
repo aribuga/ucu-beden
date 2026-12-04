@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       force_regenerate:
-        description: "Regenerate today's poem even if it already exists"
+        description: "Retry a provisional generation; published text is protected"
         required: false
         default: false
         type: boolean
@@ -42,12 +42,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # A queued backup must see commits made by the previous generation.
+          ref: ${{ github.ref }}
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - name: Install
+        id: install
         run: npm ci
       - name: Cache curated style references
         uses: actions/cache@v4
@@ -100,6 +104,7 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
+          OPENAI_EPISODE_MODEL: ${{ vars.OPENAI_EPISODE_MODEL }}
           OPENAI_IMAGE_MODEL: ${{ vars.OPENAI_IMAGE_MODEL }}
           OPENAI_IMAGE_SIZE: ${{ vars.OPENAI_IMAGE_SIZE }}
           OPENAI_IMAGE_QUALITY: ${{ vars.OPENAI_IMAGE_QUALITY }}
@@ -112,6 +117,15 @@ jobs:
           DATE_ARG=""
           if [ -n "$TARGET_DATE" ]; then DATE_ARG="--date=$TARGET_DATE"; fi
           if [ "$FORCE_REGENERATE" = "true" ]; then npm run generate:today -- $DATE_ARG --force; else npm run generate:today -- $DATE_ARG; fi
+      - name: Catch up recent incomplete dreams
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
+          OPENAI_IMAGE_MODEL: ${{ vars.OPENAI_IMAGE_MODEL }}
+          OPENAI_IMAGE_SIZE: ${{ vars.OPENAI_IMAGE_SIZE }}
+          OPENAI_IMAGE_QUALITY: ${{ vars.OPENAI_IMAGE_QUALITY }}
+          OPENAI_IMAGE_FORMAT: ${{ vars.OPENAI_IMAGE_FORMAT }}
+        run: npm run catchup:dreams
       - name: Backfill missing poem and dream visuals
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -121,13 +135,14 @@ jobs:
           OPENAI_IMAGE_FORMAT: ${{ vars.OPENAI_IMAGE_FORMAT }}
         run: npm run backfill:visuals -- --limit=4
       - name: Commit and push morning data
+        if: ${{ always() && steps.install.outcome == 'success' }}
         run: |
-          if git diff --quiet -- data public/generated/visuals; then echo "No generated data changes."; exit 0; fi
+          git add -- data
+          if [ -d public/generated/visuals ]; then git add -- public/generated/visuals; fi
+          if git diff --cached --quiet; then echo "No generated data changes."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          AGE=$(node -e "const fs=require('fs'); const s=JSON.parse(fs.readFileSync('data/state/ucu_beden_state.json','utf8')); console.log(s.age_months + ' ay')")
-          git add data public/generated/visuals
-          git commit -m "UCU BEDEN / ${AGE} / sabah kaydı"
+          git commit -m "UCU BEDEN / sabah üretim kaydı"
           git push
 
   deploy:

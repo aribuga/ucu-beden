@@ -3,6 +3,9 @@ import { tokenize, topWords } from "./inputPoems";
 import { analyzeGeneratedLanguage } from "./languageValidator";
 import { seededMany } from "./random";
 import { sourceInfluencePacketsForBundle } from "./sourceInfluence";
+import { isBlockingSurfaceViolation } from "./publicationPolicy";
+import { compactCharacterInstructions, type CharacterEvolutionState } from "./characterEvolution";
+import { episodeMatchesSource } from "./episodicMemory";
 import type {
   DailyLifeRecord,
   DailyPoem,
@@ -34,6 +37,7 @@ export type CompactDreamPromptParams = {
   sourceDigest?: SourceDigestRecord | null;
   personalitySettings?: PersonalitySettings;
   inputAnalysis?: InputPoemsAnalysis;
+  characterEvolution?: CharacterEvolutionState;
 };
 
 const moodLabels: Record<keyof Mood, string> = {
@@ -293,7 +297,7 @@ function sourceEffects(input: GenerationContextPacketInput, limit: number): stri
 }
 
 function avoidTerms(input: GenerationContextPacketInput, retryHint?: CompactRetryHint): string[] {
-  const retryTerms = retryHint?.surface?.surface_violations.flatMap((violation) => violation.matches) ?? [];
+  const retryTerms = retryHint?.surface?.surface_violations.filter((violation) => !isBlockingSurfaceViolation(violation)).flatMap((violation) => violation.matches) ?? [];
   const digestTerms = input.source_digest?.safety.valid ? input.source_digest.public_poetic_digest.do_not_surface_terms : [];
   const candidates = [...retryTerms, ...input.repetition_pressure.soft_avoid, ...input.repetition_pressure.repeated_locations, ...input.repetition_pressure.repeated_images, ...digestTerms]
     .map(stripCountSuffix)
@@ -308,6 +312,10 @@ function retryNote(hint?: CompactRetryHint): string[] {
   const notes: string[] = [];
   if (hint.language?.severe) notes.push("Önceki çıktı dil koşulunu geçemedi; yeniden dene.");
   if (hint.surface?.severe) {
+    if (hint.surface.surface_violations.some(isBlockingSurfaceViolation)) {
+      notes.push("Önceki aday kaynak veya genetik dize güvenliğini geçemedi. Tamamen yeni ilişkiler kur; kaynaktan dize alma, teknik açıklama yapma.");
+      return notes;
+    }
     const matches = distinct(
       hint.surface.surface_violations
         .flatMap((violation) => violation.matches)
@@ -357,10 +365,24 @@ function innerState(input: GenerationContextPacketInput): string {
   return `Bugün ${mood} öne çıkıyor; enerji ${qualitative(input.daily_life.energy)}, dikkat ${attention}, hafıza etkisi ${qualitative(input.daily_life.memory_pressure)}.`;
 }
 
+function characterDirections(input: GenerationContextPacketInput, explicit?: CharacterEvolutionState): string[] {
+  const state = explicit ?? input.state?.character_evolution;
+  if (!state || state.as_of !== input.date) return [];
+  return compactCharacterInstructions(state)
+    .filter((cue) => !technicalFragment.test(cue) && !analyzeGeneratedLanguage(cue).severe)
+    .map((cue) => truncateWords(cue, 48))
+    .slice(0, 4);
+}
+
 function poemResidues(params: CompactDreamPromptParams, input: GenerationContextPacketInput): string[] {
   const mutationRelations = params.poem.analysis.image_mutations.map((mutation) => `${mutation.from} etkisi ${mutation.to} yönüne kaymış`);
   const moods = dominantMood(params.poem.mood, 2);
+  const episode = params.poem.analysis.episode;
+  const specific = episodeMatchesSource(episode, params.poem.date, params.poem.poem_text)
+    ? [episode.event_relation?.text, episode.unresolved_tension?.text].filter((value): value is string => Boolean(value))
+    : [];
   return distinct([
+    ...specific.map(readableClause),
     readableClause(params.poem.mood_sentence),
     `${moods[0]} ile ${moods[1] ?? moods[0]} arasındaki duygusal ilişki`,
     ...mutationRelations
@@ -383,6 +405,8 @@ export function buildCompactPoemPrompt(context: GenerationContext, retryHint?: C
     "",
     "Bugünkü iç durum",
     innerState(input),
+    ...characterDirections(input, context.character_evolution),
+    "Bir ilişki kısa biçimde tamamlanıyorsa tek dize veya kısa bir parça yeterli olabilir; uzunluğu zorla doldurma.",
     "",
     "Hafızadan kalanlar",
     ...(residues.length > 0 ? residues.map((value) => `- ${value}`) : ["- Bugün belirgin bir hafıza kalıntısı yok."]),
@@ -409,6 +433,7 @@ export function buildCompactDreamPrompt(params: CompactDreamPromptParams, retryH
     "Bastırılmış kalıntılar tuhaf biçimde geri dönebilir; şiiri yeniden yazma ve kaynakları özetleme.",
     ...compactHiddenVoice(params.personalitySettings),
     ...compactGeneticVoice(params.inputAnalysis),
+    ...characterDirections(input, params.characterEvolution),
     "",
     "Günün şiirinden kalanlar",
     ...(poemLeftovers.length > 0 ? poemLeftovers.map((value) => `- ${value}`) : ["- Şiirin duygusal yönü kalsın, yüzeyi kalmasın."]),

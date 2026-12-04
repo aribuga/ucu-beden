@@ -30,6 +30,7 @@ export type MoodEvent = {
 };
 
 export type MoodGenerationMetadata = {
+  character_influence?: import("./characterEvolution").CharacterMoodInfluence;
   memory_density: number;
   memory_pressure: number;
   source_pressure: number;
@@ -94,6 +95,7 @@ export type DailyLifeScheduleEntry = {
 };
 
 export type DailyLifeRecord = DailyLife & {
+  character_context?: import("./characterEvolution").CharacterDayContext;
   date: string;
   generated_at: string;
   wake_time: string;
@@ -378,6 +380,7 @@ export type RssHealthDailyEntry = {
 };
 
 export type PoemAnalysis = {
+  episode?: import("./episodicMemory").EpisodicMemory;
   word_count: number;
   dominant_words: string[];
   recurring_words: string[];
@@ -407,6 +410,7 @@ export type SurfaceViolationKind =
   | "canonical_home_surface"
   | "canonical_walk_place_surface"
   | "raw_source_unsafe"
+  | "genetic_copy"
   | "self_explanation"
   | "poem_surface_reuse";
 
@@ -429,7 +433,7 @@ export type SurfaceValidationReport = {
   final_status: "accepted" | "accepted_with_warning" | "rejected_for_retry";
 };
 
-export type LanguageViolationField = "text" | "title" | "poem_text" | "mood_sentence" | "dream_text" | "mood_after";
+export type LanguageViolationField = "text" | "title" | "poem_text" | "mood_sentence" | "dream_text" | "mood_after" | "symbols" | "memory_mutations";
 
 export type LanguageViolation = {
   field: LanguageViolationField;
@@ -449,6 +453,7 @@ export type LanguageValidationReport = {
 };
 
 export type PoemGenerationMeta = {
+  publication?: import("./publicationPolicy").PublicationDecision;
   provider: "openai" | "mock";
   model: string | null;
   fallback_reason: string | null;
@@ -610,6 +615,7 @@ export type MemoryTrace = {
   origin: "observed" | "legacy_inferred";
   last_recalled_at: string | null;
   times_recalled: number;
+  recall_dates?: string[];
   last_dream_return_at: string | null;
   times_returned_in_dream: number;
 };
@@ -788,6 +794,14 @@ export type PoeticDrift = {
 };
 
 export type UcuBedenState = {
+  character_evolution?: import("./characterEvolution").CharacterEvolutionState;
+  memory_pressure_analysis?: {
+    value: number;
+    contributing_trace_ids: string[];
+    recent_count: number;
+    unresolved_count: number;
+    as_of?: string;
+  };
   name: "UCU BEDEN";
   generated_days: number;
   age_months: number;
@@ -885,6 +899,7 @@ export type InputPoemsAnalysis = {
 };
 
 export type GenerationContext = {
+  character_evolution?: import("./characterEvolution").CharacterEvolutionState;
   date: string;
   age_months: number;
   age_display: string;

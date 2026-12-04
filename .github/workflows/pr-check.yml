@@ -39,6 +39,21 @@ jobs:
       - name: Curated reference regression tests
         run: npm run test:visual-references
 
+      - name: Publication and source safety regression tests
+        run: npm run test:publication
+
+      - name: Recoverable generation regression tests
+        run: npm run test:lifecycle
+
+      - name: Episodic memory and recall cooling tests
+        run: npm run test:episodic-memory
+
+      - name: Causal character development tests
+        run: npm run test:character
+
+      - name: Thirteen-day poet journey
+        run: npm run test:journey
+
       - name: Build
         env:
           NEXT_PUBLIC_BASE_PATH: /ucu-beden
