@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "id": "airbrush-2026-12-04",
+  "scope_hash": "331449e2eeb0abcfe8258846ed1ca536317893f50e9ed32fefa4006b455e8a65",
+  "from": "2026-10-23",
+  "to": "2026-12-04",
+  "style_version": "airbrush-v2-2026-12-04",
+  "items": {
+    "2026-10-23-poem": {
+      "status": "complete",
+      "attempts": 1,
+      "source_hash": "a99bb1921c0e37bd753f7c75b2bfdbc7518888d7c92ffb4ed798af787c7940ec",
+      "previous_image_path": "/generated/visuals/2026-10-23-poem.png",
+      "error": null,
+      "visual": {
+        "date": "2026-10-23",
+        "type": "poem",
+        "aspect_ratio": "4:5",
+        "source_id": "2026-10-23",
+        "title": "Kırılgan Satırların Nefesi",
+        "generated_at": "2026-12-04T13:08:43.967Z",
+        "visual_prompt": "WORK\nOne suspended moment, one main physical relationship. Let the rhythm appear in spacing and tension.\n\nFEELING\nA fragile, weary tenderness suspended between exhaustion and a faint smile, embodying a quiet, unresolved tension within the self.\n\nPHYSICAL SCENE\nA close-up of a tired mouth, lips barely curved in a fragile, uncertain smile; beside it, a small, gentle hand rests quietly like a silent visitor, poised on the edge of the frame.\n\nCOMPOSITION\nTight crop on mouth and hand, large empty space above emphasizing quiet hesitation, focal tension on the fragile smile and gentle hand's proximity.\n\nPALETTE\nmuted warm beige field with soft pale pink and faint cool gray accents\n\nPAINT LANGUAGE\nAn original painted airbrush illustration in a vertical 4:5 frame. Its world is tactile, slightly awkward and quietly uncanny. Let the physical scene carry the feeling without illustrating every line of the text. Build simple, rounded volumes with broad sprayed color transitions and fine uneven pigment grain. Most contours gently lose themselves into adjacent color; keep just a few overlaps or tiny highlights crisp. The softness belongs to the paint and the shape, not a blur filter across the whole image. Retain dimensional, touchable forms rather than flat cut-paper silhouettes or a featureless gradient. Use shallow space, an intimate crop and a small, deliberate palette. A tiny waxy, wet or translucent accent may glint against a quieter matte field. Painted bodies or body fragments are welcome when the scene calls for them: simplified anatomy, no photographic skin detail, no automatic portrait. Preserve the object's oddness and the unoccupied space; do not beautify it into an advertisement. Avoid photorealistic skin or pores, glossy product advertising, cinematic film stills, generic fantasy scenery, uniform Gaussian blur, vector cut-paper shapes, low-poly game rendering, typography, logos, watermarks, reference collages.\n\nREFERENCE ROLES\nImage 1: Primary paint reference: borrow soft volume, contour behavior and the balance of matte and glint. Broad soft painted volumes; translucent color and a few local glints against quieter matte shading.\nUse the attached images as paint-language references only. Create the scene described above independently. Do not copy their subject, pose, layout, lettering or signature. The palette above leads; a compatible reference color may remain. Deliver one continuous image, never a board of samples.",
+        "negative_prompt": "photorealistic skin or pores, glossy product advertising, cinematic film stills, generic fantasy scenery, uniform Gaussian blur, vector cut-paper shapes, low-poly game rendering, typography, logos, watermarks, reference collages",
+        "alt_text": "Kırılgan Satırların Nefesi şiirinin duygusal iklimini ve hafıza basıncını taşıyan airbrush yorumu.",
+        "image_path": "/generated/visuals/refresh-airbrush-2026-12-04/2026-10-23-poem.webp",
+        "provider": "openai",
+        "model": "gpt-image-2.6-flare",
+        "size": "768x960",
+        "quality": "low",
+        "output_format": "webp",
+        "fallback": false,
+        "error": null,
+        "visual_brief": null,
+        "visual_brief_generation": null,
+        "style_tags": [
+          "airbrush",
+          "painted soft volume",
+          "pigment grain",
+          "selective highlights",
+          "uncanny everyday objects",
+          "tactile airbrush"
+        ],
+        "fallback_palette": [
+          "#f5d45f",
+          "#c56ecf",
+          "#15385f"
+        ],
+        "fallback_seed": 3488672121,
+        "image_status": "ready",
+        "api_size": "768x960",
+        "prompt_hash": "6bb0df10f9ec9a87c57004d89a12a7a4c2562d3d22f8f6f74bac33682893fdf9",
+        "visual_concept": {
+          "feeling": "A fragile, weary tenderness suspended between exhaustion and a faint smile, embodying a quiet, unresolved tension within the self.",
+          "anchor": "a faint, absurd smile emerging from fatigue as a silent guest of compassion lingers nearby",
+          "scene": "A close-up of a tired mouth, lips barely curved in a fragile, uncertain smile; beside it, a small, gentle hand rests quietly like a silent visitor, poised on the edge of the frame.",
+          "composition": "Tight crop on mouth and hand, large empty space above emphasizing quiet hesitation, focal tension on the fragile smile and gentle hand's proximity.",
+          "palette": "muted warm beige field with soft pale pink and faint cool gray accents",
+          "version": "airbrush-concept-v2",
+          "source_hash": "a99bb1921c0e37bd753f7c75b2bfdbc7518888d7c92ffb4ed798af787c7940ec"
+        },
+        "style_reference": {
+          "version": "airbrush-v2-2026-12-04",
+          "status": "arena",
+          "references": [
+            {
+              "block_id": 53811053,
+              "source_url": "https://www.are.na/block/53811053",
+              "family": "soft_airbrush",
+              "role": "primary",
+              "note": "Broad soft painted volumes; translucent color and a few local glints against quieter matte shading.",
+              "sha256": "8fa2593c1cfd90f1c1e4da16043a835014cafa2f7e7257fbb1f211b8328db693"
+            }
+          ],
+          "warnings": [],
+          "selection_key": "2ee8461c8f90e30bfcaefae25464fce56706946028f9d018dc46a1e06e611cbd"
+        },
+        "last_attempt_error": null,
+        "feeling": {
+          "text": "A fragile, weary tenderness suspended between exhaustion and a faint smile, embodying a quiet, unresolved tension within the self.",
+          "source_hash": "a99bb1921c0e37bd753f7c75b2bfdbc7518888d7c92ffb4ed798af787c7940ec"
+        },
+        "input_hash": "e5018bb6e648732640154e2ffcaa2266b3e248fe4501a0e21162492594a670c7"
+      },
+      "image_sha256": "fa558c5cac1941610ebf89aab80bfc4966d4d0d223382fa39b4913c05a785ad4"
+    }
+  }
+}
