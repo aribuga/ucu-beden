@@ -5906,6 +5906,87 @@
         "input_hash": "d889fef94f5caa33b0f7356916d83ace90e75edaaa8d464e81b31614faa53eff"
       },
       "image_sha256": "29bebedbf133d9233ee6f902c55bd130297fefe90c5566a3219890d90e34bb5f"
+    },
+    "2026-11-22-poem": {
+      "status": "complete",
+      "attempts": 1,
+      "source_hash": "6a2c17c521e4dd6c05535691bdaea44b0eb07f667986cd54a74c67922c4a2a7b",
+      "previous_image_path": null,
+      "error": null,
+      "visual": {
+        "date": "2026-11-22",
+        "type": "poem",
+        "aspect_ratio": "4:5",
+        "source_id": "2026-11-22",
+        "title": "eksik sonrası alanında",
+        "generated_at": "2026-12-04T14:42:44.502Z",
+        "visual_prompt": "MEDIUM — THIS GOVERNS THE ENTIRE IMAGE\nAn original painted airbrush illustration in a vertical 4:5 frame. Use a hand-sprayed paint technique: smooth swollen volume, luminous color and extremely fine pigment grain. The background is softly blended sprayed pigment too. Build rounded volume with continuous sprayed tonal transitions, without separated flat facets. Keep the spray micrograin subtle, visible on close inspection, while the smooth satin paint surface dominates. Let some contours dissolve through delicate overspray; retain a few firm overlaps and small crisp painted glints. A softly luminous edge may carry a second pigment color. Background and forms belong to one continuous airbrushed picture. Use plump, slightly asymmetrical invented shapes and compressed shallow space. Painted body fragments have artificial color and simplified anatomy. Preserve a little naivety. Keep colors clear and sensuous; express unease through shape and spacing. Render the subject as a softly modelled airbrush painting, never as a photograph, coarse pastel drawing or cut-paper craft. Avoid photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages.\n\nPAINT REFERENCE\nImage 1: Primary paint reference: closely follow its fine spray, smooth tonal modelling, soft contours, satin color and simplified shape language. Luminous cobalt painted volume and naive simplified modelling against a dark field. Translate its texture into finer spray and a smooth satin finish; do not borrow the fountain, birds or crowded layout.\nRepaint the new subject below in this airbrush language. Borrow the technique, not the reference's objects, pose, layout, lettering or signature. Translate materials into smooth opaque, waxy or satin painted color. Deliver one continuous painting.\n\nWORK\nOne suspended moment, one main physical relationship. Let the rhythm appear in spacing and tension.\n\nPHYSICAL SCENE\nA tall, upright seed pod with segmented chambers, slightly swollen, held on one side, against smooth muted background.\n\nCOMPOSITION\nSeed pod vertical along left edge, large empty space right, soft blended neutral backdrop.\n\nPALETTE\nDeep emerald green, muted charcoal gray, vivid crimson accent.\n\nINNER TENSION\nA subtle surge of internal pressure, barely contained, shifts rhythm and perception in constrained space.\nExpress this through the relation of painted shapes, never by adding a human facial expression or a familiar emotional symbol.\n\nEDITORIAL FORM AND FRAMING\nRequired primary noun: \"seed pod\". Make this the unmistakable main form, never a minor prop beside a generic mass. Keep its identifying geometry: A long ridged seed pod with several distinct chambers and a seam; avoid a featureless capsule. Framing: Hold the form upright along one side of the frame; preserve a tall uninterrupted strip of negative space on the other side. Preserve this silhouette and framing while translating the work's physical action into the painted medium above.",
+        "negative_prompt": "photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages",
+        "alt_text": "eksik sonrası alanında şiirinin duygusal iklimini ve hafıza basıncını taşıyan airbrush yorumu.",
+        "image_path": "/generated/visuals/refresh-airbrush-varied-2026-12-04/2026-11-22-poem.webp",
+        "provider": "openai",
+        "model": "gpt-image-2.6-flare",
+        "size": "768x960",
+        "quality": "low",
+        "output_format": "webp",
+        "fallback": false,
+        "error": null,
+        "visual_brief": null,
+        "visual_brief_generation": null,
+        "style_tags": [
+          "airbrush",
+          "painted soft volume",
+          "pigment grain",
+          "selective highlights",
+          "uncanny everyday objects",
+          "tactile airbrush"
+        ],
+        "fallback_palette": [
+          "#f19aa8",
+          "#74b7d5",
+          "#483d78"
+        ],
+        "fallback_seed": 2443894887,
+        "image_status": "ready",
+        "api_size": "768x960",
+        "prompt_hash": "9cfcd31b5520bea383bd1f7ca3054232ad4e3248f513be8185ebf9567ca0bc2f",
+        "visual_concept": {
+          "feeling": "A subtle surge of internal pressure, barely contained, shifts rhythm and perception in constrained space.",
+          "anchor": "Seed pod's ridged chambers tense as pressure swells internally, unseen yet profoundly altering state.",
+          "scene": "A tall, upright seed pod with segmented chambers, slightly swollen, held on one side, against smooth muted background.",
+          "composition": "Seed pod vertical along left edge, large empty space right, soft blended neutral backdrop.",
+          "palette": "Deep emerald green, muted charcoal gray, vivid crimson accent.",
+          "version": "airbrush-concept-v5",
+          "source_hash": "6a2c17c521e4dd6c05535691bdaea44b0eb07f667986cd54a74c67922c4a2a7b",
+          "form_family": "seed_pod",
+          "composition_family": "edge_vertical"
+        },
+        "style_reference": {
+          "version": "airbrush-v4-spray-2026-12-04",
+          "status": "cache",
+          "references": [
+            {
+              "block_id": 53811061,
+              "source_url": "https://www.are.na/block/53811061",
+              "family": "naive_grotesque",
+              "role": "primary",
+              "note": "Luminous cobalt painted volume and naive simplified modelling against a dark field. Translate its texture into finer spray and a smooth satin finish; do not borrow the fountain, birds or crowded layout.",
+              "sha256": "6845c0b507801f6c38c8424481be17828b4246acae72e3a03713c0415e53a592"
+            }
+          ],
+          "warnings": [
+            "Reference 53811061 reused because no unused candidate was available."
+          ],
+          "selection_key": "5e89ab77f70b805da1f3c2f14ebb55539a718dd3a9f852210a4353f1cf7d7d1c"
+        },
+        "last_attempt_error": null,
+        "feeling": {
+          "text": "A subtle surge of internal pressure, barely contained, shifts rhythm and perception in constrained space.",
+          "source_hash": "6a2c17c521e4dd6c05535691bdaea44b0eb07f667986cd54a74c67922c4a2a7b"
+        },
+        "input_hash": "577894aa7794111c34fb14d68013ad73f286c350a00144a8d019af6f059b11fc"
+      },
+      "image_sha256": "56efa9437ee01ebe70f3c5610803a8e9a5fb82acc79026c507ee272153613880"
     }
   }
 }
