@@ -6874,6 +6874,85 @@
         "input_hash": "2e17e77bf1b7cd0fdcaa50ae429dff9ab3ca09758a784ea68e8694621cd17423"
       },
       "image_sha256": "e7c8ca45998a6331ad5312b07ac1a39429789f24830b37b45acaca1b64713895"
+    },
+    "2026-11-28-poem": {
+      "status": "complete",
+      "attempts": 1,
+      "source_hash": "4f602260b816bb71cff3db2d305d03cc3e5a0ea5525f1ec68c52a0329965cfe0",
+      "previous_image_path": "/generated/visuals/2026-11-28-poem.webp",
+      "error": null,
+      "visual": {
+        "date": "2026-11-28",
+        "type": "poem",
+        "aspect_ratio": "4:5",
+        "source_id": "2026-11-28",
+        "title": "Kusurlu Şairin Nefesi",
+        "generated_at": "2026-12-04T14:45:05.340Z",
+        "visual_prompt": "MEDIUM — THIS GOVERNS THE ENTIRE IMAGE\nAn original painted airbrush illustration in a vertical 4:5 frame. Use a hand-sprayed paint technique: smooth swollen volume, luminous color and extremely fine pigment grain. The background is softly blended sprayed pigment too. Build rounded volume with continuous sprayed tonal transitions, without separated flat facets. Keep the spray micrograin subtle, visible on close inspection, while the smooth satin paint surface dominates. Let some contours dissolve through delicate overspray; retain a few firm overlaps and small crisp painted glints. A softly luminous edge may carry a second pigment color. Background and forms belong to one continuous airbrushed picture. Use plump, slightly asymmetrical invented shapes and compressed shallow space. Painted body fragments have artificial color and simplified anatomy. Preserve a little naivety. Keep colors clear and sensuous; express unease through shape and spacing. Render the subject as a softly modelled airbrush painting, never as a photograph, coarse pastel drawing or cut-paper craft. Avoid photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages.\n\nPAINT REFERENCE\nImage 1: Primary paint reference: closely follow its fine spray, smooth tonal modelling, soft contours, satin color and simplified shape language. Simplified invented volumes, smooth blue sprayed tonal transitions and softly dissolving contours. Borrow the airbrush paint language, not the body or layout.\nRepaint the new subject below in this airbrush language. Borrow the technique, not the reference's objects, pose, layout, lettering or signature. Translate materials into smooth opaque, waxy or satin painted color. Deliver one continuous painting.\n\nWORK\nOne suspended moment, one main physical relationship. Let the rhythm appear in spacing and tension.\n\nPHYSICAL SCENE\nA single soft glove with fingers slightly curled, cuff prominently visible; the glove arches as if stretching or breathing, set against an open, subtle counterform suggesting a faint, curved shadow.\n\nCOMPOSITION\nAsymmetric close crop against left frame edge, breathing room on right, soft background gradient.\n\nPALETTE\nMuted warm beige, deep muted teal, soft coral accents for subtle contrast.\n\nINNER TENSION\nA tender tension between fatigue and compassion, hands cautiously touching fleeting desires and memory's elusive rhythms.\nExpress this through the relation of painted shapes, never by adding a human facial expression or a familiar emotional symbol.\n\nEDITORIAL FORM AND FRAMING\nRequired primary noun: \"glove\". Make this the unmistakable main form, never a minor prop beside a generic mass. Keep its identifying geometry: A soft empty glove with a clear cuff, thumb and finger divisions; no attached arm. Framing: Crop the main form asymmetrically against one frame edge, preserving its identifying feature; leave unequal breathing room. Preserve this silhouette and framing while translating the work's physical action into the painted medium above.",
+        "negative_prompt": "photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages",
+        "alt_text": "Kusurlu Şairin Nefesi şiirinin duygusal iklimini ve hafıza basıncını taşıyan airbrush yorumu.",
+        "image_path": "/generated/visuals/refresh-airbrush-varied-2026-12-04/2026-11-28-poem.webp",
+        "provider": "openai",
+        "model": "gpt-image-2.6-flare",
+        "size": "768x960",
+        "quality": "low",
+        "output_format": "webp",
+        "fallback": false,
+        "error": null,
+        "visual_brief": null,
+        "visual_brief_generation": null,
+        "style_tags": [
+          "airbrush",
+          "painted soft volume",
+          "pigment grain",
+          "selective highlights",
+          "uncanny everyday objects",
+          "tactile airbrush"
+        ],
+        "fallback_palette": [
+          "#f5d45f",
+          "#c56ecf",
+          "#15385f"
+        ],
+        "fallback_seed": 2141614821,
+        "image_status": "ready",
+        "api_size": "768x960",
+        "prompt_hash": "02ba301187f12f0db6b39dde2042ed6dd384a35325c590fd1ee6b1ff5a7d16bc",
+        "visual_concept": {
+          "feeling": "A tender tension between fatigue and compassion, hands cautiously touching fleeting desires and memory's elusive rhythms.",
+          "anchor": "A soft, worn glove flexing gently, fingers curling and relaxing in hesitating grasp.",
+          "scene": "A single soft glove with fingers slightly curled, cuff prominently visible; the glove arches as if stretching or breathing, set against an open, subtle counterform suggesting a faint, curved shadow.",
+          "composition": "Asymmetric close crop against left frame edge, breathing room on right, soft background gradient.",
+          "palette": "Muted warm beige, deep muted teal, soft coral accents for subtle contrast.",
+          "version": "airbrush-concept-v5",
+          "source_hash": "4f602260b816bb71cff3db2d305d03cc3e5a0ea5525f1ec68c52a0329965cfe0",
+          "form_family": "glove",
+          "composition_family": "asymmetric_crop"
+        },
+        "style_reference": {
+          "version": "airbrush-v4-spray-2026-12-04",
+          "status": "cache",
+          "references": [
+            {
+              "block_id": 53810987,
+              "source_url": "https://www.are.na/block/53810987",
+              "family": "soft_airbrush",
+              "role": "primary",
+              "note": "Simplified invented volumes, smooth blue sprayed tonal transitions and softly dissolving contours. Borrow the airbrush paint language, not the body or layout.",
+              "sha256": "8ae6cf2d3299ed4735a0ef9eafb563c4474faeb94b044fc5565f387899377a63"
+            }
+          ],
+          "warnings": [],
+          "selection_key": "3282ac6c9869a51d994939bf75e04574c3885def4dc4fad2aff06e9575b49e2e"
+        },
+        "last_attempt_error": null,
+        "feeling": {
+          "text": "A tender tension between fatigue and compassion, hands cautiously touching fleeting desires and memory's elusive rhythms.",
+          "source_hash": "4f602260b816bb71cff3db2d305d03cc3e5a0ea5525f1ec68c52a0329965cfe0"
+        },
+        "input_hash": "e725248fa4d3d55ef7b9dc6ac0da24e75f44c3b6ceb390f3395e127a7c410341"
+      },
+      "image_sha256": "bf991582c1ba909881dfe9246d57314e5fb00f2b845fa478637201cb12bbca00"
     }
   }
 }
