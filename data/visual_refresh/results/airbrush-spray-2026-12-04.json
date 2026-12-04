@@ -807,6 +807,115 @@
         "input_hash": "56fd92867bf02ec9af80344718580f785c6214172d1d0736f420d2ed700ccc6b"
       },
       "image_sha256": "8ce654e8682dadd6eaa606eece697b04b4eff8ef538ef4011d90ffbf088782dc"
+    },
+    "2026-10-27-poem": {
+      "status": "complete",
+      "attempts": 1,
+      "source_hash": "c8678dadc5cb3a019fb40af0af66e7b9993cc6f34b41b959f71e3d6458adf8c9",
+      "previous_image_path": "/generated/visuals/2026-10-27-poem.webp",
+      "error": null,
+      "visual": {
+        "date": "2026-10-27",
+        "type": "poem",
+        "aspect_ratio": "4:5",
+        "source_id": "2026-10-27",
+        "title": "Tozlu Fısıltılar",
+        "generated_at": "2026-12-04T14:02:21.020Z",
+        "visual_prompt": "MEDIUM — THIS GOVERNS THE ENTIRE IMAGE\nAn original painted airbrush illustration in a vertical 4:5 frame. Use a hand-sprayed paint technique: smooth swollen volume, luminous color and extremely fine pigment grain. The background is softly blended sprayed pigment too. Build rounded volume with continuous sprayed tonal transitions, without separated flat facets. Keep the spray micrograin subtle, visible on close inspection, while the smooth satin paint surface dominates. Let some contours dissolve through delicate overspray; retain a few firm overlaps and small crisp painted glints. A softly luminous edge may carry a second pigment color. Background and forms belong to one continuous airbrushed picture. Use plump, slightly asymmetrical invented shapes and compressed shallow space. Painted body fragments have artificial color and simplified anatomy. Preserve a little naivety. Keep colors clear and sensuous; express unease through shape and spacing. Render the subject as a softly modelled airbrush painting, never as a photograph, coarse pastel drawing or cut-paper craft. Avoid photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages.\n\nPAINT REFERENCE\nImage 1: Primary paint reference: closely follow its fine spray, smooth tonal modelling, soft contours, satin color and simplified shape language. Softly inflated naive volumes, fine overspray and luminous violet/orange color transitions. Borrow the simplified airbrush modelling, not the figure or pose.\nRepaint the new subject below in this airbrush language. Borrow the technique, not the reference's objects, pose, layout, lettering or signature. Translate materials into smooth opaque, waxy or satin painted color. Deliver one continuous painting.\n\nWORK\nOne suspended moment, one main physical relationship. Let the rhythm appear in spacing and tension.\n\nPHYSICAL SCENE\na large smooth waxy oval swollen unevenly, with a narrow crescent gap stretching gently outward as if holding memories in delicate motion beneath a fragile layer\n\nCOMPOSITION\nbold cropped oval leaning forward, narrow crescent gap, softly blended warm-cool color field\n\nPALETTE\ndeep burnt sienna, muted teal, soft pale gold vivid highlights\n\nINNER TENSION\na subtle, uneven stirring beneath a heavy surface, hinting at hidden tensions gradually unfolding\nExpress this through the relation of painted shapes, never by adding a human facial expression or a familiar emotional symbol.",
+        "negative_prompt": "photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages",
+        "alt_text": "Tozlu Fısıltılar şiirinin duygusal iklimini ve hafıza basıncını taşıyan airbrush yorumu.",
+        "image_path": "/generated/visuals/refresh-airbrush-spray-2026-12-04/2026-10-27-poem.webp",
+        "provider": "openai",
+        "model": "gpt-image-2.6-flare",
+        "size": "768x960",
+        "output_format": "webp",
+        "fallback": false,
+        "error": null,
+        "visual_brief": null,
+        "visual_brief_generation": null,
+        "style_tags": [
+          "airbrush",
+          "painted soft volume",
+          "pigment grain",
+          "selective highlights",
+          "uncanny everyday objects",
+          "tactile airbrush"
+        ],
+        "fallback_palette": [
+          "#f5d45f",
+          "#c56ecf",
+          "#15385f"
+        ],
+        "fallback_seed": 2816269661,
+        "image_status": "ready",
+        "image_generation": {
+          "method": "builtin_image_gen",
+          "generated_at": "2026-11-11T12:44:10.268Z",
+          "model": null,
+          "project_api_used": false,
+          "prompt": "Create a new 4:5 portrait abstract image. Reference is STYLE ONLY: soft blurry low-fi airbrush, broad diffused masses, fine grain and faint scan noise, color bleeding, low-resolution enlarged old digital wallpaper. Invent a different composition. No text, letters, glyphs, figures, faces, body outlines, objects, interiors, photography, 3D, hard edges, collage, fabric or wood microtexture. Entire image nonfigurative and softly out of focus, not empty gradient. A crooked broad olive and aubergine pressure fold breaks outward into displaced smoky ochre strata. Excavated pale bands nearly disappear as layers trade places; two warm and cold masses negotiate across uneasy gaps. Repeated dim pulses stumble diagonally, a muted turquoise pocket struggles beneath dark political weight. Tender pink diffusion refuses to vanish, faint butter-yellow seeps through an irregular opening, fragile hope against disappointment and tired resistance; weathered digital residue, no anatomy or architecture.",
+          "prompt_sha256": "e0b76033ff741a4d6c06e70ca5aeccbc6af7e7add2b29f9dbe2ef76996ffe570",
+          "saved_visual_prompt_role": "Preserved historical project prompt; not the prompt used for this replacement.",
+          "saved_visual_prompt_sha256": "39540fb80cc65fbc04e5204a381878a4c892f0c08789002d96d2e78bdfd3a3a3",
+          "reference_images": [
+            {
+              "image_path": "/generated/visuals/2026-10-21-dream.png",
+              "sha256": "6a6c975421900108df559c4bfff12bb88490d4a92d14ae10e69c40227fffa0ee"
+            }
+          ],
+          "original_png_sha256": "c691cd1e6b464020ac6d15e2d8e4c40769a01bfb66d180476ef49f4f00f3aecc",
+          "original_size": "1122x1402",
+          "delivery": {
+            "format": "webp",
+            "width": 1024,
+            "height": 1280,
+            "resize_fit": "cover",
+            "resize_position": "centre",
+            "quality": 95,
+            "effort": 6,
+            "smart_subsample": true,
+            "sha256": "5ed282f733e9c7b18502992454691f7f03f50ca8ce8d29eee312df3cbb62025f"
+          },
+          "replaces_image_from_commit": "fd5cbaae3eb67c7cbe7bc773865ac0d1b0d1a0c2"
+        },
+        "quality": "low",
+        "visual_concept": {
+          "feeling": "a subtle, uneven stirring beneath a heavy surface, hinting at hidden tensions gradually unfolding",
+          "anchor": "a narrow crescent gap softly widening beneath a swollen waxy surface",
+          "scene": "a large smooth waxy oval swollen unevenly, with a narrow crescent gap stretching gently outward as if holding memories in delicate motion beneath a fragile layer",
+          "composition": "bold cropped oval leaning forward, narrow crescent gap, softly blended warm-cool color field",
+          "palette": "deep burnt sienna, muted teal, soft pale gold vivid highlights",
+          "version": "airbrush-concept-v4",
+          "source_hash": "c8678dadc5cb3a019fb40af0af66e7b9993cc6f34b41b959f71e3d6458adf8c9"
+        },
+        "style_reference": {
+          "version": "airbrush-v4-spray-2026-12-04",
+          "status": "cache",
+          "references": [
+            {
+              "block_id": 53811010,
+              "source_url": "https://www.are.na/block/53811010",
+              "family": "naive_grotesque",
+              "role": "primary",
+              "note": "Softly inflated naive volumes, fine overspray and luminous violet/orange color transitions. Borrow the simplified airbrush modelling, not the figure or pose.",
+              "sha256": "f5fd2a95fac1a3c9b211159cc0aac6c32f1b83bc722b675ca51311f5d9691a50"
+            }
+          ],
+          "warnings": [
+            "Reference 53811010 reused because no unused candidate was available."
+          ],
+          "selection_key": "3b05737e13b108465db31b294439a81a0927265358f47b00638156a3a4efae39"
+        },
+        "last_attempt_error": null,
+        "api_size": "768x960",
+        "feeling": {
+          "text": "a subtle, uneven stirring beneath a heavy surface, hinting at hidden tensions gradually unfolding",
+          "source_hash": "c8678dadc5cb3a019fb40af0af66e7b9993cc6f34b41b959f71e3d6458adf8c9"
+        },
+        "prompt_hash": "b0d3abd219b86676effcb449f6c416ddfc2352e0674cc706de811df93aa76fce",
+        "input_hash": "04014d0d2cb68d8d0d4b83e1ab2e4a0b4c789efc60a179de0372d78940f40200"
+      },
+      "image_sha256": "32259d245f0773edb55d07d7651ef0fd6ca03725b307e75fe260c420399da300"
     }
   }
 }
