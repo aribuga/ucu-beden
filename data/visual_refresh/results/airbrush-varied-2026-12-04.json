@@ -5746,6 +5746,85 @@
         "input_hash": "7ccfeaa5868d3f6083ec45b3dad95961d1615c386528802175cb1e14ae5d4003"
       },
       "image_sha256": "92096598b028155f017fa439e498f5fc3fbb569abd9f42fece6351ac077034e7"
+    },
+    "2026-11-21-poem": {
+      "status": "complete",
+      "attempts": 1,
+      "source_hash": "9b236f189782c042e75c6fb84604fd270ae4e6103d58b867f174e3da3ea4025b",
+      "previous_image_path": null,
+      "error": null,
+      "visual": {
+        "date": "2026-11-21",
+        "type": "poem",
+        "aspect_ratio": "4:5",
+        "source_id": "2026-11-21",
+        "title": "basınç artığı",
+        "generated_at": "2026-12-04T14:42:24.109Z",
+        "visual_prompt": "MEDIUM — THIS GOVERNS THE ENTIRE IMAGE\nAn original painted airbrush illustration in a vertical 4:5 frame. Use a hand-sprayed paint technique: smooth swollen volume, luminous color and extremely fine pigment grain. The background is softly blended sprayed pigment too. Build rounded volume with continuous sprayed tonal transitions, without separated flat facets. Keep the spray micrograin subtle, visible on close inspection, while the smooth satin paint surface dominates. Let some contours dissolve through delicate overspray; retain a few firm overlaps and small crisp painted glints. A softly luminous edge may carry a second pigment color. Background and forms belong to one continuous airbrushed picture. Use plump, slightly asymmetrical invented shapes and compressed shallow space. Painted body fragments have artificial color and simplified anatomy. Preserve a little naivety. Keep colors clear and sensuous; express unease through shape and spacing. Render the subject as a softly modelled airbrush painting, never as a photograph, coarse pastel drawing or cut-paper craft. Avoid photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages.\n\nPAINT REFERENCE\nImage 1: Primary paint reference: closely follow its fine spray, smooth tonal modelling, soft contours, satin color and simplified shape language. Sparse forms emerging through softly blended rose, ochre and violet spray. Keep the micrograin fine and some contours firm; borrow the color behavior, not the objects.\nRepaint the new subject below in this airbrush language. Borrow the technique, not the reference's objects, pose, layout, lettering or signature. Translate materials into smooth opaque, waxy or satin painted color. Deliver one continuous painting.\n\nWORK\nOne suspended moment, one main physical relationship. Let the rhythm appear in spacing and tension.\n\nPHYSICAL SCENE\nA singular J-shaped hook lies horizontally in the lower third; its curve suggests motion, suspended beneath a vast, calm painted field of muted gradients.\n\nCOMPOSITION\nHook set low, horizontal, vast smooth color field above emphasizing quiet limitlessness.\n\nPALETTE\nMuted cool grays, soft deep blues, vivid warm orange tip accent.\n\nINNER TENSION\nSubtle tension shifting beneath surface, an unseen pressure altering known rhythms and paths.\nExpress this through the relation of painted shapes, never by adding a human facial expression or a familiar emotional symbol.\n\nEDITORIAL FORM AND FRAMING\nRequired primary noun: \"hook\". Make this the unmistakable main form, never a minor prop beside a generic mass. Keep its identifying geometry: One thick J-shaped hook with a visible pointed tip and mounting end; keep its open curve. Framing: Place the form horizontally in the lower third, in shallow side view, with a large calm painted field above. Preserve this silhouette and framing while translating the work's physical action into the painted medium above.",
+        "negative_prompt": "photographic skin, pores, nails or beauty retouching, product photographs, polished 3D renders, ray-traced glass, caustics, cinematic lighting, camera depth of field, generic romantic symbols, coarse chalk or pastel grain, rough paper fibers, dry brushwork, faceted shading, cut-paper collage, uniform blur, vector shapes, typography, logos, watermarks, reference collages",
+        "alt_text": "basınç artığı şiirinin duygusal iklimini ve hafıza basıncını taşıyan airbrush yorumu.",
+        "image_path": "/generated/visuals/refresh-airbrush-varied-2026-12-04/2026-11-21-poem.webp",
+        "provider": "openai",
+        "model": "gpt-image-2.6-flare",
+        "size": "768x960",
+        "quality": "low",
+        "output_format": "webp",
+        "fallback": false,
+        "error": null,
+        "visual_brief": null,
+        "visual_brief_generation": null,
+        "style_tags": [
+          "airbrush",
+          "painted soft volume",
+          "pigment grain",
+          "selective highlights",
+          "uncanny everyday objects",
+          "tactile airbrush"
+        ],
+        "fallback_palette": [
+          "#f5d45f",
+          "#c56ecf",
+          "#15385f"
+        ],
+        "fallback_seed": 2240329146,
+        "image_status": "ready",
+        "api_size": "768x960",
+        "prompt_hash": "a167463c98cd09115202307e55e6f4bfd5e2dee3ca75492c71994781e3f69d76",
+        "visual_concept": {
+          "feeling": "Subtle tension shifting beneath surface, an unseen pressure altering known rhythms and paths.",
+          "anchor": "A thick J-shaped hook exerting silent pressure without direct contact.",
+          "scene": "A singular J-shaped hook lies horizontally in the lower third; its curve suggests motion, suspended beneath a vast, calm painted field of muted gradients.",
+          "composition": "Hook set low, horizontal, vast smooth color field above emphasizing quiet limitlessness.",
+          "palette": "Muted cool grays, soft deep blues, vivid warm orange tip accent.",
+          "version": "airbrush-concept-v5",
+          "source_hash": "9b236f189782c042e75c6fb84604fd270ae4e6103d58b867f174e3da3ea4025b",
+          "form_family": "hook",
+          "composition_family": "low_horizontal"
+        },
+        "style_reference": {
+          "version": "airbrush-v4-spray-2026-12-04",
+          "status": "cache",
+          "references": [
+            {
+              "block_id": 53810994,
+              "source_url": "https://www.are.na/block/53810994",
+              "family": "soft_airbrush",
+              "role": "primary",
+              "note": "Sparse forms emerging through softly blended rose, ochre and violet spray. Keep the micrograin fine and some contours firm; borrow the color behavior, not the objects.",
+              "sha256": "afbf1315c2665fe6e484f6d8a21ea868088a8cb97de0defec16bae11fea55a4c"
+            }
+          ],
+          "warnings": [],
+          "selection_key": "2fe7307c7e765373e076ddde17597d5532adb9e41606258cce4111c64b0e0168"
+        },
+        "last_attempt_error": null,
+        "feeling": {
+          "text": "Subtle tension shifting beneath surface, an unseen pressure altering known rhythms and paths.",
+          "source_hash": "9b236f189782c042e75c6fb84604fd270ae4e6103d58b867f174e3da3ea4025b"
+        },
+        "input_hash": "e5da67a1ed041b3293e4cf00d85212c1832e911c61e06e9daecea41b019b85d7"
+      },
+      "image_sha256": "82da236df177d6f34637435605d8fc00e80532cb01b5f19d65a29c48a1e9bd00"
     }
   }
 }
