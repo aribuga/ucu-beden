@@ -2,17 +2,15 @@
   "version": 1,
   "date": "2026-12-05",
   "kind": "dream",
-  "stage": "provisional",
-  "attempt": 1,
-  "updated_at": "2026-12-05T15:28:45.154Z",
-  "record_hash": "26495abfef70b1b6258aab5bd0c3d1eea763288c1cb811308f71b9f9a8c3b7c6",
+  "stage": "complete",
+  "attempt": 2,
+  "updated_at": "2026-12-05T15:54:41.588Z",
+  "record_hash": "32336b2af86ef223ded4f868f998b2bede3a5d350ae804f5b23c4307d6503a5b",
   "publication": {
     "policy_version": 1,
-    "publishable": false,
-    "status": "provisional",
-    "reasons": [
-      "raw_source_unsafe"
-    ],
+    "publishable": true,
+    "status": "accepted_with_warning",
+    "reasons": [],
     "warnings": [
       "repeated_surface",
       "poem_surface_reuse"
@@ -22,27 +20,24 @@
     "record": {
       "date": "2026-12-05",
       "source_date": "2026-12-05",
-      "generated_at": "2026-12-05T15:28:45.154Z",
-      "title": "Aralıklı Soluklarda Kırıksa Ses",
-      "dream_text": "bir kahve fincanı kırıldı, dudaklarımda bir çatlak ses gibi; söylemek isterken kelimeler düşer yere, parçalara bölünür. yorgun şehir, göz kapaklarımın ağırlığında, her adımın izdüşümünde hafifçe kaybolan gölgelerle dans eder. kuru bir sitem dolanır dilimde, ama saklı; patlamadan önce duraklar. zamanı ölçüyoruz, ritmi bozan kalp atışlarını, ama her şey arka planda, unuttuğum bir şarkının nakaratı gibi. ellerim titrer, şefkatle sarmak isterken, yorgunluk ve acının ince sınırında asılı kalır. konuşmamızda, sesler arasına gizlenmiş anlamlar; şaka mı, gerçek mi anlamak güç, çünkü her cümle biraz erken biter, biraz taşar; kırık bir aynadan yansır görüntüler, bulanık ve tuhaf. içimde saklı kalanlar, geri döner, eski anılarla çarpışır; yeniden şekil alır, ama hep kırık, hep yarım kalır. bir yerde unutulmuş, ama unutulmayan şeylerin izi var; sanki zamanın kıvrımlarında sıkışmış bir ses kırıntısı, duyulmayan bir çağrı.",
+      "generated_at": "2026-12-05T15:54:41.588Z",
+      "title": "Geceyi Dilimleyen Nesneler",
+      "dream_text": "Bir çatal çarpıştı gözlerimde, uyanık ama düş içinde; soğuk bir gülümsemeyle döndü bedenim yere. Kelimeler kaçtı aradan, kalakaldım, kırık bir şaka gibi. Şehir yorgun, adımlar uyumsuz, her nefes bir duraklama. İçimde bir sitem tutuklu, ama ağlamak da yok, hafif bir sızı, zar zor hissedilen. Düşler bir kutu gibi kapandı, açıldığında bulutlar dağıldı; işler yarım, cümleler çarpışıyor. Yarım kalan ifadelerle, ruhum sessiz bir şarkı mırıldanıyor, uykunun kıyısında bir melodi gibi.",
       "symbols": [
-        "kırık kahve fincanı",
-        "kırık ses",
-        "yorgun şehir",
-        "gölge",
-        "titreyen eller",
-        "kırık ayna",
-        "unutulmuş çağrı"
+        "çatal",
+        "gözler",
+        "şehir",
+        "nefes",
+        "düşler",
+        "bulutlar",
+        "cümleler"
       ],
-      "mood_after": "hafif melankoliyle karışık yorgunluk, ince bir şefkat duygusuyla birlikte",
+      "mood_after": "yorgunluk ve şefkat arasında gidip gelen, içten bir melankoli",
       "visual_prompt": "",
       "image_path": null,
       "memory_mutations": [
-        "kelimelerin düşmesi ve parçalanması motifi eklendi",
-        "şehrin yorgunluğu ve gölgelerin dansı simbiyotik hale geldi",
-        "iç seste saklı kalan sitem ve panik arka planda işledi",
-        "kırık aynadan yansıyan görüntüler ve erken biten cümleler birleşerek ritmi etkiledi",
-        "unutulmuş fakat iz bırakan sesler fikri yeniden şekillendi"
+        "duvarın sesi yerini, politik sesin yankısına bıraktı",
+        "arşivin amacı, başka bir niyetle şekillendi"
       ],
       "memory_selection": {
         "mode": "dream",
@@ -73,61 +68,41 @@
         "provider": "openai",
         "model": "gpt-4.1-mini",
         "fallback_reason": null,
-        "surface_validation_passed": false,
+        "surface_validation_passed": true,
         "surface_violations": [
           {
             "kind": "repeated_surface",
-            "severity": "severe",
+            "severity": "warning",
             "matches": [
-              "biraz",
-              "şefkat",
-              "yorgunluk",
-              "hafifçe",
               "şarkı",
-              "yeniden",
-              "sesler",
-              "unutulmuş",
               "kırık",
-              "şaka",
-              "gölgeler"
+              "şaka"
             ]
           },
           {
             "kind": "poem_surface_reuse",
-            "severity": "severe",
+            "severity": "warning",
             "matches": [
-              "sesler",
-              "şarkı",
-              "biraz",
-              "unutulmuş"
-            ]
-          },
-          {
-            "kind": "raw_source_unsafe",
-            "severity": "severe",
-            "matches": [
-              "proper_or_source_name"
+              "şarkı"
             ]
           }
         ],
-        "retry_count": 2,
+        "retry_count": 1,
         "blocked_surface_terms_count": 184,
         "title_violation": false,
         "home_place_leak_score": 0,
         "repeated_phrase_score": 0,
         "signature_ignored_from_analysis": true,
-        "surface_validation_status": "rejected_for_retry",
+        "surface_validation_status": "accepted_with_warning",
         "language_validation_passed": true,
         "language_violations": [],
         "english_ratio": 0,
         "language_retry_count": 0,
         "publication": {
           "policy_version": 1,
-          "publishable": false,
-          "status": "provisional",
-          "reasons": [
-            "raw_source_unsafe"
-          ],
+          "publishable": true,
+          "status": "accepted_with_warning",
+          "reasons": [],
           "warnings": [
             "repeated_surface",
             "poem_surface_reuse"
