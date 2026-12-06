@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-06",
+  "source_date": "2026-12-06",
+  "generated_at": "2026-12-06T14:19:15.024Z",
+  "title": "almasını tortusu",
+  "dream_text": "Çarpışan cümlelerde sızar sandalye, tahta örter ince kırıkları. Nyarım sessiz kalır, sesini boğar arşivin rüzgarı. Yorgunlukla şefkat arasında, dikkat kayar, ritim arar bir iç ses — kuru bir bakışla gömülü, sitemi dengeler. Basit bir şaka mı, yoksa kırık bir yankı mı? Kalıntılar geri döner, aceleyle açılan kapılardan, yine de gizlice, tuhaf biçimde. Almasını çağırırken, başka niyetlerle şekillenir zaman, konuşmaz doğrudan, geçip gider, ardında kalan hafif bir sızıyla.",
+  "symbols": [
+    "tahta sandalye",
+    "nyarım",
+    "arşiv",
+    "yorgunluk",
+    "şefkat",
+    "iç ses",
+    "kırık cümleler"
+  ],
+  "mood_after": "hafif yorgunluk ile dengelenmiş, ölçülü şefkatli sızıntı",
+  "visual_prompt": "",
+  "image_path": null,
+  "memory_mutations": [
+    "nyarım sözü çözümlenmemiş gerilim olarak kaldı",
+    "arşivin amacı başka niyetle şekillendi",
+    "dikkat dağılırken ritim arayışı süregeldi"
+  ],
+  "memory_selection": {
+    "mode": "dream",
+    "selected_trace_ids": [
+      "mem_2026-12-05_daily_life_avoidance_150b0e7fdcbd",
+      "mem_2026-12-05_dream_dream_return_a80bba5ef652",
+      "mem_2026-11-26_dream_dream_return_a54c1e5bffce"
+    ],
+    "direct_trace_ids": [
+      "mem_2026-12-05_daily_life_avoidance_150b0e7fdcbd",
+      "mem_2026-12-05_dream_dream_return_a80bba5ef652",
+      "mem_2026-11-26_dream_dream_return_a54c1e5bffce"
+    ],
+    "indirect_trace_ids": [],
+    "suppressed_trace_ids": [
+      "mem_2026-12-05_daily_life_avoidance_150b0e7fdcbd"
+    ],
+    "prompt_fragments": [
+      "Bugünkü duyguyu aceleyle açıklamak",
+      "arşivin amacı, başka bir niyetle şekillendi",
+      "almasını: rüyada çağrılırken ilişkisi değişti"
+    ],
+    "memory_prompt_fragments": [
+      "Bugünkü duyguyu aceleyle açıklamak",
+      "arşivin amacı, başka bir niyetle şekillendi",
+      "almasını: rüyada çağrılırken ilişkisi değişti"
+    ]
+  },
+  "generation": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini",
+    "fallback_reason": null,
+    "surface_validation_passed": false,
+    "surface_violations": [
+      {
+        "kind": "repeated_surface",
+        "severity": "severe",
+        "matches": [
+          "dikkat",
+          "şefkat",
+          "başka",
+          "doğrudan",
+          "yorgunluk",
+          "sesi",
+          "biçimde",
+          "kırık",
+          "şaka",
+          "yankı"
+        ]
+      },
+      {
+        "kind": "poem_surface_reuse",
+        "severity": "warning",
+        "matches": [
+          "yorgunluk"
+        ]
+      }
+    ],
+    "retry_count": 2,
+    "blocked_surface_terms_count": 168,
+    "title_violation": false,
+    "home_place_leak_score": 0,
+    "repeated_phrase_score": 0,
+    "signature_ignored_from_analysis": true,
+    "surface_validation_status": "accepted_with_warning",
+    "language_validation_passed": true,
+    "language_violations": [],
+    "english_ratio": 0,
+    "language_retry_count": 0,
+    "publication": {
+      "policy_version": 1,
+      "publishable": true,
+      "status": "accepted_with_warning",
+      "reasons": [],
+      "warnings": [
+        "repeated_surface",
+        "poem_surface_reuse"
+      ]
+    }
+  }
+}
