@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-09",
+  "source_date": "2026-12-09",
+  "generated_at": "2026-12-09T18:48:18.058Z",
+  "title": "çağrılır kırılması",
+  "dream_text": "Yarık bir koridordan sızar eskimiş sözcükler, nyarımın soğuk gölgesi altında. Duvar, çatlağında eski anılarını saklar, almasını unuttuğu şeyler gibi. Kırık cümleler, ağır adımlarla düşer zemine; birden, ritim bozulur, panik kıtalar arası geçit verir. Hafif bir sitem mi? Ya da sızıntı mı, kime? Kırgınlık ruhun diplerinde beklerken, şaka kıvrımları aralıklı bir yankı gibi kayar dudaklardan. Gerginlik, hafif örtülü; yorgunluk ve şefkatle karışır, dağılan dikkat gibi. Nyarım... çözülmeyen düğüm, kalıntı, tekrar çağrılır ama yanıt yok. Bir nesne çarpışır hatırlama tozlarının arasında; ne olduğunu kimse bilmez, sadece hissedilir. Gündelik ile absürt iç içe, geceye sarkar, sessiz bir yankı bırakır.",
+  "symbols": [
+    "Nyarım",
+    "Duvar",
+    "Çatlak",
+    "Kırık cümleler",
+    "Gerginlik",
+    "Şefkatli yorgunluk",
+    "Sızıntı",
+    "Çarpışan nesne"
+  ],
+  "mood_after": "Hafifçe gergin, yorgun ama bir parça şefkat taşıyan bir sitemle karışık huzursuzluk.",
+  "visual_prompt": "",
+  "image_path": null,
+  "memory_mutations": [
+    "Nyarım sözü çözümlenmemiş gerilim olarak kalmaya devam ediyor.",
+    "Duvar ve almasını kavramları rüyadaki çağrılmayla anlam değişimine uğradı.",
+    "Gerginlik önceki rüyadan hafifçe sürüyor, ritme ve dikkate yansıyor."
+  ],
+  "memory_selection": {
+    "mode": "dream",
+    "selected_trace_ids": [
+      "mem_2026-12-06_poem_avoidance_964fcca5f26a",
+      "mem_2026-11-27_dream_dream_return_80689746565b",
+      "mem_2026-11-26_dream_dream_return_a54c1e5bffce"
+    ],
+    "direct_trace_ids": [
+      "mem_2026-12-06_poem_avoidance_964fcca5f26a",
+      "mem_2026-11-27_dream_dream_return_80689746565b",
+      "mem_2026-11-26_dream_dream_return_a54c1e5bffce"
+    ],
+    "indirect_trace_ids": [],
+    "suppressed_trace_ids": [
+      "mem_2026-12-06_poem_avoidance_964fcca5f26a"
+    ],
+    "prompt_fragments": [
+      "nyarım sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "duvarı: rüyada çağrılırken ilişkisi değişti",
+      "almasını: rüyada çağrılırken ilişkisi değişti"
+    ],
+    "memory_prompt_fragments": [
+      "nyarım sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "duvarı: rüyada çağrılırken ilişkisi değişti",
+      "almasını: rüyada çağrılırken ilişkisi değişti"
+    ]
+  },
+  "generation": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini",
+    "fallback_reason": null,
+    "surface_validation_passed": false,
+    "surface_violations": [
+      {
+        "kind": "repeated_surface",
+        "severity": "severe",
+        "matches": [
+          "dikkat",
+          "şefkat",
+          "yorgunluk",
+          "ağır",
+          "arasında"
+        ]
+      },
+      {
+        "kind": "poem_surface_reuse",
+        "severity": "warning",
+        "matches": [
+          "şefkat",
+          "yorgunluk"
+        ]
+      }
+    ],
+    "retry_count": 2,
+    "blocked_surface_terms_count": 105,
+    "title_violation": false,
+    "home_place_leak_score": 0,
+    "repeated_phrase_score": 0,
+    "signature_ignored_from_analysis": true,
+    "surface_validation_status": "accepted_with_warning",
+    "language_validation_passed": true,
+    "language_violations": [],
+    "english_ratio": 0,
+    "language_retry_count": 0,
+    "publication": {
+      "policy_version": 1,
+      "publishable": true,
+      "status": "accepted_with_warning",
+      "reasons": [],
+      "warnings": [
+        "repeated_surface",
+        "poem_surface_reuse"
+      ]
+    }
+  }
+}
