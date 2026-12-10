@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-11",
+  "source_date": "2026-12-11",
+  "generated_at": "2026-12-10T23:25:59.488Z",
+  "title": "nyarımın gölgesinde titrek kayıt",
+  "dream_text": "Bir sözcük düştü, tam kal çarpışmasında yarım; kalan sesi kırık, bir yankı gibi suda dalga götürür. Gölgelerle dolu dar sokaklarda, yorgun bir şaka büzüşür, anlatmadan hızla geçer. Kalıntılar, biriken sessizlik gibi, kıyıda değil, içeride hatırlanmayı bekler; görünmez ama ağır. Dizin içinde kırık cümleler birbirini takip eder, ritmi bozan bir panik gibi; her an dönmek ister ama dönemez, kalıntılarla sarmaş dolaş. Şimdi, şefkat kırıntısı bir yan bakışta gizli, ince sitemin gölgesinde titreyen. Gündelik çarpışmaların arasında, absürtlükle büzülen ama artık sızlamayan bir yorgunluk var. Onunla yürürüm, sözcüklerin kıyısında, hiç bitmeyen bir sözü unutarak.",
+  "symbols": [
+    "nyarım",
+    "gölge",
+    "kırık cümle",
+    "titrek iç sızıntısı",
+    "absürtlük",
+    "yorgunluk",
+    "şefkatli sitem",
+    "sessizlik kalıntısı"
+  ],
+  "mood_after": "hafif yorgunluk ve içe dönük absürt sızıntı; sakin ama kırılgan",
+  "visual_prompt": "",
+  "image_path": null,
+  "memory_mutations": [
+    "nyarım sözü çözülmemiş gerilimi saklar",
+    "duygusal gerilimler cümle ritmini parçalamaya devam eder",
+    "hatırlanan ve uydurulan örtüşen ceketin gölgesi kalır"
+  ],
+  "memory_selection": {
+    "mode": "dream",
+    "selected_trace_ids": [
+      "mem_2026-12-09_poem_avoidance_e8b6a3948a2e",
+      "mem_2026-12-04_dream_dream_return_808f665dd2b6",
+      "mem_2026-12-10_daily_life_avoidance_8736b3e022dc"
+    ],
+    "direct_trace_ids": [
+      "mem_2026-12-09_poem_avoidance_e8b6a3948a2e",
+      "mem_2026-12-04_dream_dream_return_808f665dd2b6",
+      "mem_2026-12-10_daily_life_avoidance_8736b3e022dc"
+    ],
+    "indirect_trace_ids": [],
+    "suppressed_trace_ids": [
+      "mem_2026-12-09_poem_avoidance_e8b6a3948a2e",
+      "mem_2026-12-10_daily_life_avoidance_8736b3e022dc"
+    ],
+    "prompt_fragments": [
+      "nyarım sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "duygusal gerilimler cümle ritmini etkiledi",
+      "hatırladıkları ile uydurdukları bugün aynı ceketi giyiyor."
+    ],
+    "memory_prompt_fragments": [
+      "nyarım sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "duygusal gerilimler cümle ritmini etkiledi",
+      "hatırladıkları ile uydurdukları bugün aynı ceketi giyiyor."
+    ]
+  },
+  "generation": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini",
+    "fallback_reason": null,
+    "surface_validation_passed": false,
+    "surface_violations": [
+      {
+        "kind": "repeated_surface",
+        "severity": "severe",
+        "matches": [
+          "şefkat",
+          "değil",
+          "yorgunluk",
+          "ağır",
+          "arasında",
+          "sesi"
+        ]
+      },
+      {
+        "kind": "poem_surface_reuse",
+        "severity": "warning",
+        "matches": [
+          "arasında",
+          "yorgunluk"
+        ]
+      }
+    ],
+    "retry_count": 2,
+    "blocked_surface_terms_count": 101,
+    "title_violation": false,
+    "home_place_leak_score": 0,
+    "repeated_phrase_score": 0,
+    "signature_ignored_from_analysis": true,
+    "surface_validation_status": "accepted_with_warning",
+    "language_validation_passed": true,
+    "language_violations": [
+      {
+        "field": "dream_text",
+        "kind": "english_ratio",
+        "severity": "warning",
+        "matches": [
+          "an"
+        ]
+      }
+    ],
+    "english_ratio": 0.001,
+    "language_retry_count": 0,
+    "publication": {
+      "policy_version": 1,
+      "publishable": true,
+      "status": "accepted_with_warning",
+      "reasons": [],
+      "warnings": [
+        "repeated_surface",
+        "poem_surface_reuse"
+      ]
+    }
+  }
+}
