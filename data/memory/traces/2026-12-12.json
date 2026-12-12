@@ -4,6 +4,88 @@
   "traces": [
     {
       "date": "2026-12-12",
+      "source": "contact_residue",
+      "source_ref": "data/external_intake/codex/json/2026-12-12.json#external_intake_memory:repeated_signal",
+      "kind": "external_pressure",
+      "text": "Ön tarafta görüneni, arkasında işleyen altyapı belirliyor.",
+      "transformed_text": "Ön tarafta görüneni, arkasında işleyen altyapı belirliyor.",
+      "emotional_weight": 0.84,
+      "repression": 0.24,
+      "mutation_rate": 0.64,
+      "linked_traces": [
+        "mem_2026-12-12_daily_life_attention_c37963bd779e",
+        "mem_2026-12-12_daily_life_avoidance_5878724f60c6",
+        "mem_2026-12-12_daily_life_body_4ad52da4f93f"
+      ],
+      "mood_tags": [],
+      "origin": "observed",
+      "last_recalled_at": null,
+      "times_recalled": 0,
+      "last_dream_return_at": null,
+      "times_returned_in_dream": 0,
+      "id": "mem_2026-12-12_contact_residue_external_pressure_248ecbf8b6df",
+      "recallability": 0.882,
+      "decay": 0.008,
+      "status": "active"
+    },
+    {
+      "date": "2026-12-12",
+      "source": "contact_residue",
+      "source_ref": "data/external_intake/codex/json/2026-12-12.json#external_intake_memory:visual_poetic_residue",
+      "kind": "external_pressure",
+      "text": "Aynı gülüş içinde tedirginlik de taşınabiliyor.",
+      "transformed_text": "Aynı gülüş içinde tedirginlik de taşınabiliyor.",
+      "emotional_weight": 0.74,
+      "repression": 0.2,
+      "mutation_rate": 0.7,
+      "linked_traces": [
+        "mem_2026-12-12_daily_life_attention_c37963bd779e",
+        "mem_2026-12-12_daily_life_avoidance_5878724f60c6",
+        "mem_2026-12-12_daily_life_body_4ad52da4f93f"
+      ],
+      "mood_tags": [],
+      "origin": "observed",
+      "last_recalled_at": null,
+      "times_recalled": 0,
+      "last_dream_return_at": null,
+      "times_returned_in_dream": 0,
+      "id": "mem_2026-12-12_contact_residue_external_pressure_4f47dd62a45c",
+      "recallability": 0.849,
+      "decay": 0.008,
+      "status": "active"
+    },
+    {
+      "date": "2026-12-12",
+      "source": "contact_residue",
+      "source_ref": "data/external_intake/codex/json/2026-12-12.json#external_intake_memory:daily_weather",
+      "kind": "external_pressure",
+      "text": "Okumaların ortak yönü, görünür sesin, metnin veya yemeğin arkasındaki mekânı, emeği ve kararı daha yakından izlemekti.",
+      "transformed_text": "Bir metinde ya da görüntüde sonucu açıklamadan önce onu taşıyan üç somut şeyi göster: sesin geçtiği yüzey, cümleyi geciktiren beden hareketi, sofradan önceki iş. Görüntü bir odadaysa, boş mekânın sesi ile birisi içeri girdikten sonra değişen sesi ayrı kaydet. Hafızada bir kaydı tutmanın gerekçesini de kaydın",
+      "emotional_weight": 0.76,
+      "repression": 0.24,
+      "mutation_rate": 0.58,
+      "linked_traces": [
+        "mem_2026-12-12_daily_life_attention_c37963bd779e",
+        "mem_2026-12-12_daily_life_avoidance_5878724f60c6",
+        "mem_2026-12-12_daily_life_body_4ad52da4f93f"
+      ],
+      "mood_tags": [
+        "tenderness",
+        "desire",
+        "melancholy"
+      ],
+      "origin": "observed",
+      "last_recalled_at": null,
+      "times_recalled": 0,
+      "last_dream_return_at": null,
+      "times_returned_in_dream": 0,
+      "id": "mem_2026-12-12_contact_residue_external_pressure_80446849c441",
+      "recallability": 0.85,
+      "decay": 0.008,
+      "status": "active"
+    },
+    {
+      "date": "2026-12-12",
       "source": "daily_life",
       "source_ref": "data/daily_life/2026-12-12.json#attention",
       "kind": "attention",
@@ -20,8 +102,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-12_daily_life_attention_c37963bd779e",
-      "recallability": 0.777,
-      "decay": 0,
+      "recallability": 0.766,
+      "decay": 0.008,
       "status": "active"
     },
     {
@@ -42,8 +124,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-12_daily_life_avoidance_5878724f60c6",
-      "recallability": 0.62,
-      "decay": 0,
+      "recallability": 0.61,
+      "decay": 0.008,
       "status": "suppressed"
     },
     {
@@ -64,8 +146,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-12_daily_life_body_4ad52da4f93f",
-      "recallability": 0.745,
-      "decay": 0,
+      "recallability": 0.734,
+      "decay": 0.008,
       "status": "active"
     },
     {
@@ -95,8 +177,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-12_dream_dream_return_1a7602e2ca67",
-      "recallability": 0.73,
-      "decay": 0,
+      "recallability": 0.72,
+      "decay": 0.008,
       "status": "unstable"
     },
     {
@@ -110,6 +192,9 @@
       "repression": 0.78,
       "mutation_rate": 0.35,
       "linked_traces": [
+        "mem_2026-12-12_contact_residue_external_pressure_248ecbf8b6df",
+        "mem_2026-12-12_contact_residue_external_pressure_4f47dd62a45c",
+        "mem_2026-12-12_contact_residue_external_pressure_80446849c441",
         "mem_2026-12-12_daily_life_attention_c37963bd779e",
         "mem_2026-12-12_daily_life_avoidance_5878724f60c6",
         "mem_2026-12-12_daily_life_body_4ad52da4f93f",
@@ -131,8 +216,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-12_poem_avoidance_9063bbc43fca",
-      "recallability": 0.684,
-      "decay": 0,
+      "recallability": 0.673,
+      "decay": 0.008,
       "status": "suppressed"
     },
     {
@@ -146,6 +231,9 @@
       "repression": 0.15,
       "mutation_rate": 0.35,
       "linked_traces": [
+        "mem_2026-12-12_contact_residue_external_pressure_248ecbf8b6df",
+        "mem_2026-12-12_contact_residue_external_pressure_4f47dd62a45c",
+        "mem_2026-12-12_contact_residue_external_pressure_80446849c441",
         "mem_2026-12-12_daily_life_attention_c37963bd779e",
         "mem_2026-12-12_daily_life_avoidance_5878724f60c6",
         "mem_2026-12-12_daily_life_body_4ad52da4f93f",
@@ -167,8 +255,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-12_poem_episodic_3c4cb8b920ad",
-      "recallability": 0.797,
-      "decay": 0,
+      "recallability": 0.786,
+      "decay": 0.008,
       "status": "active"
     },
     {
@@ -197,8 +285,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-12_source_external_pressure_1f3859b5ae19",
-      "recallability": 0.748,
-      "decay": 0,
+      "recallability": 0.737,
+      "decay": 0.008,
       "status": "active"
     },
     {
@@ -227,8 +315,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-12_source_external_pressure_7a95f2c821ed",
-      "recallability": 0.727,
-      "decay": 0,
+      "recallability": 0.716,
+      "decay": 0.008,
       "status": "active"
     },
     {
@@ -257,8 +345,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-12_source_external_pressure_7f95b372d0d4",
-      "recallability": 0.804,
-      "decay": 0,
+      "recallability": 0.793,
+      "decay": 0.008,
       "status": "unstable"
     },
     {
@@ -287,8 +375,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-12_source_external_pressure_a152b3e57bae",
-      "recallability": 0.717,
-      "decay": 0,
+      "recallability": 0.706,
+      "decay": 0.008,
       "status": "active"
     },
     {
@@ -312,14 +400,17 @@
         "desire"
       ],
       "origin": "observed",
-      "last_recalled_at": null,
-      "times_recalled": 0,
+      "last_recalled_at": "2026-12-12T21:56:30.010Z",
+      "times_recalled": 1,
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-12_source_external_pressure_aea5e20edc3e",
-      "recallability": 0.792,
-      "decay": 0,
-      "status": "active"
+      "recallability": 0.781,
+      "decay": 0.008,
+      "status": "active",
+      "recall_dates": [
+        "2026-12-13"
+      ]
     },
     {
       "date": "2026-12-12",
@@ -343,8 +434,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-12_walk_route_80d983e58112",
-      "recallability": 0.797,
-      "decay": 0,
+      "recallability": 0.786,
+      "decay": 0.008,
       "status": "active"
     }
   ]
