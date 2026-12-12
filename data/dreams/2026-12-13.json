@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-13",
+  "source_date": "2026-12-13",
+  "generated_at": "2026-12-12T22:39:54.287Z",
+  "title": "atama sonrası ceket",
+  "dream_text": "Ceket yine üstümde, ama astarı sürtünüyor, darmadağın duruyor. Sözler zincir kırıyor, yarım bir niyet havada asılı. Şehir suskun, yorgunlukla absürtlük dans ediyor, ritmimi bozuyorlar. Politika gölgesinde, kelimeler vuruyor, ama sonra kültür kıyısına geçiyor, orada hafifçe yumuşuyor. Söyleyemediğim şaka gömülü sarkazmla kırık bir yankı gibi çalıyor, içinde gizli bir sitem var, kaybolmuş. Hatırlama ve uydurma; ikisi aynı ceket içinde birleşiyor, karışıyor. Arşiv amacını unuttu, mesaj yitip gidiyor. Nyarım, yarım söze takılı kalmış, çözülmeden, bir gölge gibi iz sürüyor.",
+  "symbols": [
+    "ceket",
+    "yarım söz (nyarım)",
+    "şehir",
+    "yorgunluk",
+    "absürtlük",
+    "politik baskı",
+    "sarkazm",
+    "arşiv"
+  ],
+  "mood_after": "hafif rahatlama içinde yorgun ama sakin, gömülü bir sitemle",
+  "visual_prompt": "",
+  "image_path": null,
+  "memory_mutations": [
+    "bugünün anıları ile uydurmalar aynı cekette birleşiyor",
+    "arşivin amacı başka bir niyetle şekillendiği hissi",
+    "politik baskının ağır atmosferi kelimelerin ritmine yansıyor"
+  ],
+  "memory_selection": {
+    "mode": "dream",
+    "selected_trace_ids": [
+      "mem_2026-12-12_daily_life_avoidance_5878724f60c6",
+      "mem_2026-12-05_dream_dream_return_a80bba5ef652",
+      "mem_2026-12-12_source_external_pressure_7a95f2c821ed"
+    ],
+    "direct_trace_ids": [
+      "mem_2026-12-12_daily_life_avoidance_5878724f60c6",
+      "mem_2026-12-05_dream_dream_return_a80bba5ef652",
+      "mem_2026-12-12_source_external_pressure_7a95f2c821ed"
+    ],
+    "indirect_trace_ids": [],
+    "suppressed_trace_ids": [
+      "mem_2026-12-12_daily_life_avoidance_5878724f60c6"
+    ],
+    "prompt_fragments": [
+      "hatırladıkları ile uydurdukları bugün aynı ceketi giyiyor.",
+      "arşivin amacı, başka bir niyetle şekillendi",
+      "olayların ağırlaşan politik baskı altında geliştiğini gösterme"
+    ],
+    "memory_prompt_fragments": [
+      "hatırladıkları ile uydurdukları bugün aynı ceketi giyiyor.",
+      "arşivin amacı, başka bir niyetle şekillendi",
+      "olayların ağırlaşan politik baskı altında geliştiğini gösterme"
+    ]
+  },
+  "generation": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini",
+    "fallback_reason": null,
+    "surface_validation_passed": false,
+    "surface_violations": [
+      {
+        "kind": "repeated_surface",
+        "severity": "severe",
+        "matches": [
+          "yorgunluk",
+          "hava",
+          "kalmış",
+          "nyarım"
+        ]
+      },
+      {
+        "kind": "poem_surface_reuse",
+        "severity": "warning",
+        "matches": [
+          "nyarım",
+          "yorgunluk"
+        ]
+      }
+    ],
+    "retry_count": 2,
+    "blocked_surface_terms_count": 62,
+    "title_violation": false,
+    "home_place_leak_score": 0,
+    "repeated_phrase_score": 0,
+    "signature_ignored_from_analysis": true,
+    "surface_validation_status": "accepted_with_warning",
+    "language_validation_passed": true,
+    "language_violations": [],
+    "english_ratio": 0,
+    "language_retry_count": 0,
+    "publication": {
+      "policy_version": 1,
+      "publishable": true,
+      "status": "accepted_with_warning",
+      "reasons": [],
+      "warnings": [
+        "repeated_surface",
+        "poem_surface_reuse"
+      ]
+    }
+  }
+}
