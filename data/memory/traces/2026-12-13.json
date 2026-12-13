@@ -4,6 +4,92 @@
   "traces": [
     {
       "date": "2026-12-13",
+      "source": "contact_residue",
+      "source_ref": "data/external_intake/codex/json/2026-12-13.json#external_intake_memory:daily_weather",
+      "kind": "external_pressure",
+      "text": "Günün okumaları, bir işin ya da anlatının görünür sonucundan çok, onu sürdüren elleri, malzemeyi ve dinleyenleri kayda alma yönünde birleşti.",
+      "transformed_text": "Bir şiirde ya da görüntüde bir nesnenin iki görünüşünü ayrı kaydet: yeni yapıldığında ve başka bir odada yeniden belirdiğinde. Aradaki boşluğu tahminle doldurmak yerine, hangi elin hareketinin bilindiğini ve hangi kısmın kayıp kaldığını açık tut. Ses için de aynı ayrım geçerli: ses kaynağı, değdiği yüzey ve onu",
+      "emotional_weight": 0.76,
+      "repression": 0.24,
+      "mutation_rate": 0.58,
+      "linked_traces": [
+        "mem_2026-12-13_daily_life_attention_142c69f234e6",
+        "mem_2026-12-13_daily_life_avoidance_449371f0314c",
+        "mem_2026-12-13_daily_life_body_d865f5e9f6ee"
+      ],
+      "mood_tags": [
+        "tenderness",
+        "hope",
+        "clarity"
+      ],
+      "origin": "observed",
+      "last_recalled_at": null,
+      "times_recalled": 0,
+      "last_dream_return_at": null,
+      "times_returned_in_dream": 0,
+      "id": "mem_2026-12-13_contact_residue_external_pressure_3ec06a8ddb64",
+      "recallability": 0.85,
+      "decay": 0.008,
+      "status": "active"
+    },
+    {
+      "date": "2026-12-13",
+      "source": "contact_residue",
+      "source_ref": "data/external_intake/codex/json/2026-12-13.json#external_intake_memory:repeated_signal",
+      "kind": "external_pressure",
+      "text": "Aynı ses herkes için aynı şeyi anlatmıyor.",
+      "transformed_text": "Aynı ses herkes için aynı şeyi anlatmıyor.",
+      "emotional_weight": 0.84,
+      "repression": 0.24,
+      "mutation_rate": 0.64,
+      "linked_traces": [
+        "mem_2026-12-13_daily_life_attention_142c69f234e6",
+        "mem_2026-12-13_daily_life_avoidance_449371f0314c",
+        "mem_2026-12-13_daily_life_body_d865f5e9f6ee"
+      ],
+      "mood_tags": [
+        "tenderness",
+        "hope",
+        "clarity"
+      ],
+      "origin": "observed",
+      "last_recalled_at": null,
+      "times_recalled": 0,
+      "last_dream_return_at": null,
+      "times_returned_in_dream": 0,
+      "id": "mem_2026-12-13_contact_residue_external_pressure_47678e7d3aaf",
+      "recallability": 0.882,
+      "decay": 0.008,
+      "status": "active"
+    },
+    {
+      "date": "2026-12-13",
+      "source": "contact_residue",
+      "source_ref": "data/external_intake/codex/json/2026-12-13.json#external_intake_memory:visual_poetic_residue",
+      "kind": "external_pressure",
+      "text": "Aynı cepheyi yeniden kurmak, önceki malzemenin tuttuğu zamanı geri getirmeyebilir.",
+      "transformed_text": "Aynı cepheyi yeniden kurmak, önceki malzemenin tuttuğu zamanı geri getirmeyebilir.",
+      "emotional_weight": 0.74,
+      "repression": 0.2,
+      "mutation_rate": 0.7,
+      "linked_traces": [
+        "mem_2026-12-13_daily_life_attention_142c69f234e6",
+        "mem_2026-12-13_daily_life_avoidance_449371f0314c",
+        "mem_2026-12-13_daily_life_body_d865f5e9f6ee"
+      ],
+      "mood_tags": [],
+      "origin": "observed",
+      "last_recalled_at": null,
+      "times_recalled": 0,
+      "last_dream_return_at": null,
+      "times_returned_in_dream": 0,
+      "id": "mem_2026-12-13_contact_residue_external_pressure_8ee4ab6f96e9",
+      "recallability": 0.849,
+      "decay": 0.008,
+      "status": "active"
+    },
+    {
+      "date": "2026-12-13",
       "source": "daily_life",
       "source_ref": "data/daily_life/2026-12-13.json#attention",
       "kind": "attention",
@@ -20,8 +106,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-13_daily_life_attention_142c69f234e6",
-      "recallability": 0.783,
-      "decay": 0,
+      "recallability": 0.772,
+      "decay": 0.008,
       "status": "active"
     },
     {
@@ -42,8 +128,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-13_daily_life_avoidance_449371f0314c",
-      "recallability": 0.63,
-      "decay": 0,
+      "recallability": 0.62,
+      "decay": 0.008,
       "status": "suppressed"
     },
     {
@@ -64,8 +150,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-13_daily_life_body_d865f5e9f6ee",
-      "recallability": 0.754,
-      "decay": 0,
+      "recallability": 0.744,
+      "decay": 0.008,
       "status": "overexposed"
     },
     {
@@ -95,8 +181,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-13_dream_dream_return_1c54d4080fae",
-      "recallability": 0.734,
-      "decay": 0,
+      "recallability": 0.724,
+      "decay": 0.008,
       "status": "unstable"
     },
     {
@@ -110,6 +196,9 @@
       "repression": 0.78,
       "mutation_rate": 0.35,
       "linked_traces": [
+        "mem_2026-12-13_contact_residue_external_pressure_3ec06a8ddb64",
+        "mem_2026-12-13_contact_residue_external_pressure_47678e7d3aaf",
+        "mem_2026-12-13_contact_residue_external_pressure_8ee4ab6f96e9",
         "mem_2026-12-13_daily_life_attention_142c69f234e6",
         "mem_2026-12-13_daily_life_avoidance_449371f0314c",
         "mem_2026-12-13_daily_life_body_d865f5e9f6ee",
@@ -131,8 +220,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-13_poem_avoidance_1792b7941d17",
-      "recallability": 0.688,
-      "decay": 0,
+      "recallability": 0.677,
+      "decay": 0.008,
       "status": "suppressed"
     },
     {
@@ -146,6 +235,9 @@
       "repression": 0.15,
       "mutation_rate": 0.35,
       "linked_traces": [
+        "mem_2026-12-13_contact_residue_external_pressure_3ec06a8ddb64",
+        "mem_2026-12-13_contact_residue_external_pressure_47678e7d3aaf",
+        "mem_2026-12-13_contact_residue_external_pressure_8ee4ab6f96e9",
         "mem_2026-12-13_daily_life_attention_142c69f234e6",
         "mem_2026-12-13_daily_life_avoidance_449371f0314c",
         "mem_2026-12-13_daily_life_body_d865f5e9f6ee",
@@ -167,8 +259,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-13_poem_episodic_665bc902a408",
-      "recallability": 0.801,
-      "decay": 0,
+      "recallability": 0.79,
+      "decay": 0.008,
       "status": "active"
     },
     {
@@ -197,8 +289,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-13_source_external_pressure_06ee6643ec50",
-      "recallability": 0.792,
-      "decay": 0,
+      "recallability": 0.781,
+      "decay": 0.008,
       "status": "active"
     },
     {
@@ -227,8 +319,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-13_source_external_pressure_22341ea70ac5",
-      "recallability": 0.749,
-      "decay": 0,
+      "recallability": 0.738,
+      "decay": 0.008,
       "status": "active"
     },
     {
@@ -257,8 +349,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-13_source_external_pressure_993442800741",
-      "recallability": 0.717,
-      "decay": 0,
+      "recallability": 0.706,
+      "decay": 0.008,
       "status": "active"
     },
     {
@@ -287,8 +379,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-13_source_external_pressure_c7de3d70507c",
-      "recallability": 0.726,
-      "decay": 0,
+      "recallability": 0.716,
+      "decay": 0.008,
       "status": "active"
     },
     {
@@ -317,8 +409,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-13_source_external_pressure_f3a1cca4c7b6",
-      "recallability": 0.804,
-      "decay": 0,
+      "recallability": 0.793,
+      "decay": 0.008,
       "status": "unstable"
     },
     {
@@ -343,8 +435,8 @@
       "last_dream_return_at": null,
       "times_returned_in_dream": 0,
       "id": "mem_2026-12-13_walk_route_84774102f836",
-      "recallability": 0.801,
-      "decay": 0,
+      "recallability": 0.79,
+      "decay": 0.008,
       "status": "active"
     }
   ]
