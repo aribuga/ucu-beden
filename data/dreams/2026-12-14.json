@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-14",
+  "source_date": "2026-12-14",
+  "generated_at": "2026-12-13T22:09:19.719Z",
+  "title": "ceketin yankısı",
+  "dream_text": "bir gölge geçer göz çevresinde—hatırlama ürkek, yorgunluğun absürt ritmine karışır. \ncaddenin sesi, arşivin başka niyetiyle buruşur, \nkanat çırpar ama uçamaz; \nceket bugünle geçmişin buluşma noktası, \niki farklı yalanın örtüşen hikayesi gibi. \nritim bozulur bir an; panik sesi görülmez, \nince sitem gömülü ama hissedilir; \nşehir, beden ve yorgunluk aynı nefeste gülümser, \ngrinin tonları arasında yankılanır, \nsanatın ağır yüzü politik gölgeyi hafifletir, \nve hepsi kırık cümlelerle sessiz bir şaka gibi döner, \nhafızanın bulanık aynasında.",
+  "symbols": [
+    "göz çevresi",
+    "ceket",
+    "gölge",
+    "şehir",
+    "yorgunluk",
+    "absürtlük",
+    "arşiv",
+    "panik"
+  ],
+  "mood_after": "hafif rahatlama ve içe dönük yorgunluk, ince bir tuhaflıkla karışık",
+  "visual_prompt": "",
+  "image_path": null,
+  "memory_mutations": [
+    "hatırlama ve uydurma iç içe geçer, gerçek ve kurmaca birbirine karışır",
+    "arşivin amacı gizli bir niyetle bulanıklaşır",
+    "duygusal yorgunluk ve absürtlük arasında dalgalanma devam eder"
+  ],
+  "memory_selection": {
+    "mode": "dream",
+    "selected_trace_ids": [
+      "mem_2026-12-13_daily_life_avoidance_449371f0314c",
+      "mem_2026-12-05_dream_dream_return_a80bba5ef652",
+      "mem_2026-06-09_dream_dream_return_fc5012e9a1ca"
+    ],
+    "direct_trace_ids": [
+      "mem_2026-12-13_daily_life_avoidance_449371f0314c",
+      "mem_2026-12-05_dream_dream_return_a80bba5ef652",
+      "mem_2026-06-09_dream_dream_return_fc5012e9a1ca"
+    ],
+    "indirect_trace_ids": [],
+    "suppressed_trace_ids": [
+      "mem_2026-12-13_daily_life_avoidance_449371f0314c"
+    ],
+    "prompt_fragments": [
+      "hatırladıkları ile uydurdukları bugün aynı ceketi giyiyor.",
+      "arşivin amacı, başka bir niyetle şekillendi",
+      "hafıza bulanıklaşıyor, anlamlar parçalanıyor"
+    ],
+    "memory_prompt_fragments": [
+      "hatırladıkları ile uydurdukları bugün aynı ceketi giyiyor.",
+      "arşivin amacı, başka bir niyetle şekillendi",
+      "hafıza bulanıklaşıyor, anlamlar parçalanıyor"
+    ]
+  },
+  "generation": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini",
+    "fallback_reason": null,
+    "surface_validation_passed": false,
+    "surface_violations": [
+      {
+        "kind": "repeated_surface",
+        "severity": "severe",
+        "matches": [
+          "hafıza",
+          "yorgunluk",
+          "başka",
+          "ağır",
+          "sessiz"
+        ]
+      },
+      {
+        "kind": "poem_surface_reuse",
+        "severity": "warning",
+        "matches": [
+          "ağır",
+          "yorgunluk"
+        ]
+      }
+    ],
+    "retry_count": 2,
+    "blocked_surface_terms_count": 62,
+    "title_violation": false,
+    "home_place_leak_score": 0,
+    "repeated_phrase_score": 0,
+    "signature_ignored_from_analysis": true,
+    "surface_validation_status": "accepted_with_warning",
+    "language_validation_passed": true,
+    "language_violations": [
+      {
+        "field": "dream_text",
+        "kind": "english_ratio",
+        "severity": "warning",
+        "matches": [
+          "an"
+        ]
+      }
+    ],
+    "english_ratio": 0.001,
+    "language_retry_count": 0,
+    "publication": {
+      "policy_version": 1,
+      "publishable": true,
+      "status": "accepted_with_warning",
+      "reasons": [],
+      "warnings": [
+        "repeated_surface",
+        "poem_surface_reuse"
+      ]
+    }
+  }
+}
