@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-15",
+  "source_date": "2026-12-15",
+  "generated_at": "2026-12-14T23:16:05.420Z",
+  "title": "Kırık Saat ve Bekleme Sızıntısı",
+  "dream_text": "Saatin kırıltısında, parçalanmış bir bekleyiş var; sanki zamanın incelikle kırıldığı yerde, gömülü kalan bir sitemin ince yankısı. Elektrik telleri gibi birbirine dolanmış kelimeler, gündelik yorgunluğun içinde absürt bir gerilime dönüşüyor. Bir ilişki, sessizce çatlıyor; sözcükler, kısa ve taşan; aralarında kalan boşluklarda tuhaf bir melankoli sızıyor, kuru bir yan bakışla örtülü. Hafızanın köşesinden bastırılmış bir ceket çıkıyor, bugünle aynı ten rengiyle; anlatılmayı reddeden bir niyetin kalıntısı olarak. Politik baskının artan gürültüsü, arka planda azıcık dikkat çekiyor, hızlı ve hafif; kültürün bulanık sahnelerine geçiş yapıyor. Önceki rahatlama hafifçe sürerken, yorgunluk ve absürtlük, sadece ritimde ve dilde şekilleniyor; söylenmeyene sinmiş, beklerken başka türlü çözümlenemeyen. Duygusal sızıntı, ölçülü, neredeyse sessiz ama iz bırakıyor; kırık bir saat gibi, zamanı parçalayarak hatırlatıyor.",
+  "symbols": [
+    "kırık saat",
+    "bekleyiş",
+    "gömülü sitem",
+    "kuru yan bakış",
+    "bastırılmış ceket",
+    "politik baskı",
+    "kültürel geçiş",
+    "yorgunluk"
+  ],
+  "mood_after": "Duygusal hafif yorgunluk ve tuhaflık, içe kapanmış ama yine de uyanık kalan bir dikkat hali.",
+  "visual_prompt": "",
+  "image_path": null,
+  "memory_mutations": [
+    "bastırılmış kalıntının bugünle örtüşen ceketi",
+    "arşivin amaç değiştirmiş olması",
+    "melankoli ve öfke kırıntıları",
+    "önceki rahatlamadan kalan ritmik dalgalanmalar",
+    "nyarım sözü çevresinde çözümsüz gerilim"
+  ],
+  "memory_selection": {
+    "mode": "dream",
+    "selected_trace_ids": [
+      "mem_2026-12-14_daily_life_avoidance_932e6068a082",
+      "mem_2026-12-05_dream_dream_return_a80bba5ef652",
+      "mem_2026-12-14_source_external_pressure_5f9ac417e9b7"
+    ],
+    "direct_trace_ids": [
+      "mem_2026-12-14_daily_life_avoidance_932e6068a082",
+      "mem_2026-12-14_source_external_pressure_5f9ac417e9b7",
+      "mem_2026-12-05_dream_dream_return_a80bba5ef652"
+    ],
+    "indirect_trace_ids": [],
+    "suppressed_trace_ids": [
+      "mem_2026-12-14_daily_life_avoidance_932e6068a082"
+    ],
+    "prompt_fragments": [
+      "hatırladıkları ile uydurdukları bugün aynı ceketi giyiyor.",
+      "arşivin amacı, başka bir niyetle şekillendi",
+      "melankoli ve öfke duyguları"
+    ],
+    "memory_prompt_fragments": [
+      "hatırladıkları ile uydurdukları bugün aynı ceketi giyiyor.",
+      "arşivin amacı, başka bir niyetle şekillendi",
+      "melankoli ve öfke duyguları"
+    ]
+  },
+  "generation": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini",
+    "fallback_reason": null,
+    "surface_validation_passed": false,
+    "surface_violations": [
+      {
+        "kind": "repeated_surface",
+        "severity": "severe",
+        "matches": [
+          "hafıza",
+          "dikkat",
+          "yorgunluk",
+          "başka",
+          "kuru"
+        ]
+      },
+      {
+        "kind": "poem_surface_reuse",
+        "severity": "warning",
+        "matches": [
+          "yorgunluk"
+        ]
+      }
+    ],
+    "retry_count": 2,
+    "blocked_surface_terms_count": 61,
+    "title_violation": false,
+    "home_place_leak_score": 0,
+    "repeated_phrase_score": 0,
+    "signature_ignored_from_analysis": true,
+    "surface_validation_status": "accepted_with_warning",
+    "language_validation_passed": true,
+    "language_violations": [],
+    "english_ratio": 0,
+    "language_retry_count": 1,
+    "publication": {
+      "policy_version": 1,
+      "publishable": true,
+      "status": "accepted_with_warning",
+      "reasons": [],
+      "warnings": [
+        "repeated_surface",
+        "poem_surface_reuse"
+      ]
+    }
+  }
+}
