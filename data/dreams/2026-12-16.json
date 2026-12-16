@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-16",
+  "source_date": "2026-12-16",
+  "generated_at": "2026-12-16T02:36:00.275Z",
+  "title": "politik sonrası aynada",
+  "dream_text": "Saat tiktak’ları ritmi bozuyor; kahkahalar sarkastik, ince, ama bir o kadar da kırık. Yarım kalmış cümleler odanın köşesinde bekliyor, iç ses nefes nefese ama sanki gizli bir yan bakış saklıyor. Şehir yorgun, beden titrek; gündelik absürt bir gerilim, kahvesini dökmek üzere olan el kadar belirgin ama anlatılamaz. Beklemek, beklemek; sözcükler çatlak bir aynada yankılanıyor, ama o yansıma hiç tamamlanmıyor. Bir yerde, unutulmuş bir ince sitem usulca sızıveriyor, keskin ama ölçülü, gülümseten ama ürkütücü. Ritim bozuluyor, ama kalıyor; gerilim hafif, sanki şehrin yorgunluğundan bir parça daha. İçeride, hafifçe hareket eden absürt düşünceler ve melankoliden bir nefes var; her şey aynı ceketin içinde, anılarla uydurmalar dans ediyor. Politik ağırlık yavaşça sahneden çekiliyor; yerine kültürün ince esintisi dokunuyor. Ve hiçbir kelime tam anlamıyla söylemiyor, çünkü söylenmeyenle kurulmuş bir dünya bu, kırık ve dolaylı.",
+  "symbols": [
+    "çatlak saat",
+    "iç çamaşırı",
+    "yarım cümle",
+    "kırık kahkaha",
+    "şehrin yorgunluğu",
+    "ince sitem",
+    "absürt düşünce",
+    "melankoli"
+  ],
+  "mood_after": "Hafifçe yorgun, kırılgan ama meraklı; absürt bir gerilimle örülü sakinlik.",
+  "visual_prompt": "",
+  "image_path": null,
+  "memory_mutations": [
+    "yarım kalmış sözcüklerin izinde dolaşmak",
+    "beklerken oluşan iç sıkışıklığı hafifçe hissetmek",
+    "geçmişle gerçek arasındaki ince çizgide durmak",
+    "şehir yorgunluğunu bedenle bağdaştırmak"
+  ],
+  "memory_selection": {
+    "mode": "dream",
+    "selected_trace_ids": [
+      "mem_2026-12-15_poem_avoidance_f9e2b2a3c902",
+      "mem_2026-12-05_dream_dream_return_a80bba5ef652",
+      "mem_2026-12-15_daily_life_avoidance_c466baeaccbd"
+    ],
+    "direct_trace_ids": [
+      "mem_2026-12-15_poem_avoidance_f9e2b2a3c902",
+      "mem_2026-12-15_daily_life_avoidance_c466baeaccbd",
+      "mem_2026-12-05_dream_dream_return_a80bba5ef652"
+    ],
+    "indirect_trace_ids": [],
+    "suppressed_trace_ids": [
+      "mem_2026-12-15_poem_avoidance_f9e2b2a3c902",
+      "mem_2026-12-15_daily_life_avoidance_c466baeaccbd"
+    ],
+    "prompt_fragments": [
+      "beklerken sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "arşivin amacı, başka bir niyetle şekillendi",
+      "hatırladıkları ile uydurdukları bugün aynı ceketi giyiyor."
+    ],
+    "memory_prompt_fragments": [
+      "beklerken sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "arşivin amacı, başka bir niyetle şekillendi",
+      "hatırladıkları ile uydurdukları bugün aynı ceketi giyiyor."
+    ]
+  },
+  "generation": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini",
+    "fallback_reason": null,
+    "surface_validation_passed": true,
+    "surface_violations": [
+      {
+        "kind": "repeated_surface",
+        "severity": "warning",
+        "matches": [
+          "yorgunluk",
+          "kalmış"
+        ]
+      },
+      {
+        "kind": "poem_surface_reuse",
+        "severity": "warning",
+        "matches": [
+          "yorgunluk"
+        ]
+      }
+    ],
+    "retry_count": 2,
+    "blocked_surface_terms_count": 61,
+    "title_violation": false,
+    "home_place_leak_score": 0,
+    "repeated_phrase_score": 0,
+    "signature_ignored_from_analysis": true,
+    "surface_validation_status": "accepted_with_warning",
+    "language_validation_passed": true,
+    "language_violations": [],
+    "english_ratio": 0,
+    "language_retry_count": 0,
+    "publication": {
+      "policy_version": 1,
+      "publishable": true,
+      "status": "accepted_with_warning",
+      "reasons": [],
+      "warnings": [
+        "repeated_surface",
+        "poem_surface_reuse"
+      ]
+    }
+  }
+}

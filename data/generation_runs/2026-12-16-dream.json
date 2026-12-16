@@ -2,19 +2,16 @@
   "version": 1,
   "date": "2026-12-16",
   "kind": "dream",
-  "stage": "provisional",
-  "attempt": 1,
-  "updated_at": "2026-12-16T01:29:47.037Z",
-  "record_hash": "3e72a5aa2067dcfb1bd933adee1509c2b5c11a8d64ba2a1008c48e5c87ea39a6",
+  "stage": "complete",
+  "attempt": 2,
+  "updated_at": "2026-12-16T02:36:00.275Z",
+  "record_hash": "6d9f312878fd9b257360df41baad8ced809b15ce400c6a759d84973649ce119f",
   "publication": {
     "policy_version": 1,
-    "publishable": false,
-    "status": "provisional",
-    "reasons": [
-      "raw_source_unsafe"
-    ],
+    "publishable": true,
+    "status": "accepted_with_warning",
+    "reasons": [],
     "warnings": [
-      "canonical_walk_place_surface",
       "repeated_surface",
       "poem_surface_reuse"
     ]
@@ -23,26 +20,27 @@
     "record": {
       "date": "2026-12-16",
       "source_date": "2026-12-16",
-      "generated_at": "2026-12-16T01:29:47.037Z",
-      "title": "anlaşma sonrası ağırlığından",
-      "dream_text": "Yorgunluğun yükseldiği akşamüstü, bir sözcük yarım kaldı; kenarında duruyor, biz ona dokunamıyoruz. Gündelik gürültülerin arasında, bir gölge gibi, iç ötede duruyor. Sıkışmış cümlelerin içinde, ince bir sitem gizli; hafifçe kırılmış bir ritimle çağrılıyor, ama tam söze dönüşmüyor. İç ses, kuru bir bakışla izliyor, görünmeyen bir dudak kıvırıyor, ardından sessizlik. Melankolinin ince nefesi, hafifçe kıpırdanan absürtlüğün arkasında saklı. Bastırılmış kalıntılar—bekleyişle çakışmış sözcükler—dolaşıyor zihnin köşelerinde, geçmişin gölgesine dokunuyor. Politik bir hissin ağırlığından sıyrılıp, kültürün ve sanatın hafifçe yumuşattığı zikzaklı sokaklarda yürüyüş; ama adımlar hep yarım, hep eksik. Her nesne çarpışması, her ani kırılma, akşamın içinde kaybolan bir ilişkinin yankısı gibi; çözülmemiş, çözümlenememiş ve gizli. Bu ritim, biraz panikle, biraz sitemle, ama asla tam anlamla insana bir şey düşündürmeden, sadece kalmış bir niyet gibi tokatlıyor hafızayı.",
+      "generated_at": "2026-12-16T02:36:00.275Z",
+      "title": "politik sonrası aynada",
+      "dream_text": "Saat tiktak’ları ritmi bozuyor; kahkahalar sarkastik, ince, ama bir o kadar da kırık. Yarım kalmış cümleler odanın köşesinde bekliyor, iç ses nefes nefese ama sanki gizli bir yan bakış saklıyor. Şehir yorgun, beden titrek; gündelik absürt bir gerilim, kahvesini dökmek üzere olan el kadar belirgin ama anlatılamaz. Beklemek, beklemek; sözcükler çatlak bir aynada yankılanıyor, ama o yansıma hiç tamamlanmıyor. Bir yerde, unutulmuş bir ince sitem usulca sızıveriyor, keskin ama ölçülü, gülümseten ama ürkütücü. Ritim bozuluyor, ama kalıyor; gerilim hafif, sanki şehrin yorgunluğundan bir parça daha. İçeride, hafifçe hareket eden absürt düşünceler ve melankoliden bir nefes var; her şey aynı ceketin içinde, anılarla uydurmalar dans ediyor. Politik ağırlık yavaşça sahneden çekiliyor; yerine kültürün ince esintisi dokunuyor. Ve hiçbir kelime tam anlamıyla söylemiyor, çünkü söylenmeyenle kurulmuş bir dünya bu, kırık ve dolaylı.",
       "symbols": [
-        "yarım söz",
-        "akşam",
-        "yorgunluk",
-        "absürt düşünceler",
-        "melankoli",
-        "iç ses",
-        "sitem",
-        "bekleyiş"
+        "çatlak saat",
+        "iç çamaşırı",
+        "yarım cümle",
+        "kırık kahkaha",
+        "şehrin yorgunluğu",
+        "ince sitem",
+        "absürt düşünce",
+        "melankoli"
       ],
-      "mood_after": "hafif yorgunluk ve tuhaflıkla karışık bekleyiş, içe dönük ve sakin",
+      "mood_after": "Hafifçe yorgun, kırılgan ama meraklı; absürt bir gerilimle örülü sakinlik.",
       "visual_prompt": "",
       "image_path": null,
       "memory_mutations": [
-        "beklerken sözcüğün çözümsüz gerilimi devam ediyor",
-        "arşivin asıl amacının farklı niyetlerle şekillenmesi",
-        "hatırlananla uydurulan arasındaki sınırın bulanıklaşması"
+        "yarım kalmış sözcüklerin izinde dolaşmak",
+        "beklerken oluşan iç sıkışıklığı hafifçe hissetmek",
+        "geçmişle gerçek arasındaki ince çizgide durmak",
+        "şehir yorgunluğunu bedenle bağdaştırmak"
       ],
       "memory_selection": {
         "mode": "dream",
@@ -76,29 +74,14 @@
         "provider": "openai",
         "model": "gpt-4.1-mini",
         "fallback_reason": null,
-        "surface_validation_passed": false,
+        "surface_validation_passed": true,
         "surface_violations": [
           {
-            "kind": "canonical_walk_place_surface",
-            "severity": "severe",
-            "matches": [
-              "yürüyüş",
-              "kenarı",
-              "hissi"
-            ]
-          },
-          {
             "kind": "repeated_surface",
-            "severity": "severe",
+            "severity": "warning",
             "matches": [
-              "biraz",
-              "hafıza",
               "yorgunluk",
-              "eksik",
-              "kaldı",
-              "kalmış",
-              "yürüyüş",
-              "kuru"
+              "kalmış"
             ]
           },
           {
@@ -107,35 +90,25 @@
             "matches": [
               "yorgunluk"
             ]
-          },
-          {
-            "kind": "raw_source_unsafe",
-            "severity": "severe",
-            "matches": [
-              "proper_or_source_name"
-            ]
           }
         ],
         "retry_count": 2,
         "blocked_surface_terms_count": 61,
         "title_violation": false,
-        "home_place_leak_score": 36,
+        "home_place_leak_score": 0,
         "repeated_phrase_score": 0,
         "signature_ignored_from_analysis": true,
-        "surface_validation_status": "rejected_for_retry",
+        "surface_validation_status": "accepted_with_warning",
         "language_validation_passed": true,
         "language_violations": [],
         "english_ratio": 0,
         "language_retry_count": 0,
         "publication": {
           "policy_version": 1,
-          "publishable": false,
-          "status": "provisional",
-          "reasons": [
-            "raw_source_unsafe"
-          ],
+          "publishable": true,
+          "status": "accepted_with_warning",
+          "reasons": [],
           "warnings": [
-            "canonical_walk_place_surface",
             "repeated_surface",
             "poem_surface_reuse"
           ]
