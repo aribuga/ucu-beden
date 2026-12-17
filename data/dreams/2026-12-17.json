@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-17",
+  "source_date": "2026-12-17",
+  "generated_at": "2026-12-17T11:35:29.377Z",
+  "title": "Beklediğimde Çatlak Zaman",
+  "dream_text": "Bir şehir; yorgunluğun kıyısında, bekledim. Sözcükler patlak çatlaktan sızıyor, her nefes bir ara durak—ritim bozulmuş, panik gömülü. Kalabalık arasından sızan ince sitem, şefkatle çatışıyor, gözlerin ardında saklı bir yan bakış. Beklerken, ceketin cebinde eski bir yorgunluk, şehrin sesi sessiz, ama hâlâ çatlıyor. Politik bir söz gibi, ardışık karmaşık ve aniden kırılıyor cümleler, sağlık haberlerine kayıyor zihin. Herkesin dediği aynı değil; beklenti bir gölge, gerilim çözülmemiş, hâlâ çıtlıyor yorgunluğun göbeğinde.",
+  "symbols": [
+    "beklemek",
+    "şehir",
+    "yorgunluk",
+    "cekets",
+    "yan bakış",
+    "şefkat",
+    "gerilim",
+    "politik süreç"
+  ],
+  "mood_after": "hafif rahatlama ile yorgunluk ve tuhaflık arasında gidip gelen duygu",
+  "visual_prompt": "",
+  "image_path": null,
+  "memory_mutations": [
+    "beklerken sözü çatlak bir gerilim olarak kalıyor",
+    "hatırladıkları ile uydurdukları aynı ceketi paylaşıyor",
+    "aynı ses herkes için farklı anlamlar taşıyor"
+  ],
+  "memory_selection": {
+    "mode": "dream",
+    "selected_trace_ids": [
+      "mem_2026-12-15_poem_avoidance_f9e2b2a3c902",
+      "mem_2026-12-13_contact_residue_external_pressure_47678e7d3aaf",
+      "mem_2026-12-16_daily_life_avoidance_2c20d9ab0f2a"
+    ],
+    "direct_trace_ids": [
+      "mem_2026-12-15_poem_avoidance_f9e2b2a3c902",
+      "mem_2026-12-16_daily_life_avoidance_2c20d9ab0f2a",
+      "mem_2026-12-13_contact_residue_external_pressure_47678e7d3aaf"
+    ],
+    "indirect_trace_ids": [],
+    "suppressed_trace_ids": [
+      "mem_2026-12-15_poem_avoidance_f9e2b2a3c902",
+      "mem_2026-12-16_daily_life_avoidance_2c20d9ab0f2a"
+    ],
+    "prompt_fragments": [
+      "beklerken sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "Aynı ses herkes için aynı şeyi anlatmıyor.",
+      "hatırladıkları ile uydurdukları bugün aynı ceketi giyiyor."
+    ],
+    "memory_prompt_fragments": [
+      "beklerken sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "Aynı ses herkes için aynı şeyi anlatmıyor.",
+      "hatırladıkları ile uydurdukları bugün aynı ceketi giyiyor."
+    ]
+  },
+  "generation": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini",
+    "fallback_reason": null,
+    "surface_validation_passed": false,
+    "surface_violations": [
+      {
+        "kind": "repeated_surface",
+        "severity": "severe",
+        "matches": [
+          "yorgunluk",
+          "değil",
+          "şefkat",
+          "şehir",
+          "arasında",
+          "sesi",
+          "politik",
+          "gözler",
+          "nefes"
+        ]
+      },
+      {
+        "kind": "poem_surface_reuse",
+        "severity": "warning",
+        "matches": [
+          "politik",
+          "şehir"
+        ]
+      }
+    ],
+    "retry_count": 2,
+    "blocked_surface_terms_count": 92,
+    "title_violation": false,
+    "home_place_leak_score": 0,
+    "repeated_phrase_score": 0,
+    "signature_ignored_from_analysis": true,
+    "surface_validation_status": "accepted_with_warning",
+    "language_validation_passed": true,
+    "language_violations": [],
+    "english_ratio": 0,
+    "language_retry_count": 0,
+    "publication": {
+      "policy_version": 1,
+      "publishable": true,
+      "status": "accepted_with_warning",
+      "reasons": [],
+      "warnings": [
+        "repeated_surface",
+        "poem_surface_reuse"
+      ]
+    }
+  }
+}

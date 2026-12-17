@@ -1,33 +1,19 @@
 {
   "name": "UCU BEDEN",
-  "generated_days": 195,
-  "age_months": 195,
-  "last_generated_date": "2026-12-16",
+  "generated_days": 196,
+  "age_months": 196,
+  "last_generated_date": "2026-12-17",
   "last_mood": {
-    "melancholy": 49,
-    "anger": 40,
-    "tenderness": 48,
-    "fatigue": 69,
-    "absurdity": 53,
-    "clarity": 49,
-    "desire": 46,
-    "hope": 48
+    "melancholy": 48,
+    "anger": 36,
+    "tenderness": 55,
+    "fatigue": 63,
+    "absurdity": 55,
+    "clarity": 44,
+    "desire": 47,
+    "hope": 50
   },
   "mood_history": [
-    {
-      "date": "2026-11-16",
-      "mood": {
-        "melancholy": 47,
-        "anger": 37,
-        "tenderness": 55,
-        "fatigue": 53,
-        "absurdity": 53,
-        "clarity": 44,
-        "desire": 48,
-        "hope": 34
-      },
-      "sentence": "Bugünkü hali: İçten bir yorgunlukla süzülen şefkat, dalgın bir dikkat ve hafızanın hafifçe dalgalandığı bir gün."
-    },
     {
       "date": "2026-11-17",
       "mood": {
@@ -433,6 +419,20 @@
         "hope": 48
       },
       "sentence": "Bugünkü hali: İçeride bir yorgunluk dalgası, absürt düşüncelerin hafifçe kıpırdanması ve melankolinin ince bir nefesi var."
+    },
+    {
+      "date": "2026-12-17",
+      "mood": {
+        "melancholy": 48,
+        "anger": 36,
+        "tenderness": 55,
+        "fatigue": 63,
+        "absurdity": 55,
+        "clarity": 44,
+        "desire": 47,
+        "hope": 50
+      },
+      "sentence": "Bugünkü hali: Yorgunluk ve tuhaflık arasında süzülen, hafifçe dağılmış ama içinde sarsılgan bir direnç taşıyan ruh hali."
     }
   ],
   "dominant_words": [
@@ -447,8 +447,8 @@
     "arasında",
     "bugün",
     "hafıza",
-    "sadece",
     "ne",
+    "sadece",
     "yorgun",
     "belki",
     "dikkat",
@@ -501,7 +501,7 @@
     "yerde",
     "altında"
   ],
-  "memory_density": 61,
+  "memory_density": 63,
   "home_memory": {
     "frequent_locations": [
       "salondaki gri koltuk",
@@ -522,12 +522,12 @@
     "recent_body_states": [
       "dili kuru, gövdesi nemli ve ağır",
       "dili kuru, gövdesi nemli ve ağır",
-      "dili kuru, gövdesi nemli ve ağır",
       "bacakları uykudan yeni çıkmış gibi sıcak",
       "dili kuru, gövdesi nemli ve ağır",
       "dili kuru, gövdesi nemli ve ağır",
       "dili kuru, gövdesi nemli ve ağır",
-      "dili kuru, gövdesi nemli ve ağır"
+      "dili kuru, gövdesi nemli ve ağır",
+      "bacakları uykudan yeni çıkmış gibi sıcak"
     ]
   },
   "walk_memory": {
@@ -652,9 +652,9 @@
   },
   "memory_layers": {
     "short_term": [
-      "2026-12-14: gözüm çevresinde bir ilişki hatırlanıyor. | nyarım sözü çözümlenmemiş bir gerilim olarak kalıyor.",
       "2026-12-15: kırık saat çevresinde bir ilişki hatırlanıyor. | beklerken sözü çözümlenmemiş bir gerilim olarak kalıyor.",
-      "2026-12-16: akşamün çevresinde bir ilişki hatırlanıyor. | yarım sözü çözümlenmemiş bir gerilim olarak kalıyor."
+      "2026-12-16: akşamün çevresinde bir ilişki hatırlanıyor. | yarım sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "2026-12-17: gün çevresinde bir ilişki hatırlanıyor. | bekledim sözü çözümlenmemiş bir gerilim olarak kalıyor."
     ],
     "mid_term": [
       "Tekrar eden imgeler: sessiz, ağır, yorgun, kelimeler, tarih, biriken, kırılgan, şehir",
@@ -665,10 +665,9 @@
       "UCU BEDEN'in 16. üretim yılı, 181–192. üretim aylarını kapsıyor. 11 uygun şiirde dize başına ortalama 10.702 sözcük var. Öne çıkan sözcükler: yarım, kalmış, nyarım, zaman, içinde, ne."
     ],
     "dim_suppressed": [
-      "yarım kalmış sözcüklerin izinde dolaşmak",
-      "beklerken oluşan iç sıkışıklığı hafifçe hissetmek",
-      "geçmişle gerçek arasındaki ince çizgide durmak",
-      "şehir yorgunluğunu bedenle bağdaştırmak",
+      "beklerken sözü çatlak bir gerilim olarak kalıyor",
+      "hatırladıkları ile uydurdukları aynı ceketi paylaşıyor",
+      "aynı ses herkes için farklı anlamlar taşıyor",
       "absürt ile şefkat arasındaki ince bağımlılık",
       "absürt ve şefkat dolu duygusal bağların harmanı",
       "absürtlük ile yorgunluk arasındaki duygusal ilişki belirginleşiyor",
@@ -684,59 +683,52 @@
     ]
   },
   "memory_pressure_analysis": {
-    "value": 0.612,
+    "value": 0.633,
     "contributing_trace_ids": [
+      "mem_2026-12-17_poem_avoidance_b08b9a28d342",
       "mem_2026-12-16_poem_avoidance_47c70cfb1cec",
-      "mem_2026-12-16_daily_life_avoidance_2c20d9ab0f2a",
+      "mem_2026-12-17_daily_life_avoidance_d89821ce3b48",
+      "mem_2026-12-17_contact_residue_external_pressure_1906b771bbe6",
       "mem_2026-12-15_poem_avoidance_f9e2b2a3c902",
+      "mem_2026-12-17_contact_residue_external_pressure_7b8d07853321",
+      "mem_2026-12-16_contact_residue_external_pressure_5a11c9414568",
       "mem_2026-12-14_poem_avoidance_153cb0aef938",
-      "mem_2026-12-15_contact_residue_external_pressure_dde891fa1ac1",
-      "mem_2026-12-15_contact_residue_external_pressure_535a236d8225",
-      "mem_2026-12-14_contact_residue_external_pressure_2986d3430afb",
-      "mem_2026-12-16_dream_dream_return_0c79810c52ec",
-      "mem_2026-12-16_poem_episodic_fd38b6593e69",
-      "mem_2026-12-16_walk_route_a7285dc724a8",
-      "mem_2026-12-16_daily_life_attention_0bdc161d4ffb",
-      "mem_2026-12-15_dream_dream_return_304e4446eb77"
+      "mem_2026-12-17_dream_dream_return_e34305c15280",
+      "mem_2026-12-17_walk_route_04f4449411e7",
+      "mem_2026-12-17_daily_life_attention_bcce8d2ab406",
+      "mem_2026-12-16_dream_dream_return_0c79810c52ec"
     ],
     "recent_count": 12,
-    "unresolved_count": 4,
-    "as_of": "2026-12-16"
+    "unresolved_count": 5,
+    "as_of": "2026-12-17"
   },
   "character_evolution": {
     "version": 1,
-    "as_of": "2026-12-16",
+    "as_of": "2026-12-17",
     "phase": "after",
-    "completed_days": 195,
-    "evidence_poem_count": 160,
+    "completed_days": 196,
+    "evidence_poem_count": 161,
     "previous_mood": {
-      "melancholy": 49,
-      "anger": 40,
-      "tenderness": 48,
-      "fatigue": 69,
-      "absurdity": 53,
-      "clarity": 49,
-      "desire": 46,
-      "hope": 48
+      "melancholy": 48,
+      "anger": 36,
+      "tenderness": 55,
+      "fatigue": 63,
+      "absurdity": 55,
+      "clarity": 44,
+      "desire": 47,
+      "hope": 50
     },
     "emotional_background": {
-      "melancholy": 48.489,
-      "anger": 32.378,
-      "tenderness": 48.045,
-      "fatigue": 62.123,
-      "absurdity": 50.955,
-      "clarity": 45.519,
-      "desire": 43.298,
-      "hope": 45.272
+      "melancholy": 48,
+      "anger": 32.644,
+      "tenderness": 49.205,
+      "fatigue": 61.931,
+      "absurdity": 51.326,
+      "clarity": 44.532,
+      "desire": 43.351,
+      "hope": 45.57
     },
     "background_evidence": [
-      {
-        "source_kind": "poem",
-        "source_date": "2026-12-09",
-        "source_ref": "data/generated_poems/2026-12-09.json",
-        "source_hash": "e9158c345ffd7297c1e7044b84754958fe2127f006a54ccbec9403956554beb8",
-        "field": "mood"
-      },
       {
         "source_kind": "poem",
         "source_date": "2026-12-10",
@@ -785,29 +777,37 @@
         "source_ref": "data/generated_poems/2026-12-16.json",
         "source_hash": "0c6fb46307ceb5f41664a9689abb4190b48c161f7cd61a88951df770a2e2f3b0",
         "field": "mood"
+      },
+      {
+        "source_kind": "poem",
+        "source_date": "2026-12-17",
+        "source_ref": "data/generated_poems/2026-12-17.json",
+        "source_hash": "d53eaa51b31ec594d0d4a3995302c8ae64d69daea9c388d3bfe05a2b31464364",
+        "field": "mood"
       }
     ],
     "dream_aftereffect": {
       "interpretation": true,
-      "source_ref": "data/dreams/2026-12-15.json",
-      "source_date": "2026-12-15",
+      "source_ref": "data/dreams/2026-12-16.json",
+      "source_date": "2026-12-16",
       "age_days": 1,
       "decay": 1,
-      "label": "kalan yorgunluk",
+      "label": "kısmi rahatlama",
       "delta": {
-        "fatigue": 2,
-        "desire": -1
+        "melancholy": -2,
+        "clarity": 2,
+        "hope": 1
       },
       "evidence": [
         {
           "source_kind": "dream",
-          "source_date": "2026-12-15",
-          "source_ref": "data/dreams/2026-12-15.json",
-          "source_hash": "be8054a48dc5e65e42a9a0856877a9755fba2e7fe715150348d3410ab4c2fa61",
+          "source_date": "2026-12-16",
+          "source_ref": "data/dreams/2026-12-16.json",
+          "source_hash": "bb4c735428721786975c0f07be16d33b17e8b0e852b3f2599adce2e52c9f11f6",
           "field": "mood_after",
-          "start": 15,
-          "end": 24,
-          "quote": "yorgunluk"
+          "start": 65,
+          "end": 73,
+          "quote": "sakinlik"
         }
       ]
     },
@@ -925,6 +925,30 @@
           }
         ],
         "resolution": null
+      },
+      {
+        "id": "intention-58f5c76dc27977ec",
+        "interpretation": true,
+        "summary": "bekledim sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+        "anchors": [
+          "beklet"
+        ],
+        "opened_on": "2026-12-17",
+        "last_seen_on": "2026-12-17",
+        "status": "open",
+        "evidence": [
+          {
+            "source_kind": "poem",
+            "source_date": "2026-12-17",
+            "source_ref": "data/generated_poems/2026-12-17.json",
+            "source_hash": "d53eaa51b31ec594d0d4a3995302c8ae64d69daea9c388d3bfe05a2b31464364",
+            "field": "poem_text",
+            "start": 10,
+            "end": 18,
+            "quote": "bekledim"
+          }
+        ],
+        "resolution": null
       }
     ],
     "open_intentions": [
@@ -1008,6 +1032,30 @@
             "start": 62,
             "end": 68,
             "quote": "nyarım"
+          }
+        ],
+        "resolution": null
+      },
+      {
+        "id": "intention-58f5c76dc27977ec",
+        "interpretation": true,
+        "summary": "bekledim sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+        "anchors": [
+          "beklet"
+        ],
+        "opened_on": "2026-12-17",
+        "last_seen_on": "2026-12-17",
+        "status": "open",
+        "evidence": [
+          {
+            "source_kind": "poem",
+            "source_date": "2026-12-17",
+            "source_ref": "data/generated_poems/2026-12-17.json",
+            "source_hash": "d53eaa51b31ec594d0d4a3995302c8ae64d69daea9c388d3bfe05a2b31464364",
+            "field": "poem_text",
+            "start": 10,
+            "end": 18,
+            "quote": "bekledim"
           }
         ],
         "resolution": null
@@ -2848,6 +2896,6 @@
         "note": "Ölçülen örüntüler küçük yazma denemelerine çevrildi; estetik başarı veya yaşa bağlı evre varsayılmadı."
       }
     ],
-    "signature": "733a899e4ec0dcfbb6f5a5ba1150b5a8a0684ad3f844b5fb864b9092c9d2ad88"
+    "signature": "79c434c493521e7938f034ef347309e1e1b66107368ff2986a642e2f1ceb62d6"
   }
 }
