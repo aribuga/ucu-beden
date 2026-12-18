@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-18",
+  "source_date": "2026-12-18",
+  "generated_at": "2026-12-18T11:08:13.578Z",
+  "title": "Çatlak Ritmle Beklemek",
+  "dream_text": "Bir yerde bekledim, sözcükler çatladı; kırık bir yankı gibi odada asılı kaldı. Yorgunlukla karışık bir şefkat, sanki sessiz bir dilde dile geldi; ritim bazen tökezledi, küçük bir panik gizli kaldı. Beklerken sözü, çözümlenmemiş bir gerilim olarak sürünüyor, görünmez ama var, tuhaf bir sarkazmla arasına sızan. Gündelik politik baskının gölgesinde, belgelerin kıvrımlarında dolanırken; kültürel etkinliklerin ışığı hafifçe titriyor. Aynı ses, farklı anlamlar taşıyor herkes için, karışık ve kırık; ama hiçbiri tam olarak söylenmedi, hepsi gömülü kaldı. Her cümlede aniden çarpan nesne, küçük çakışmalar, ritmin oyunu; bu absürt gerilimde beden ve şehir, yorgunluk ve şefkat birbirine karışıyor. İnce bir sitemle yan bakış, ama gömülmüş, duyulmayan; duygusal sızıntı ölçülü, panikle bozulmuş ritmi gizli kapaklı. Beklemek hâlâ sürüyor, çözümsüz, çatlak bir zaman içinde; sessiz bir şiirin içinde, yeniden yazılıyor ama tam olarak tamamlanmıyor.",
+  "symbols": [
+    "çatlak sözcükler",
+    "kırık ritim",
+    "şefkat ve yorgunluk",
+    "panikle bozulmuş zaman",
+    "gizli sitem",
+    "aynı sesin farklı anlamları",
+    "gündelik politik baskı",
+    "kültürel ışıklar"
+  ],
+  "mood_after": "hafif yorgun ve tuhaf; içte kalan kırılganlıkla karışık şefkatli bir huzursuzluk",
+  "visual_prompt": "",
+  "image_path": null,
+  "memory_mutations": [
+    "beklemek sözcüğünün çözümlenmemiş gerilim olarak kalması",
+    "ritmi bozan hafif panik hissi gömülü kalması",
+    "aynı sesin farklı anlamlarda algılanması",
+    "gündelik politik baskının ve kültürel etkinliklerin ritme hafifçe sızması",
+    "dize yapısının kırık ve sıkıştırılmış biçimde devam etmesi"
+  ],
+  "memory_selection": {
+    "mode": "dream",
+    "selected_trace_ids": [
+      "mem_2026-12-17_poem_avoidance_b08b9a28d342",
+      "mem_2026-12-17_dream_dream_return_e34305c15280",
+      "mem_2026-12-13_contact_residue_external_pressure_47678e7d3aaf"
+    ],
+    "direct_trace_ids": [
+      "mem_2026-12-17_poem_avoidance_b08b9a28d342",
+      "mem_2026-12-17_dream_dream_return_e34305c15280",
+      "mem_2026-12-13_contact_residue_external_pressure_47678e7d3aaf"
+    ],
+    "indirect_trace_ids": [],
+    "suppressed_trace_ids": [
+      "mem_2026-12-17_poem_avoidance_b08b9a28d342"
+    ],
+    "prompt_fragments": [
+      "bekledim sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "beklerken sözü çatlak bir gerilim olarak kalıyor",
+      "Aynı ses herkes için aynı şeyi anlatmıyor."
+    ],
+    "memory_prompt_fragments": [
+      "bekledim sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "beklerken sözü çatlak bir gerilim olarak kalıyor",
+      "Aynı ses herkes için aynı şeyi anlatmıyor."
+    ]
+  },
+  "generation": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini",
+    "fallback_reason": null,
+    "surface_validation_passed": false,
+    "surface_violations": [
+      {
+        "kind": "repeated_surface",
+        "severity": "severe",
+        "matches": [
+          "yorgunluk",
+          "kaldı",
+          "şefkat",
+          "şehir",
+          "politik",
+          "yeniden"
+        ]
+      },
+      {
+        "kind": "poem_surface_reuse",
+        "severity": "warning",
+        "matches": [
+          "yorgunluk"
+        ]
+      }
+    ],
+    "retry_count": 2,
+    "blocked_surface_terms_count": 92,
+    "title_violation": false,
+    "home_place_leak_score": 0,
+    "repeated_phrase_score": 0,
+    "signature_ignored_from_analysis": true,
+    "surface_validation_status": "accepted_with_warning",
+    "language_validation_passed": true,
+    "language_violations": [],
+    "english_ratio": 0,
+    "language_retry_count": 0,
+    "publication": {
+      "policy_version": 1,
+      "publishable": true,
+      "status": "accepted_with_warning",
+      "reasons": [],
+      "warnings": [
+        "repeated_surface",
+        "poem_surface_reuse"
+      ]
+    }
+  }
+}
