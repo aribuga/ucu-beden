@@ -2,19 +2,16 @@
   "version": 1,
   "date": "2026-12-19",
   "kind": "dream",
-  "stage": "provisional",
-  "attempt": 1,
-  "updated_at": "2026-12-19T10:38:45.214Z",
-  "record_hash": "cc7d8ad13edb95f31849eaa38f669106834e7c84f2d7b9da6208ad4b4c70637b",
+  "stage": "complete",
+  "attempt": 2,
+  "updated_at": "2026-12-19T10:58:28.582Z",
+  "record_hash": "9717c72a5461dfe03217673443fed6bd7514303dbf45a86e598b6b22d6007d24",
   "publication": {
     "policy_version": 1,
-    "publishable": false,
-    "status": "provisional",
-    "reasons": [
-      "raw_source_unsafe"
-    ],
+    "publishable": true,
+    "status": "accepted_with_warning",
+    "reasons": [],
     "warnings": [
-      "title_overexposed_surface",
       "repeated_surface",
       "poem_surface_reuse"
     ]
@@ -23,27 +20,27 @@
     "record": {
       "date": "2026-12-19",
       "source_date": "2026-12-19",
-      "generated_at": "2026-12-19T10:38:45.214Z",
-      "title": "aynı kayması",
-      "dream_text": "Metronun akışı içinde kaldım; çevremde bir ilişki yavaş yavaş çatırdıyor, hatırladığım kırık cümleler beklerken yankılanıyor. Nyarım, henüz çözülemeyen bir gölge; sarkastik bir kez daha dudaklarımda kurumaya başladı. Gündelik şehir yorgunluğu ile arzu arasında kayıyor ruh, sessiz bir sitem gibi sızıyor, panikle bozuk ritmiyle. Hatırladıklarım ve uydurduklarım aynı ceketin içinde gizleniyor, çatlaklarda tuhaf bir sabır saklı. Bekledim, beklerken, kelimeler arasında kaybolmuş tuhaf bir gerginlik asılı kaldı. Duyguların labirentinde, kültür ve sanatın arka planında, sessiz ama derin bir yankı. Şimdi, kelimeler yok oluyor, anlamlar gömülüyor, ince bir sarkazmla sızıntı devam ediyor.",
+      "generated_at": "2026-12-19T10:58:28.582Z",
+      "title": "burada kayması",
+      "dream_text": "Metronun sarkıtları altında, beklerken bir gölge kıvrılır; nyarım sözcüğü, donuk bir yankı gibi izini bırakır. Arzunun ucu, yorgunluğun pırıltısıyla kavrulur; sohbetler kırılır, tam dizeyi ararken, sessizce düşer. Kısa çarpışmalar; bir ceketin cebinde hem hatırlanan, hem uydurulan izler. Herkes uzar uzak, ama bir ilişki dokunur, keskin bir şaka gibi; bastırılmış kalıntılar kıvranır, şiirin içinde, orada, burada. Panik ritmi sızar, ince bir sitemin gölgesiyle, ama hepsi gömülü kalır, tuhaf ve ölçülü. Bekledim, beklerken; kelimeler yan yana gelmez, fakat yakın, çok yakın. Kültürün baskısı hafifçe kıvrılır, sanatın içine; ritmik tekrarlarla duygular yoğunlaşır, ama söylenmez, yalnızca gizlenir.",
       "symbols": [
         "metro",
-        "ilişki",
-        "nyarım",
         "beklemek",
-        "ceket",
-        "arzu",
-        "yorgunluk",
-        "sarkazm"
+        "nyarım",
+        "ceketsel izler",
+        "arzu ve yorgunluk",
+        "panik ritmi",
+        "kültür baskısı",
+        "sanat"
       ],
-      "mood_after": "hafif yorgun, tuhaf bir gerilim içinden geçiyor; sarkastik ve ince sızıntılarla dolu",
+      "mood_after": "karmaşık, hafif gerilimli, tuhaf ama ölçülü bir yorgunluk",
       "visual_prompt": "",
       "image_path": null,
       "memory_mutations": [
-        "beklerken ile bekledim arasında çözülmemiş gerilim",
-        "nyarım sözü gömülü bir niyet gibi taşınıyor",
-        "hatırladıklarım ve uydurduklarım aynı ceketin farklı yanları",
-        "gündelik politik baskıdan kültür-sanata dikkat kayması"
+        "bekledim ve beklerken sözcükleri arasında çözülmeyen gerilim",
+        "hatırlanan ve uydurulan arasında bir ceket imgelenmesi",
+        "önceki gerginliğin hafifçe sürmesi ve ritmik tekrarların etkisi",
+        "kültürel baskıdan sanata hafif dikkat kayması"
       ],
       "memory_selection": {
         "mode": "dream",
@@ -78,64 +75,43 @@
         "provider": "openai",
         "model": "gpt-4.1-mini",
         "fallback_reason": null,
-        "surface_validation_passed": false,
+        "surface_validation_passed": true,
         "surface_violations": [
           {
-            "kind": "title_overexposed_surface",
-            "severity": "severe",
-            "matches": [
-              "aynı"
-            ]
-          },
-          {
             "kind": "repeated_surface",
-            "severity": "severe",
+            "severity": "warning",
             "matches": [
               "yorgunluk",
-              "kaldı",
-              "şehir",
               "nyarım",
-              "arasında",
-              "aynı"
+              "herkes"
             ]
           },
           {
             "kind": "poem_surface_reuse",
-            "severity": "severe",
+            "severity": "warning",
             "matches": [
-              "yorgunluk",
-              "şehir",
-              "arasında"
-            ]
-          },
-          {
-            "kind": "raw_source_unsafe",
-            "severity": "severe",
-            "matches": [
-              "proper_or_source_name"
+              "herkes",
+              "yorgunluk"
             ]
           }
         ],
         "retry_count": 2,
         "blocked_surface_terms_count": 94,
-        "title_violation": true,
+        "title_violation": false,
         "home_place_leak_score": 0,
         "repeated_phrase_score": 0,
         "signature_ignored_from_analysis": true,
-        "surface_validation_status": "rejected_for_retry",
+        "surface_validation_status": "accepted_with_warning",
         "language_validation_passed": true,
         "language_violations": [],
         "english_ratio": 0,
         "language_retry_count": 0,
         "publication": {
           "policy_version": 1,
-          "publishable": false,
-          "status": "provisional",
-          "reasons": [
-            "raw_source_unsafe"
-          ],
+          "publishable": true,
+          "status": "accepted_with_warning",
+          "reasons": [],
           "warnings": [
-            "title_overexposed_surface",
             "repeated_surface",
             "poem_surface_reuse"
           ]
