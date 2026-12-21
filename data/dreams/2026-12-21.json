@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-21",
+  "source_date": "2026-12-21",
+  "generated_at": "2026-12-21T14:49:55.400Z",
+  "title": "Çözülmemiş Bekleyişin Yansıması",
+  "dream_text": "Gözler etrafında hafif bir titreşim, ilişki kırılgan ve ters köşeli. Bekledim; bu kelime bir düğüm, çözülmeyen ama kıpırdanan, sarkastik bir fısıltıyla kalıyor. Arzu kayıyor yorgunluğun kuytusuna, sıkışık cümleler arasında bir soru kayıp; ne bekleniyor, ne anlatılıyor? İç ses hafifçe sarkar, kuru bir bakışla kaplanmış, günlük saçmalıkların içine gömülü. Şehirden gelen ritimler parçalı, nesneler çarpışıyor duygu ile; gürültülü ama sessiz. Giriş ve çıkış arasında, anlatılmamış ve söylenmemiş bir gerilim mutasyona uğruyor, beklerken gölgelerle dans ediyor.",
+  "symbols": [
+    "çözülmemiş bekleyiş",
+    "göz çevresi",
+    "arzu-yorgunluk çatışması",
+    "kuru sarkazm",
+    "kırık ritim",
+    "şehir"
+  ],
+  "mood_after": "hafif yorgunluk ve tuhaflık karışımı, altında ince bir gerilim",
+  "visual_prompt": "",
+  "image_path": null,
+  "memory_mutations": [
+    "beklemek gerilimi mutasyon olarak devam ediyor",
+    "gözler çevresinde ilişki hatırası gömülü",
+    "arzu ile yorgunluk birbirine karışmış",
+    "kuru sarkazm ve bastırılmış ses kalıntıları duyuluyor",
+    "şehirin ritmi ve nesne çarpışmaları hafızada birleşiyor"
+  ],
+  "memory_selection": {
+    "mode": "dream",
+    "selected_trace_ids": [
+      "mem_2026-12-19_poem_avoidance_fe14449fd3e1",
+      "mem_2026-12-20_dream_dream_return_9bfea8c914a5",
+      "mem_2026-12-15_daily_life_avoidance_c466baeaccbd"
+    ],
+    "direct_trace_ids": [
+      "mem_2026-12-19_poem_avoidance_fe14449fd3e1",
+      "mem_2026-12-15_daily_life_avoidance_c466baeaccbd",
+      "mem_2026-12-20_dream_dream_return_9bfea8c914a5"
+    ],
+    "indirect_trace_ids": [],
+    "suppressed_trace_ids": [
+      "mem_2026-12-19_poem_avoidance_fe14449fd3e1",
+      "mem_2026-12-15_daily_life_avoidance_c466baeaccbd"
+    ],
+    "prompt_fragments": [
+      "bekledim sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "hatırlanan ve uydurulan bugün aynı ceketi giyiyor",
+      "hatırladıkları ile uydurdukları bugün aynı ceketi giyiyor."
+    ],
+    "memory_prompt_fragments": [
+      "bekledim sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "hatırlanan ve uydurulan bugün aynı ceketi giyiyor",
+      "hatırladıkları ile uydurdukları bugün aynı ceketi giyiyor."
+    ]
+  },
+  "generation": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini",
+    "fallback_reason": null,
+    "surface_validation_passed": true,
+    "surface_violations": [
+      {
+        "kind": "canonical_walk_place_surface",
+        "severity": "warning",
+        "matches": [
+          "çıkış"
+        ]
+      },
+      {
+        "kind": "repeated_surface",
+        "severity": "warning",
+        "matches": [
+          "yorgunluk",
+          "çıkış",
+          "şehir"
+        ]
+      }
+    ],
+    "retry_count": 1,
+    "blocked_surface_terms_count": 82,
+    "title_violation": false,
+    "home_place_leak_score": 12,
+    "repeated_phrase_score": 0,
+    "signature_ignored_from_analysis": true,
+    "surface_validation_status": "accepted_with_warning",
+    "language_validation_passed": true,
+    "language_violations": [],
+    "english_ratio": 0,
+    "language_retry_count": 0,
+    "publication": {
+      "policy_version": 1,
+      "publishable": true,
+      "status": "accepted_with_warning",
+      "reasons": [],
+      "warnings": [
+        "canonical_walk_place_surface",
+        "repeated_surface"
+      ]
+    }
+  }
+}
