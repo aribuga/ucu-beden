@@ -2,17 +2,15 @@
   "version": 1,
   "date": "2026-12-25",
   "kind": "poem",
-  "stage": "provisional",
-  "attempt": 1,
-  "updated_at": "2026-12-25T12:02:18.570Z",
-  "record_hash": "f5a43e7f9af7b3c6bfa05b7d8627b9932021f8350b855d254cd3d3a6a713975f",
+  "stage": "complete",
+  "attempt": 2,
+  "updated_at": "2026-12-25T13:28:32.547Z",
+  "record_hash": "856e20b3fce171b84ef020f9ea9eab6b7ca0496a2f1d4c0b24cc8f397da7f785",
   "publication": {
     "policy_version": 1,
-    "publishable": false,
-    "status": "provisional",
-    "reasons": [
-      "raw_source_unsafe"
-    ],
+    "publishable": true,
+    "status": "accepted_with_warning",
+    "reasons": [],
     "warnings": [
       "repeated_surface"
     ]
@@ -20,12 +18,12 @@
   "candidate": {
     "record": {
       "date": "2026-12-25",
-      "title": "Yavaş Çözülen Anılar",
+      "title": "Bekleyişin Kırığı",
       "title_generation": "llm_after_poem",
-      "generated_at": "2026-12-25T12:02:18.570Z",
+      "generated_at": "2026-12-25T13:28:32.547Z",
       "age_months": 204,
       "age_display": "17 yıl",
-      "poem_text": "kalan bir çizginin ucunda, beklemek ne demek?\nboşlukta bir ritim, çarptıkça suskunluk\nzamanın kırık aynasında parçalanan sesler\nbir yerden diğerine yavaşça bakan gözler\n\nkaçış yok, sadece yarım kalmış bir cümle\nve arada bir sızıntı, yorgunluğun gölgesinde\nsözün ötesinde, henüz dokunulmamış bir gerginlik\ndudaklarda saklanan, unutulmamış bir suskunluk\n\nhareketsizliğin içinde titreyen bir yanlış\ngelecekle geçmiş arasında asılı kalan nefes\nhep aynı yerde, başka bir zamanın yorgunluğu\nbeklemekle eşleşmiş, yavaş yavaş çözülen anılar",
+      "poem_text": "Saatler yumruğunu giymiş, bekliyorum –\ntek dişi kalmış bir zaman çatlağında,\nüstüne birikenler ağır, kırılgan ve suskun.\nPencereden dışarı, şehir kendini sıkıyor,\nnefes almayı unutan gövde, kırık bir dizi gibi savruluyor.\n\nBir köşe başında eski bir gölge, dokunulmamış,\nbenimle yarışıyor, ama ne koşu, ne duruş,\nsadece bir bekleyiş, adını koyamadığım.\nArdımdan gelen sesler, dalgın bir şaka gibi aniden,\ndirsek atıyor ritmimi, boğazımda yutkunuyor.\n\nGüç kırılıp dökülürken, kırılganlık bir hazine gibi,\nsokağın ıslak taşlarında parıldıyor –\ndeğişen şey sadece nefes, bir şeyler eksik, çok eksik,\nama ben hala bekliyorum, anlamsız, yorucu, biraz da güzel.",
       "mood": {
         "melancholy": 53,
         "anger": 32,
@@ -36,14 +34,14 @@
         "desire": 61,
         "hope": 49
       },
-      "mood_sentence": "Bugünkü hali: içinde biraz melankoli ve yorgunluk taşıyan, çözülmekte olan bir bekleyiş ve dikkatle bölünen zihinsel ritim.",
+      "mood_sentence": "Bugünkü hali: Arzunun kıyısında yorgunluk çalıyor, melankoli ince bir gölge gibi kıvrılıyor; içten içe bir bekleyiş, yarım bırakılmış, sessiz bir gerilimle birlikte.",
       "mood_metadata": {
         "memory_density": 62,
         "memory_pressure": 0.62,
         "source_pressure": 63,
         "weather": {
           "humidity_percent": 89,
-          "wind_kmh": 10
+          "wind_kmh": 10.1
         },
         "daily_event": {
           "type": "aesthetic_spark",
@@ -156,7 +154,7 @@
         "object_focus": "bilgisayar ekranı",
         "movement": "odanın içinde kısa ve kararsız adımlar atıyor",
         "date": "2026-12-25",
-        "generated_at": "2026-12-25T12:02:01.590Z",
+        "generated_at": "2026-12-25T13:28:17.860Z",
         "wake_time": "08:00",
         "mood": "bir şeye uzanan",
         "energy": 0.52,
@@ -260,19 +258,19 @@
       },
       "sources": {
         "date": "2026-12-25",
-        "collected_at": "2026-12-25T12:01:52.489Z",
+        "collected_at": "2026-12-25T13:28:08.755Z",
         "fallback_used": false,
         "weather": {
           "provider": "open-meteo",
-          "summary": "Kadıköy'de 9.9°C; nem 89%, rüzgar 10 km/s civarında.",
-          "temperature_c": 9.9,
+          "summary": "Kadıköy'de 9.7°C; nem 89%, rüzgar 10.1 km/s civarında.",
+          "temperature_c": 9.7,
           "humidity_percent": 89,
-          "wind_kmh": 10,
+          "wind_kmh": 10.1,
           "body_effect": "nem gövdesine yapışıyor"
         },
         "turkey_news": {
           "provider": "rss-news",
-          "summary": "category=news; items=8; influence=pressure,mood_pressure; mood=fatigue,anger,melancholy; safe_terms=basınç,gündelik,politik,ağırlaşan,içeride,kabaran; weights=aesthetic:0.14,conceptual:0.33,rhythm:0.43,pressure:1",
+          "summary": "category=news; items=8; influence=pressure,mood_pressure; mood=fatigue,anger,melancholy; safe_terms=basınç,gündelik,politik,ağırlaşan,içeride,kabaran; weights=aesthetic:0.15,conceptual:0.33,rhythm:0.43,pressure:1",
           "emotional_weight": 63,
           "fragments": [
             "basınç",
@@ -303,11 +301,40 @@
         "rss": {
           "items": [
             {
+              "title": "Özgür Özel ziyareti sonrasında Mansur Yavaş: 'Parti değişikliği söz konusu değil'",
+              "source": "BBC Türkçe",
+              "category": "news",
+              "url": "https://www.bbc.com/turkce/articles/cqm22e840pdxo?at_medium=RSS&at_campaign=rss",
+              "publishedAt": "Fri, 25 Dec 2026 13:20:01 GMT",
+              "moodTags": [
+                "fatigue",
+                "anger",
+                "desire"
+              ],
+              "moodScores": {
+                "melancholy": 2,
+                "anger": 9,
+                "tenderness": 2,
+                "fatigue": 10,
+                "absurdity": 0,
+                "clarity": 3,
+                "desire": 4,
+                "hope": 2
+              },
+              "keywords": [
+                "bağımsız",
+                "başkanıyla",
+                "beş",
+                "birlikte"
+              ],
+              "shortAtmosphere": "ağırlaşan gündelik politik basınç"
+            },
+            {
               "title": "Kişisel verileri yaymakla suçlanan İmamoğlu: 'Kamuya açık olmayan bir şeyi ifşa etmiş değilim'",
               "source": "BBC Türkçe",
               "category": "news",
               "url": "https://www.bbc.com/turkce/articles/c83vvldve99po?at_medium=RSS&at_campaign=rss",
-              "publishedAt": "Fri, 25 Dec 2026 11:47:00 GMT",
+              "publishedAt": "Fri, 25 Dec 2026 12:19:28 GMT",
               "moodTags": [
                 "fatigue",
                 "anger",
@@ -365,18 +392,18 @@
               "shortAtmosphere": "ağırlaşan gündelik politik basınç"
             },
             {
-              "title": "Yapay zeka çağında öğrenciler için adil sınav mümkün mü, neler yapılabilir?",
+              "title": "Dünyanın sarsılmaz görünen güçleri neden sanıldığından daha kırılgan olabilir?",
               "source": "BBC Türkçe",
               "category": "news",
-              "url": "https://www.bbc.com/turkce/articles/cmg44yvg6gv7o?at_medium=RSS&at_campaign=rss",
-              "publishedAt": "Fri, 25 Dec 2026 06:56:21 GMT",
+              "url": "https://www.bbc.com/turkce/articles/cqkggr4w08jxo?at_medium=RSS&at_campaign=rss",
+              "publishedAt": "Fri, 25 Dec 2026 00:46:12 GMT",
               "moodTags": [
                 "fatigue",
                 "anger",
-                "clarity"
+                "melancholy"
               ],
               "moodScores": {
-                "melancholy": 2,
+                "melancholy": 4,
                 "anger": 7,
                 "tenderness": 0,
                 "fatigue": 10,
@@ -386,43 +413,12 @@
                 "hope": 0
               },
               "keywords": [
-                "zeka",
-                "adil",
-                "benimsemeye",
-                "buna",
-                "çaba",
-                "çağında"
-              ],
-              "shortAtmosphere": "ağırlaşan gündelik politik basınç"
-            },
-            {
-              "title": "Reuters: Türkiye S-400'leri Endonezya'ya transfer ediyor",
-              "source": "BBC Türkçe",
-              "category": "news",
-              "url": "https://www.bbc.com/turkce/articles/cr1554l0j4y8o?at_medium=RSS&at_campaign=rss",
-              "publishedAt": "Fri, 25 Dec 2026 06:38:17 GMT",
-              "moodTags": [
-                "fatigue",
-                "anger",
-                "clarity"
-              ],
-              "moodScores": {
-                "melancholy": 2,
-                "anger": 7,
-                "tenderness": 2,
-                "fatigue": 10,
-                "absurdity": 0,
-                "clarity": 3,
-                "desire": 0,
-                "hope": 0
-              },
-              "keywords": [
-                "açıklamada",
-                "ajansına",
-                "başlamasının",
-                "beklendiğini",
-                "ediyor",
-                "etmeye"
+                "kırılgan",
+                "neden",
+                "sanıldığından",
+                "anlatıyor",
+                "çıkarak",
+                "görünen"
               ],
               "shortAtmosphere": "ağırlaşan gündelik politik basınç"
             },
@@ -489,11 +485,11 @@
               "shortAtmosphere": "ağırlaşan gündelik politik basınç"
             },
             {
-              "title": "Mansur Yavaş'tan Özgür Özel'e ziyaret: Açıklama yaptı",
+              "title": "Türkiye Kupası'nda son 16 eşleşmeleri belli oldu",
               "source": "BirGün",
               "category": "news",
-              "url": "https://www.birgun.net/haber/mansur-yavas-tan-ozgur-ozel-e-ziyaret-aciklama-yapti-754007",
-              "publishedAt": "Fri, 25 Dec 2026 14:27:00 +0300",
+              "url": "https://www.birgun.net/haber/turkiye-kupasi-nda-son-16-eslesmeleri-belli-oldu-754011",
+              "publishedAt": "Fri, 25 Dec 2026 15:09:00 +0300",
               "moodTags": [
                 "anger",
                 "fatigue",
@@ -510,17 +506,18 @@
                 "hope": 1
               },
               "keywords": [
-                "yaptı",
-                "ziyaret"
+                "belli",
+                "eşleşmeleri",
+                "eşleşti"
               ],
               "shortAtmosphere": "içeride kabaran gündelik politik basınç"
             },
             {
-              "title": "Toyota RAV4 Hybrid Türkiye Satış Fiyatı Belli Oldu: İşte 2026 RAV4 Fiyatları ve Paketleri",
+              "title": "HPV aşısında iki doz mu, üç doz mu? 438 kişilik araştırmanın sonuçları açıklandı",
               "source": "BirGün",
               "category": "news",
-              "url": "https://www.birgun.net/haber/toyota-rav4-hybrid-turkiye-satis-fiyati-belli-oldu-iste-2026-rav4-fiyatlari-ve-paketleri-754006",
-              "publishedAt": "Fri, 25 Dec 2026 14:27:00 +0300",
+              "url": "https://www.birgun.net/haber/hpv-asisinda-iki-doz-mu-uc-doz-mu-438-kisilik-arastirmanin-sonuclari-aciklandi-754012",
+              "publishedAt": "Fri, 25 Dec 2026 15:06:00 +0300",
               "moodTags": [
                 "anger",
                 "fatigue",
@@ -532,13 +529,17 @@
                 "tenderness": 2,
                 "fatigue": 10,
                 "absurdity": 0,
-                "clarity": 0,
+                "clarity": 2,
                 "desire": 0,
                 "hope": 3
               },
               "keywords": [
-                "bin",
-                "milyon"
+                "doz",
+                "iki",
+                "açıklandı",
+                "açısından",
+                "antikor",
+                "araştırmada"
               ],
               "shortAtmosphere": "içeride kabaran gündelik politik basınç"
             },
@@ -698,6 +699,36 @@
               "shortAtmosphere": "açılan sergi duvarı ve görüntü basıncı"
             },
             {
+              "title": "Bu Demir Çağ Yerleşiminde Çocuklar Uzakta Büyümüş",
+              "source": "Arkeofili",
+              "category": "science_culture",
+              "url": "https://arkeofili.com/bu-demir-cag-yerlesiminde-cocuklar-uzakta-buyumus/",
+              "publishedAt": "Fri, 25 Dec 2026 12:13:43 +0000",
+              "moodTags": [
+                "clarity",
+                "melancholy",
+                "tenderness"
+              ],
+              "moodScores": {
+                "melancholy": 4,
+                "anger": 0,
+                "tenderness": 4,
+                "fatigue": 0,
+                "absurdity": 0,
+                "clarity": 10,
+                "desire": 2,
+                "hope": 4
+              },
+              "keywords": [
+                "başka",
+                "bölgede",
+                "burada",
+                "çocuktan",
+                "dokuz"
+              ],
+              "shortAtmosphere": "açılan derin zaman ve bilgi kırıntısı"
+            },
+            {
               "title": "Mezopotamyalılar İlk Ticaret Ağlarını Nasıl Kurdu?",
               "source": "Arkeofili",
               "category": "science_culture",
@@ -810,37 +841,6 @@
                 "boyunca",
                 "burada",
                 "geçtikten"
-              ],
-              "shortAtmosphere": "açılan derin zaman ve bilgi kırıntısı"
-            },
-            {
-              "title": "2026 Yılında Dünyanın 10 Arkeolojik Keşfi",
-              "source": "Arkeofili",
-              "category": "science_culture",
-              "url": "https://arkeofili.com/2026-yilinda-dunyanin-10-arkeolojik-kesfi/",
-              "publishedAt": "Thu, 24 Dec 2026 06:00:13 +0000",
-              "moodTags": [
-                "clarity",
-                "melancholy",
-                "hope"
-              ],
-              "moodScores": {
-                "melancholy": 4,
-                "anger": 0,
-                "tenderness": 2,
-                "fatigue": 2,
-                "absurdity": 0,
-                "clarity": 10,
-                "desire": 0,
-                "hope": 4
-              },
-              "keywords": [
-                "birbirinden",
-                "bulguların",
-                "burada",
-                "çapında",
-                "çıkan",
-                "çıkarıldığı"
               ],
               "shortAtmosphere": "açılan derin zaman ve bilgi kırıntısı"
             },
@@ -1152,7 +1152,7 @@
               "desire": 4,
               "hope": 3
             },
-            "summary": "category=news; items=8; influence=pressure,mood_pressure; mood=fatigue,anger,melancholy; safe_terms=basınç,gündelik,politik,ağırlaşan,içeride,kabaran; weights=aesthetic:0.14,conceptual:0.33,rhythm:0.43,pressure:1 | category=art; items=5; influence=aesthetic_learning,image_expansion; mood=clarity,desire,hope; safe_terms=basıncı,duvarı,görüntü,sergi,açılan,farklı; weights=aesthetic:1,conceptual:0.71,rhythm:0.5,pressure:0.19 | category=science_culture; items=5; influence=conceptual_drift,vocabulary_learning; mood=clarity,hope,melancholy; safe_terms=açılan,bilgi,derin,kırıntısı,zaman,burada; weights=aesthetic:0.34,conceptual:1,rhythm:0.29,pressure:0.22 | category=entertainment; items=5; influence=rhythm_shift,attention_shift; mood=clarity,absurdity,desire; safe_terms=ışık,sahne,yapay,yüz,açılan,tuhaflaşan; weights=aesthetic:0.61,conceptual:0.44,rhythm:1,pressure:0.27 | category=life; items=5; influence=memory_association,attention_shift; mood=tenderness,desire,hope; safe_terms=gündelik,içi,şehir,temas,yumuşayan,and; weights=aesthetic:0.5,conceptual:0.32,rhythm:0.48,pressure:0.22",
+            "summary": "category=news; items=8; influence=pressure,mood_pressure; mood=fatigue,anger,melancholy; safe_terms=basınç,gündelik,politik,ağırlaşan,içeride,kabaran; weights=aesthetic:0.15,conceptual:0.33,rhythm:0.43,pressure:1 | category=art; items=5; influence=aesthetic_learning,image_expansion; mood=clarity,desire,hope; safe_terms=basıncı,duvarı,görüntü,sergi,açılan,farklı; weights=aesthetic:1,conceptual:0.71,rhythm:0.5,pressure:0.19 | category=science_culture; items=5; influence=conceptual_drift,vocabulary_learning; mood=clarity,hope,melancholy; safe_terms=açılan,bilgi,derin,kırıntısı,zaman,burada; weights=aesthetic:0.35,conceptual:1,rhythm:0.29,pressure:0.21 | category=entertainment; items=5; influence=rhythm_shift,attention_shift; mood=clarity,absurdity,desire; safe_terms=ışık,sahne,yapay,yüz,açılan,tuhaflaşan; weights=aesthetic:0.61,conceptual:0.44,rhythm:1,pressure:0.27 | category=life; items=5; influence=memory_association,attention_shift; mood=tenderness,desire,hope; safe_terms=gündelik,içi,şehir,temas,yumuşayan,and; weights=aesthetic:0.5,conceptual:0.32,rhythm:0.48,pressure:0.22",
             "fragments": [
               "basınç",
               "gündelik",
@@ -1162,8 +1162,8 @@
               "kabaran",
               "açıcı",
               "açık",
-              "açıklamada",
-              "adayı"
+              "açıklandı",
+              "açısından"
             ],
             "leakageWords": [
               "basınç",
@@ -1174,16 +1174,16 @@
               "kabaran",
               "açıcı",
               "açık",
-              "açıklamada",
+              "açıklandı",
+              "açısından",
               "adayı",
-              "adil",
-              "ajansına",
+              "alanında",
               "basıncı",
               "duvarı"
             ],
             "learningFragments": [
               "category=art; items=5; influence=aesthetic_learning,image_expansion; mood=clarity,desire,hope; safe_terms=basıncı,duvarı,görüntü,sergi,açılan,farklı; weights=aesthetic:1,conceptual:0.71,rhythm:0.5,pressure:0.19",
-              "category=science_culture; items=5; influence=conceptual_drift,vocabulary_learning; mood=clarity,hope,melancholy; safe_terms=açılan,bilgi,derin,kırıntısı,zaman,burada; weights=aesthetic:0.34,conceptual:1,rhythm:0.29,pressure:0.22",
+              "category=science_culture; items=5; influence=conceptual_drift,vocabulary_learning; mood=clarity,hope,melancholy; safe_terms=açılan,bilgi,derin,kırıntısı,zaman,burada; weights=aesthetic:0.35,conceptual:1,rhythm:0.29,pressure:0.21",
               "category=entertainment; items=5; influence=rhythm_shift,attention_shift; mood=clarity,absurdity,desire; safe_terms=ışık,sahne,yapay,yüz,açılan,tuhaflaşan; weights=aesthetic:0.61,conceptual:0.44,rhythm:1,pressure:0.27",
               "category=life; items=5; influence=memory_association,attention_shift; mood=tenderness,desire,hope; safe_terms=gündelik,içi,şehir,temas,yumuşayan,and; weights=aesthetic:0.5,conceptual:0.32,rhythm:0.48,pressure:0.22"
             ]
@@ -1205,14 +1205,12 @@
                 "kabaran",
                 "açıcı",
                 "açık",
-                "açıklamada",
+                "açıklandı",
+                "açısından",
                 "adayı",
-                "adil",
-                "ajansına"
+                "alanında"
               ],
-              "novelty_terms": [
-                "ajansına"
-              ],
+              "novelty_terms": [],
               "repeated_terms": [
                 "basınç",
                 "gündelik",
@@ -1229,11 +1227,11 @@
                 "anger",
                 "melancholy"
               ],
-              "aesthetic_weight": 0.14,
+              "aesthetic_weight": 0.15,
               "conceptual_weight": 0.33,
               "rhythm_weight": 0.43,
               "pressure_weight": 1,
-              "summary_for_prompt": "category=news; items=8; influence=pressure,mood_pressure; mood=fatigue,anger,melancholy; safe_terms=basınç,gündelik,politik,ağırlaşan,içeride,kabaran; weights=aesthetic:0.14,conceptual:0.33,rhythm:0.43,pressure:1"
+              "summary_for_prompt": "category=news; items=8; influence=pressure,mood_pressure; mood=fatigue,anger,melancholy; safe_terms=basınç,gündelik,politik,ağırlaşan,içeride,kabaran; weights=aesthetic:0.15,conceptual:0.33,rhythm:0.43,pressure:1"
             },
             {
               "category": "art",
@@ -1298,10 +1296,11 @@
                 "alan",
                 "avlanmayı",
                 "balık",
-                "birbirinden"
+                "başka"
               ],
               "novelty_terms": [
-                "ağlarının"
+                "ağlarının",
+                "başka"
               ],
               "repeated_terms": [
                 "açılan",
@@ -1319,11 +1318,11 @@
                 "hope",
                 "melancholy"
               ],
-              "aesthetic_weight": 0.34,
+              "aesthetic_weight": 0.35,
               "conceptual_weight": 1,
               "rhythm_weight": 0.29,
-              "pressure_weight": 0.22,
-              "summary_for_prompt": "category=science_culture; items=5; influence=conceptual_drift,vocabulary_learning; mood=clarity,hope,melancholy; safe_terms=açılan,bilgi,derin,kırıntısı,zaman,burada; weights=aesthetic:0.34,conceptual:1,rhythm:0.29,pressure:0.22"
+              "pressure_weight": 0.21,
+              "summary_for_prompt": "category=science_culture; items=5; influence=conceptual_drift,vocabulary_learning; mood=clarity,hope,melancholy; safe_terms=açılan,bilgi,derin,kırıntısı,zaman,burada; weights=aesthetic:0.35,conceptual:1,rhythm:0.29,pressure:0.21"
             },
             {
               "category": "entertainment",
@@ -1426,7 +1425,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://arkeofili.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:45.778Z",
+              "lastCheckedAt": "2026-12-25T13:28:03.250Z",
               "attemptedUrls": [
                 "https://arkeofili.com/feed/"
               ],
@@ -1442,7 +1441,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://evrimagaci.org/rss.xml",
-              "lastCheckedAt": "2026-12-25T12:01:45.779Z",
+              "lastCheckedAt": "2026-12-25T13:28:03.252Z",
               "attemptedUrls": [
                 "https://evrimagaci.org/rss.xml"
               ],
@@ -1458,7 +1457,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://altyazi.net/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:45.780Z",
+              "lastCheckedAt": "2026-12-25T13:28:03.253Z",
               "attemptedUrls": [
                 "https://altyazi.net/feed/"
               ],
@@ -1474,7 +1473,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.otekisinema.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:45.957Z",
+              "lastCheckedAt": "2026-12-25T13:28:03.394Z",
               "attemptedUrls": [
                 "https://www.otekisinema.com/feed/"
               ],
@@ -1490,7 +1489,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.bagimsizsinema.com/feed",
-              "lastCheckedAt": "2026-12-25T12:01:46.750Z",
+              "lastCheckedAt": "2026-12-25T13:28:04.014Z",
               "attemptedUrls": [
                 "https://www.bagimsizsinema.com/feed"
               ],
@@ -1506,7 +1505,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://artdogistanbul.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:46.787Z",
+              "lastCheckedAt": "2026-12-25T13:28:04.050Z",
               "attemptedUrls": [
                 "https://artdogistanbul.com/feed/"
               ],
@@ -1522,7 +1521,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://argonotlar.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:46.845Z",
+              "lastCheckedAt": "2026-12-25T13:28:04.248Z",
               "attemptedUrls": [
                 "https://argonotlar.com/feed/"
               ],
@@ -1538,7 +1537,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.arkitera.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:47.921Z",
+              "lastCheckedAt": "2026-12-25T13:28:04.661Z",
               "attemptedUrls": [
                 "https://www.arkitera.com/feed/"
               ],
@@ -1554,7 +1553,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.artkolik.net/feed",
-              "lastCheckedAt": "2026-12-25T12:01:48.066Z",
+              "lastCheckedAt": "2026-12-25T13:28:05.215Z",
               "attemptedUrls": [
                 "https://www.artkolik.net/feed"
               ],
@@ -1570,7 +1569,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://terrabayt.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:48.111Z",
+              "lastCheckedAt": "2026-12-25T13:28:05.990Z",
               "attemptedUrls": [
                 "https://terrabayt.com/feed/"
               ],
@@ -1586,7 +1585,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.nouvart.net/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:49.034Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.136Z",
               "attemptedUrls": [
                 "https://www.nouvart.net/feed/"
               ],
@@ -1602,7 +1601,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://feeds2.feedburner.com/itsnicethat/SlXC",
-              "lastCheckedAt": "2026-12-25T12:01:49.279Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.500Z",
               "attemptedUrls": [
                 "https://feeds2.feedburner.com/itsnicethat/SlXC"
               ],
@@ -1618,7 +1617,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://thecreativeindependent.com/feed.xml",
-              "lastCheckedAt": "2026-12-25T12:01:49.745Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.641Z",
               "attemptedUrls": [
                 "https://thecreativeindependent.com/feed.xml"
               ],
@@ -1634,7 +1633,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://bantmag.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:49.765Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.647Z",
               "attemptedUrls": [
                 "https://bantmag.com/feed/"
               ],
@@ -1650,7 +1649,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://manifold.press/rss",
-              "lastCheckedAt": "2026-12-25T12:01:50.000Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.741Z",
               "attemptedUrls": [
                 "https://manifold.press/rss"
               ],
@@ -1666,7 +1665,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://playtusu.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:50.015Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.783Z",
               "attemptedUrls": [
                 "https://playtusu.com/feed/"
               ],
@@ -1682,7 +1681,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.vesaire.press/rss/",
-              "lastCheckedAt": "2026-12-25T12:01:50.099Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.904Z",
               "attemptedUrls": [
                 "https://vesaire.press/feed/"
               ],
@@ -1698,7 +1697,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://feeds.bbci.co.uk/turkce/rss.xml",
-              "lastCheckedAt": "2026-12-25T12:01:50.877Z",
+              "lastCheckedAt": "2026-12-25T13:28:07.432Z",
               "attemptedUrls": [
                 "https://feeds.bbci.co.uk/turkce/rss.xml"
               ],
@@ -1714,7 +1713,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.birgun.net/rss/home",
-              "lastCheckedAt": "2026-12-25T12:01:50.903Z",
+              "lastCheckedAt": "2026-12-25T13:28:07.435Z",
               "attemptedUrls": [
                 "https://www.birgun.net/rss/home"
               ],
@@ -1730,7 +1729,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.diken.com.tr/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:50.976Z",
+              "lastCheckedAt": "2026-12-25T13:28:07.515Z",
               "attemptedUrls": [
                 "https://www.diken.com.tr/feed/"
               ],
@@ -1746,7 +1745,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.radikal.com.tr/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:51.047Z",
+              "lastCheckedAt": "2026-12-25T13:28:07.581Z",
               "attemptedUrls": [
                 "https://www.radikal.com.tr/feed/"
               ],
@@ -1762,7 +1761,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.cumhuriyet.com.tr/rss",
-              "lastCheckedAt": "2026-12-25T12:01:51.177Z",
+              "lastCheckedAt": "2026-12-25T13:28:07.624Z",
               "attemptedUrls": [
                 "https://www.cumhuriyet.com.tr/rss/son_dakika.xml"
               ],
@@ -1778,7 +1777,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://istanbullife.com.tr/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:51.263Z",
+              "lastCheckedAt": "2026-12-25T13:28:07.801Z",
               "attemptedUrls": [
                 "https://istanbullife.com.tr/feed/"
               ],
@@ -1968,14 +1967,13 @@
         ]
       },
       "influences": [
-        "Kelime öğrenme: adalet | bilgi | bilim | çağ | dava | doğa | duygu | etki",
-        "Kavramsal kayma: gündelik yaşamda politik baskının artması | bilginin paylaşımı ve gizliliği | teknolojinin eğitim ve adalet üzerindeki etkisi | doğa ve iklim değişikliği umutları",
-        "Estetik ipuçları: açılan sergi duvarı ve görüntü baskısı | tuhaflaşan sahne atmosferi",
-        "Ritim ipuçları: yavaşlayan ve derinleşen bilgi akışı | dönemsel ve kuşaklar arası geçişler | dikkati yoğunlaştıran görsel ve işitsel hareketler",
-        "Dikkat kaymaları: politik ve sosyal baskıdan sanata ve bilime geçiş | gündelikten derin zamana kayış | görselden işitsel ve duygusal odaklara dönüş | bireyselden toplumsala yönelim",
-        "İmge genişlemesi: doğa ve iklim görselleri | sanat sergilerinden sahneler | politik toplantı ve halk görüntüleri | müzik ve konser atmosferleri",
-        "Cümle hareketleri: bilgi ve duygu arasındaki ilişkiyi kurar | görsel ve işitsel unsurlarla atmosfer yaratır | toplumsal ve bireysel etkileri vurgular | dikkati farklı alanlara yönlendirir",
-        "İçselleştirilmiş etki: derin düşünce ve farkındalık | duygusal yoğunluk ve empati | merak ve öğrenme isteği | sanatsal ve kültürel duyarlılık",
+        "Kelime öğrenme: güven | politik | ağırlaşma | öfke | arzu | melankoli | umut | açıklık",
+        "Kavramsal kayma: güç algısının kırılganlıkla değişmesi ve umut arayışı | tarih ve kültürel mirasın bilgi ve melankoli duygularını uyandırması",
+        "Estetik ipuçları: ağırlaşan ve kabaran atmosferlerde melankoli ve öfke tonları | açılan sergi ve sahnelerde açıklık, arzu ve umut ışıkları | tarihsel ve kültürel anlatımlarda melankoli ve hassasiyet | yumuşayan gündelik temalarda şefkat ve umut",
+        "Dikkat kaymaları: güç ve kırılganlık kavramlarından doğa ve iklime yönelim | sağlık araştırmalarından tarihsel bilgilere kayış | eğlence ve oyun alanına odaklanma",
+        "İmge genişlemesi: politik baskının yoğun yüzleri ve kalabalıklar | sanat sergilerindeki ışık ve renk oyunları | tarihsel alanların doğa ile iç içe görüntüleri | müzik sahnelerinin hareketli ve tutkulu atmosferi | doğa ve iklimle ilgili umut verici gelişmelerin canlı imgeleri | eğlence dünyasının parlak ve çekici ışıkları",
+        "Cümle hareketleri: politik haberlerde yoğun duygu ve baskı hissini yansıtma | tarihsel içeriklerde melankoli ve derinlik hissi verme | eğlence ve oyun haberlerinde yumuşaklık ve arzu yaratma",
+        "İçselleştirilmiş etki: sanat ve kültürle gelen açıklık ve umut duygusu | tarihsel bilginin uyandırdığı melankoli ve hassasiyet | doğa ve iklim gelişmelerinin verdiği umut | eğlence ve oyun alanının sunduğu yumuşaklık ve arzu",
         "Doğrudan yüzeye çıkarma: yorgunluk | içinde | yarım | değil | unutulmuş | biraz | ağır | kalan",
         "enerji: orta; huzursuzluk: düşük; şefkat: orta; öz farkındalık: orta; baskın ruh hali: arzu,yorgunluk,melankoli"
       ],
@@ -1989,21 +1987,11 @@
             "kind": "repeated_surface",
             "severity": "severe",
             "matches": [
-              "yorgunluk",
-              "yarım",
-              "başka",
-              "arasında",
+              "biraz",
+              "ağır",
               "kalmış",
-              "zaman",
-              "saklanan",
-              "sözü"
-            ]
-          },
-          {
-            "kind": "raw_source_unsafe",
-            "severity": "severe",
-            "matches": [
-              "proper_or_source_name"
+              "şehir",
+              "zaman"
             ]
           }
         ],
@@ -2013,100 +2001,146 @@
         "home_place_leak_score": 0,
         "repeated_phrase_score": 0,
         "signature_ignored_from_analysis": true,
-        "surface_validation_status": "rejected_for_retry",
+        "surface_validation_status": "accepted_with_warning",
         "language_validation_passed": true,
         "language_violations": [],
         "english_ratio": 0,
         "language_retry_count": 0,
         "publication": {
           "policy_version": 1,
-          "publishable": false,
-          "status": "provisional",
-          "reasons": [
-            "raw_source_unsafe"
-          ],
+          "publishable": true,
+          "status": "accepted_with_warning",
+          "reasons": [],
           "warnings": [
             "repeated_surface"
           ]
         }
       },
       "analysis": {
-        "word_count": 60,
+        "word_count": 74,
         "dominant_words": [
-          "kalan",
-          "suskunluk",
-          "yavaş",
-          "zamanın",
-          "anılar",
-          "arada",
-          "arasında",
-          "asılı",
-          "aynasında",
-          "aynı",
-          "bakan",
-          "başka",
-          "beklemek",
-          "beklemekle"
+          "bekliyorum",
+          "eksik",
+          "ne",
+          "nefes",
+          "sadece",
+          "adını",
+          "ağır",
+          "almayı",
+          "aniden",
+          "anlamsız",
+          "ardımdan",
+          "atıyor",
+          "başında",
+          "bekleyiş"
         ],
         "recurring_words": [
-          "kalan",
-          "suskunluk",
-          "zamanın",
-          "yavaş"
+          "bekliyorum",
+          "nefes",
+          "ne",
+          "sadece",
+          "eksik"
         ],
         "new_images": [
-          "kırık aynasında",
-          "kalan",
-          "çizginin",
-          "ucunda",
-          "boşlukta",
-          "çarptıkça",
-          "suskunluk",
-          "parçalanan",
-          "yerden",
-          "diğerine",
-          "yavaşça",
-          "bakan"
+          "ıslak taşlarında",
+          "saatler",
+          "yumruğunu"
         ],
         "image_mutations": [
           {
-            "from": "bakan",
-            "to": "bakan gölgesinin yanlış hatırlanmış hali",
+            "from": "ıslak taşlarında",
+            "to": "ıslak taşlarında gölgesinin yanlış hatırlanmış hali",
             "reason": "Eski imge birebir dönmesin diye hafıza içinde mutasyona uğratıldı.",
             "date": "2026-12-25"
           },
           {
-            "from": "boşlukta",
-            "to": "boşlukta gölgesinin yanlış hatırlanmış hali",
+            "from": "saatler",
+            "to": "saatler gölgesinin yanlış hatırlanmış hali",
             "reason": "Eski imge birebir dönmesin diye hafıza içinde mutasyona uğratıldı.",
             "date": "2026-12-25"
           },
           {
-            "from": "çarptıkça",
-            "to": "çarptıkça gölgesinin yanlış hatırlanmış hali",
-            "reason": "Eski imge birebir dönmesin diye hafıza içinde mutasyona uğratıldı.",
-            "date": "2026-12-25"
-          },
-          {
-            "from": "çizginin",
-            "to": "çizginin gölgesinin yanlış hatırlanmış hali",
-            "reason": "Eski imge birebir dönmesin diye hafıza içinde mutasyona uğratıldı.",
-            "date": "2026-12-25"
-          },
-          {
-            "from": "diğerine",
-            "to": "diğerine gölgesinin yanlış hatırlanmış hali",
-            "reason": "Eski imge birebir dönmesin diye hafıza içinde mutasyona uğratıldı.",
-            "date": "2026-12-25"
-          },
-          {
-            "from": "kalan",
-            "to": "kalan gölgesinin yanlış hatırlanmış hali",
+            "from": "yumruğunu",
+            "to": "yumruğunu gölgesinin yanlış hatırlanmış hali",
             "reason": "Eski imge birebir dönmesin diye hafıza içinde mutasyona uğratıldı.",
             "date": "2026-12-25"
           }
         ],
-        "mood_sentence": "Bugünkü hali: içinde biraz melankoli ve yorgunluk taşıyan, çözülmekte olan bir bekleyiş ve dikkatle bölünen zihinsel ritim."
+        "mood_sentence": "Bugünkü hali: Arzunun kıyısında yorgunluk çalıyor, melankoli ince bir gölge gibi kıvrılıyor; içten içe bir bekleyiş, yarım bırakılmış, sessiz bir gerilimle birlikte.",
+        "episode": {
+          "version": 1,
+          "source_date": "2026-12-25",
+          "source_ref": "data/generated_poems/2026-12-25.json#poem_text",
+          "source_hash": "542bfde3270e269397f5007160891dc55d10f9e5134bf9d20b1b8024b71cab88",
+          "event_relation": {
+            "text": "ıslak taşlarında çevresinde bir ilişki hatırlanıyor.",
+            "evidence": [
+              {
+                "start": 511,
+                "end": 527,
+                "quote": "ıslak taşlarında"
+              }
+            ],
+            "interpretation": true
+          },
+          "images": [
+            {
+              "text": "ıslak taşlarında",
+              "evidence": [
+                {
+                  "start": 511,
+                  "end": 527,
+                  "quote": "ıslak taşlarında"
+                }
+              ],
+              "interpretation": false
+            },
+            {
+              "text": "saatler",
+              "evidence": [
+                {
+                  "start": 0,
+                  "end": 7,
+                  "quote": "Saatler"
+                }
+              ],
+              "interpretation": false
+            },
+            {
+              "text": "yumruğunu",
+              "evidence": [
+                {
+                  "start": 8,
+                  "end": 17,
+                  "quote": "yumruğunu"
+                }
+              ],
+              "interpretation": false
+            }
+          ],
+          "unresolved_tension": {
+            "text": "bekliyorum sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+            "evidence": [
+              {
+                "start": 26,
+                "end": 36,
+                "quote": "bekliyorum"
+              }
+            ],
+            "interpretation": true
+          },
+          "language_experiment": null,
+          "provider": "deterministic",
+          "validation": {
+            "valid": true,
+            "fallback_reason": "ungrounded_extraction",
+            "rejected_reasons": [
+              "ungrounded_event_relation",
+              "ungrounded_language_experiment",
+              "ungrounded_image"
+            ]
+          }
+        }
       },
       "repetition_pressure": {
         "analyzed_poem_count": 30,
@@ -5295,19 +5329,19 @@
       },
       "sources": {
         "date": "2026-12-25",
-        "collected_at": "2026-12-25T12:01:52.489Z",
+        "collected_at": "2026-12-25T13:28:08.755Z",
         "fallback_used": false,
         "weather": {
           "provider": "open-meteo",
-          "summary": "Kadıköy'de 9.9°C; nem 89%, rüzgar 10 km/s civarında.",
-          "temperature_c": 9.9,
+          "summary": "Kadıköy'de 9.7°C; nem 89%, rüzgar 10.1 km/s civarında.",
+          "temperature_c": 9.7,
           "humidity_percent": 89,
-          "wind_kmh": 10,
+          "wind_kmh": 10.1,
           "body_effect": "nem gövdesine yapışıyor"
         },
         "turkey_news": {
           "provider": "rss-news",
-          "summary": "category=news; items=8; influence=pressure,mood_pressure; mood=fatigue,anger,melancholy; safe_terms=basınç,gündelik,politik,ağırlaşan,içeride,kabaran; weights=aesthetic:0.14,conceptual:0.33,rhythm:0.43,pressure:1",
+          "summary": "category=news; items=8; influence=pressure,mood_pressure; mood=fatigue,anger,melancholy; safe_terms=basınç,gündelik,politik,ağırlaşan,içeride,kabaran; weights=aesthetic:0.15,conceptual:0.33,rhythm:0.43,pressure:1",
           "emotional_weight": 63,
           "fragments": [
             "basınç",
@@ -5338,11 +5372,40 @@
         "rss": {
           "items": [
             {
+              "title": "Özgür Özel ziyareti sonrasında Mansur Yavaş: 'Parti değişikliği söz konusu değil'",
+              "source": "BBC Türkçe",
+              "category": "news",
+              "url": "https://www.bbc.com/turkce/articles/cqm22e840pdxo?at_medium=RSS&at_campaign=rss",
+              "publishedAt": "Fri, 25 Dec 2026 13:20:01 GMT",
+              "moodTags": [
+                "fatigue",
+                "anger",
+                "desire"
+              ],
+              "moodScores": {
+                "melancholy": 2,
+                "anger": 9,
+                "tenderness": 2,
+                "fatigue": 10,
+                "absurdity": 0,
+                "clarity": 3,
+                "desire": 4,
+                "hope": 2
+              },
+              "keywords": [
+                "bağımsız",
+                "başkanıyla",
+                "beş",
+                "birlikte"
+              ],
+              "shortAtmosphere": "ağırlaşan gündelik politik basınç"
+            },
+            {
               "title": "Kişisel verileri yaymakla suçlanan İmamoğlu: 'Kamuya açık olmayan bir şeyi ifşa etmiş değilim'",
               "source": "BBC Türkçe",
               "category": "news",
               "url": "https://www.bbc.com/turkce/articles/c83vvldve99po?at_medium=RSS&at_campaign=rss",
-              "publishedAt": "Fri, 25 Dec 2026 11:47:00 GMT",
+              "publishedAt": "Fri, 25 Dec 2026 12:19:28 GMT",
               "moodTags": [
                 "fatigue",
                 "anger",
@@ -5400,18 +5463,18 @@
               "shortAtmosphere": "ağırlaşan gündelik politik basınç"
             },
             {
-              "title": "Yapay zeka çağında öğrenciler için adil sınav mümkün mü, neler yapılabilir?",
+              "title": "Dünyanın sarsılmaz görünen güçleri neden sanıldığından daha kırılgan olabilir?",
               "source": "BBC Türkçe",
               "category": "news",
-              "url": "https://www.bbc.com/turkce/articles/cmg44yvg6gv7o?at_medium=RSS&at_campaign=rss",
-              "publishedAt": "Fri, 25 Dec 2026 06:56:21 GMT",
+              "url": "https://www.bbc.com/turkce/articles/cqkggr4w08jxo?at_medium=RSS&at_campaign=rss",
+              "publishedAt": "Fri, 25 Dec 2026 00:46:12 GMT",
               "moodTags": [
                 "fatigue",
                 "anger",
-                "clarity"
+                "melancholy"
               ],
               "moodScores": {
-                "melancholy": 2,
+                "melancholy": 4,
                 "anger": 7,
                 "tenderness": 0,
                 "fatigue": 10,
@@ -5421,43 +5484,12 @@
                 "hope": 0
               },
               "keywords": [
-                "zeka",
-                "adil",
-                "benimsemeye",
-                "buna",
-                "çaba",
-                "çağında"
-              ],
-              "shortAtmosphere": "ağırlaşan gündelik politik basınç"
-            },
-            {
-              "title": "Reuters: Türkiye S-400'leri Endonezya'ya transfer ediyor",
-              "source": "BBC Türkçe",
-              "category": "news",
-              "url": "https://www.bbc.com/turkce/articles/cr1554l0j4y8o?at_medium=RSS&at_campaign=rss",
-              "publishedAt": "Fri, 25 Dec 2026 06:38:17 GMT",
-              "moodTags": [
-                "fatigue",
-                "anger",
-                "clarity"
-              ],
-              "moodScores": {
-                "melancholy": 2,
-                "anger": 7,
-                "tenderness": 2,
-                "fatigue": 10,
-                "absurdity": 0,
-                "clarity": 3,
-                "desire": 0,
-                "hope": 0
-              },
-              "keywords": [
-                "açıklamada",
-                "ajansına",
-                "başlamasının",
-                "beklendiğini",
-                "ediyor",
-                "etmeye"
+                "kırılgan",
+                "neden",
+                "sanıldığından",
+                "anlatıyor",
+                "çıkarak",
+                "görünen"
               ],
               "shortAtmosphere": "ağırlaşan gündelik politik basınç"
             },
@@ -5524,11 +5556,11 @@
               "shortAtmosphere": "ağırlaşan gündelik politik basınç"
             },
             {
-              "title": "Mansur Yavaş'tan Özgür Özel'e ziyaret: Açıklama yaptı",
+              "title": "Türkiye Kupası'nda son 16 eşleşmeleri belli oldu",
               "source": "BirGün",
               "category": "news",
-              "url": "https://www.birgun.net/haber/mansur-yavas-tan-ozgur-ozel-e-ziyaret-aciklama-yapti-754007",
-              "publishedAt": "Fri, 25 Dec 2026 14:27:00 +0300",
+              "url": "https://www.birgun.net/haber/turkiye-kupasi-nda-son-16-eslesmeleri-belli-oldu-754011",
+              "publishedAt": "Fri, 25 Dec 2026 15:09:00 +0300",
               "moodTags": [
                 "anger",
                 "fatigue",
@@ -5545,17 +5577,18 @@
                 "hope": 1
               },
               "keywords": [
-                "yaptı",
-                "ziyaret"
+                "belli",
+                "eşleşmeleri",
+                "eşleşti"
               ],
               "shortAtmosphere": "içeride kabaran gündelik politik basınç"
             },
             {
-              "title": "Toyota RAV4 Hybrid Türkiye Satış Fiyatı Belli Oldu: İşte 2026 RAV4 Fiyatları ve Paketleri",
+              "title": "HPV aşısında iki doz mu, üç doz mu? 438 kişilik araştırmanın sonuçları açıklandı",
               "source": "BirGün",
               "category": "news",
-              "url": "https://www.birgun.net/haber/toyota-rav4-hybrid-turkiye-satis-fiyati-belli-oldu-iste-2026-rav4-fiyatlari-ve-paketleri-754006",
-              "publishedAt": "Fri, 25 Dec 2026 14:27:00 +0300",
+              "url": "https://www.birgun.net/haber/hpv-asisinda-iki-doz-mu-uc-doz-mu-438-kisilik-arastirmanin-sonuclari-aciklandi-754012",
+              "publishedAt": "Fri, 25 Dec 2026 15:06:00 +0300",
               "moodTags": [
                 "anger",
                 "fatigue",
@@ -5567,13 +5600,17 @@
                 "tenderness": 2,
                 "fatigue": 10,
                 "absurdity": 0,
-                "clarity": 0,
+                "clarity": 2,
                 "desire": 0,
                 "hope": 3
               },
               "keywords": [
-                "bin",
-                "milyon"
+                "doz",
+                "iki",
+                "açıklandı",
+                "açısından",
+                "antikor",
+                "araştırmada"
               ],
               "shortAtmosphere": "içeride kabaran gündelik politik basınç"
             },
@@ -5733,6 +5770,36 @@
               "shortAtmosphere": "açılan sergi duvarı ve görüntü basıncı"
             },
             {
+              "title": "Bu Demir Çağ Yerleşiminde Çocuklar Uzakta Büyümüş",
+              "source": "Arkeofili",
+              "category": "science_culture",
+              "url": "https://arkeofili.com/bu-demir-cag-yerlesiminde-cocuklar-uzakta-buyumus/",
+              "publishedAt": "Fri, 25 Dec 2026 12:13:43 +0000",
+              "moodTags": [
+                "clarity",
+                "melancholy",
+                "tenderness"
+              ],
+              "moodScores": {
+                "melancholy": 4,
+                "anger": 0,
+                "tenderness": 4,
+                "fatigue": 0,
+                "absurdity": 0,
+                "clarity": 10,
+                "desire": 2,
+                "hope": 4
+              },
+              "keywords": [
+                "başka",
+                "bölgede",
+                "burada",
+                "çocuktan",
+                "dokuz"
+              ],
+              "shortAtmosphere": "açılan derin zaman ve bilgi kırıntısı"
+            },
+            {
               "title": "Mezopotamyalılar İlk Ticaret Ağlarını Nasıl Kurdu?",
               "source": "Arkeofili",
               "category": "science_culture",
@@ -5845,37 +5912,6 @@
                 "boyunca",
                 "burada",
                 "geçtikten"
-              ],
-              "shortAtmosphere": "açılan derin zaman ve bilgi kırıntısı"
-            },
-            {
-              "title": "2026 Yılında Dünyanın 10 Arkeolojik Keşfi",
-              "source": "Arkeofili",
-              "category": "science_culture",
-              "url": "https://arkeofili.com/2026-yilinda-dunyanin-10-arkeolojik-kesfi/",
-              "publishedAt": "Thu, 24 Dec 2026 06:00:13 +0000",
-              "moodTags": [
-                "clarity",
-                "melancholy",
-                "hope"
-              ],
-              "moodScores": {
-                "melancholy": 4,
-                "anger": 0,
-                "tenderness": 2,
-                "fatigue": 2,
-                "absurdity": 0,
-                "clarity": 10,
-                "desire": 0,
-                "hope": 4
-              },
-              "keywords": [
-                "birbirinden",
-                "bulguların",
-                "burada",
-                "çapında",
-                "çıkan",
-                "çıkarıldığı"
               ],
               "shortAtmosphere": "açılan derin zaman ve bilgi kırıntısı"
             },
@@ -6187,7 +6223,7 @@
               "desire": 4,
               "hope": 3
             },
-            "summary": "category=news; items=8; influence=pressure,mood_pressure; mood=fatigue,anger,melancholy; safe_terms=basınç,gündelik,politik,ağırlaşan,içeride,kabaran; weights=aesthetic:0.14,conceptual:0.33,rhythm:0.43,pressure:1 | category=art; items=5; influence=aesthetic_learning,image_expansion; mood=clarity,desire,hope; safe_terms=basıncı,duvarı,görüntü,sergi,açılan,farklı; weights=aesthetic:1,conceptual:0.71,rhythm:0.5,pressure:0.19 | category=science_culture; items=5; influence=conceptual_drift,vocabulary_learning; mood=clarity,hope,melancholy; safe_terms=açılan,bilgi,derin,kırıntısı,zaman,burada; weights=aesthetic:0.34,conceptual:1,rhythm:0.29,pressure:0.22 | category=entertainment; items=5; influence=rhythm_shift,attention_shift; mood=clarity,absurdity,desire; safe_terms=ışık,sahne,yapay,yüz,açılan,tuhaflaşan; weights=aesthetic:0.61,conceptual:0.44,rhythm:1,pressure:0.27 | category=life; items=5; influence=memory_association,attention_shift; mood=tenderness,desire,hope; safe_terms=gündelik,içi,şehir,temas,yumuşayan,and; weights=aesthetic:0.5,conceptual:0.32,rhythm:0.48,pressure:0.22",
+            "summary": "category=news; items=8; influence=pressure,mood_pressure; mood=fatigue,anger,melancholy; safe_terms=basınç,gündelik,politik,ağırlaşan,içeride,kabaran; weights=aesthetic:0.15,conceptual:0.33,rhythm:0.43,pressure:1 | category=art; items=5; influence=aesthetic_learning,image_expansion; mood=clarity,desire,hope; safe_terms=basıncı,duvarı,görüntü,sergi,açılan,farklı; weights=aesthetic:1,conceptual:0.71,rhythm:0.5,pressure:0.19 | category=science_culture; items=5; influence=conceptual_drift,vocabulary_learning; mood=clarity,hope,melancholy; safe_terms=açılan,bilgi,derin,kırıntısı,zaman,burada; weights=aesthetic:0.35,conceptual:1,rhythm:0.29,pressure:0.21 | category=entertainment; items=5; influence=rhythm_shift,attention_shift; mood=clarity,absurdity,desire; safe_terms=ışık,sahne,yapay,yüz,açılan,tuhaflaşan; weights=aesthetic:0.61,conceptual:0.44,rhythm:1,pressure:0.27 | category=life; items=5; influence=memory_association,attention_shift; mood=tenderness,desire,hope; safe_terms=gündelik,içi,şehir,temas,yumuşayan,and; weights=aesthetic:0.5,conceptual:0.32,rhythm:0.48,pressure:0.22",
             "fragments": [
               "basınç",
               "gündelik",
@@ -6197,8 +6233,8 @@
               "kabaran",
               "açıcı",
               "açık",
-              "açıklamada",
-              "adayı"
+              "açıklandı",
+              "açısından"
             ],
             "leakageWords": [
               "basınç",
@@ -6209,16 +6245,16 @@
               "kabaran",
               "açıcı",
               "açık",
-              "açıklamada",
+              "açıklandı",
+              "açısından",
               "adayı",
-              "adil",
-              "ajansına",
+              "alanında",
               "basıncı",
               "duvarı"
             ],
             "learningFragments": [
               "category=art; items=5; influence=aesthetic_learning,image_expansion; mood=clarity,desire,hope; safe_terms=basıncı,duvarı,görüntü,sergi,açılan,farklı; weights=aesthetic:1,conceptual:0.71,rhythm:0.5,pressure:0.19",
-              "category=science_culture; items=5; influence=conceptual_drift,vocabulary_learning; mood=clarity,hope,melancholy; safe_terms=açılan,bilgi,derin,kırıntısı,zaman,burada; weights=aesthetic:0.34,conceptual:1,rhythm:0.29,pressure:0.22",
+              "category=science_culture; items=5; influence=conceptual_drift,vocabulary_learning; mood=clarity,hope,melancholy; safe_terms=açılan,bilgi,derin,kırıntısı,zaman,burada; weights=aesthetic:0.35,conceptual:1,rhythm:0.29,pressure:0.21",
               "category=entertainment; items=5; influence=rhythm_shift,attention_shift; mood=clarity,absurdity,desire; safe_terms=ışık,sahne,yapay,yüz,açılan,tuhaflaşan; weights=aesthetic:0.61,conceptual:0.44,rhythm:1,pressure:0.27",
               "category=life; items=5; influence=memory_association,attention_shift; mood=tenderness,desire,hope; safe_terms=gündelik,içi,şehir,temas,yumuşayan,and; weights=aesthetic:0.5,conceptual:0.32,rhythm:0.48,pressure:0.22"
             ]
@@ -6240,14 +6276,12 @@
                 "kabaran",
                 "açıcı",
                 "açık",
-                "açıklamada",
+                "açıklandı",
+                "açısından",
                 "adayı",
-                "adil",
-                "ajansına"
+                "alanında"
               ],
-              "novelty_terms": [
-                "ajansına"
-              ],
+              "novelty_terms": [],
               "repeated_terms": [
                 "basınç",
                 "gündelik",
@@ -6264,11 +6298,11 @@
                 "anger",
                 "melancholy"
               ],
-              "aesthetic_weight": 0.14,
+              "aesthetic_weight": 0.15,
               "conceptual_weight": 0.33,
               "rhythm_weight": 0.43,
               "pressure_weight": 1,
-              "summary_for_prompt": "category=news; items=8; influence=pressure,mood_pressure; mood=fatigue,anger,melancholy; safe_terms=basınç,gündelik,politik,ağırlaşan,içeride,kabaran; weights=aesthetic:0.14,conceptual:0.33,rhythm:0.43,pressure:1"
+              "summary_for_prompt": "category=news; items=8; influence=pressure,mood_pressure; mood=fatigue,anger,melancholy; safe_terms=basınç,gündelik,politik,ağırlaşan,içeride,kabaran; weights=aesthetic:0.15,conceptual:0.33,rhythm:0.43,pressure:1"
             },
             {
               "category": "art",
@@ -6333,10 +6367,11 @@
                 "alan",
                 "avlanmayı",
                 "balık",
-                "birbirinden"
+                "başka"
               ],
               "novelty_terms": [
-                "ağlarının"
+                "ağlarının",
+                "başka"
               ],
               "repeated_terms": [
                 "açılan",
@@ -6354,11 +6389,11 @@
                 "hope",
                 "melancholy"
               ],
-              "aesthetic_weight": 0.34,
+              "aesthetic_weight": 0.35,
               "conceptual_weight": 1,
               "rhythm_weight": 0.29,
-              "pressure_weight": 0.22,
-              "summary_for_prompt": "category=science_culture; items=5; influence=conceptual_drift,vocabulary_learning; mood=clarity,hope,melancholy; safe_terms=açılan,bilgi,derin,kırıntısı,zaman,burada; weights=aesthetic:0.34,conceptual:1,rhythm:0.29,pressure:0.22"
+              "pressure_weight": 0.21,
+              "summary_for_prompt": "category=science_culture; items=5; influence=conceptual_drift,vocabulary_learning; mood=clarity,hope,melancholy; safe_terms=açılan,bilgi,derin,kırıntısı,zaman,burada; weights=aesthetic:0.35,conceptual:1,rhythm:0.29,pressure:0.21"
             },
             {
               "category": "entertainment",
@@ -6461,7 +6496,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://arkeofili.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:45.778Z",
+              "lastCheckedAt": "2026-12-25T13:28:03.250Z",
               "attemptedUrls": [
                 "https://arkeofili.com/feed/"
               ],
@@ -6477,7 +6512,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://evrimagaci.org/rss.xml",
-              "lastCheckedAt": "2026-12-25T12:01:45.779Z",
+              "lastCheckedAt": "2026-12-25T13:28:03.252Z",
               "attemptedUrls": [
                 "https://evrimagaci.org/rss.xml"
               ],
@@ -6493,7 +6528,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://altyazi.net/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:45.780Z",
+              "lastCheckedAt": "2026-12-25T13:28:03.253Z",
               "attemptedUrls": [
                 "https://altyazi.net/feed/"
               ],
@@ -6509,7 +6544,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.otekisinema.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:45.957Z",
+              "lastCheckedAt": "2026-12-25T13:28:03.394Z",
               "attemptedUrls": [
                 "https://www.otekisinema.com/feed/"
               ],
@@ -6525,7 +6560,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.bagimsizsinema.com/feed",
-              "lastCheckedAt": "2026-12-25T12:01:46.750Z",
+              "lastCheckedAt": "2026-12-25T13:28:04.014Z",
               "attemptedUrls": [
                 "https://www.bagimsizsinema.com/feed"
               ],
@@ -6541,7 +6576,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://artdogistanbul.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:46.787Z",
+              "lastCheckedAt": "2026-12-25T13:28:04.050Z",
               "attemptedUrls": [
                 "https://artdogistanbul.com/feed/"
               ],
@@ -6557,7 +6592,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://argonotlar.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:46.845Z",
+              "lastCheckedAt": "2026-12-25T13:28:04.248Z",
               "attemptedUrls": [
                 "https://argonotlar.com/feed/"
               ],
@@ -6573,7 +6608,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.arkitera.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:47.921Z",
+              "lastCheckedAt": "2026-12-25T13:28:04.661Z",
               "attemptedUrls": [
                 "https://www.arkitera.com/feed/"
               ],
@@ -6589,7 +6624,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.artkolik.net/feed",
-              "lastCheckedAt": "2026-12-25T12:01:48.066Z",
+              "lastCheckedAt": "2026-12-25T13:28:05.215Z",
               "attemptedUrls": [
                 "https://www.artkolik.net/feed"
               ],
@@ -6605,7 +6640,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://terrabayt.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:48.111Z",
+              "lastCheckedAt": "2026-12-25T13:28:05.990Z",
               "attemptedUrls": [
                 "https://terrabayt.com/feed/"
               ],
@@ -6621,7 +6656,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.nouvart.net/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:49.034Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.136Z",
               "attemptedUrls": [
                 "https://www.nouvart.net/feed/"
               ],
@@ -6637,7 +6672,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://feeds2.feedburner.com/itsnicethat/SlXC",
-              "lastCheckedAt": "2026-12-25T12:01:49.279Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.500Z",
               "attemptedUrls": [
                 "https://feeds2.feedburner.com/itsnicethat/SlXC"
               ],
@@ -6653,7 +6688,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://thecreativeindependent.com/feed.xml",
-              "lastCheckedAt": "2026-12-25T12:01:49.745Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.641Z",
               "attemptedUrls": [
                 "https://thecreativeindependent.com/feed.xml"
               ],
@@ -6669,7 +6704,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://bantmag.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:49.765Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.647Z",
               "attemptedUrls": [
                 "https://bantmag.com/feed/"
               ],
@@ -6685,7 +6720,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://manifold.press/rss",
-              "lastCheckedAt": "2026-12-25T12:01:50.000Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.741Z",
               "attemptedUrls": [
                 "https://manifold.press/rss"
               ],
@@ -6701,7 +6736,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://playtusu.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:50.015Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.783Z",
               "attemptedUrls": [
                 "https://playtusu.com/feed/"
               ],
@@ -6717,7 +6752,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.vesaire.press/rss/",
-              "lastCheckedAt": "2026-12-25T12:01:50.099Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.904Z",
               "attemptedUrls": [
                 "https://vesaire.press/feed/"
               ],
@@ -6733,7 +6768,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://feeds.bbci.co.uk/turkce/rss.xml",
-              "lastCheckedAt": "2026-12-25T12:01:50.877Z",
+              "lastCheckedAt": "2026-12-25T13:28:07.432Z",
               "attemptedUrls": [
                 "https://feeds.bbci.co.uk/turkce/rss.xml"
               ],
@@ -6749,7 +6784,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.birgun.net/rss/home",
-              "lastCheckedAt": "2026-12-25T12:01:50.903Z",
+              "lastCheckedAt": "2026-12-25T13:28:07.435Z",
               "attemptedUrls": [
                 "https://www.birgun.net/rss/home"
               ],
@@ -6765,7 +6800,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.diken.com.tr/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:50.976Z",
+              "lastCheckedAt": "2026-12-25T13:28:07.515Z",
               "attemptedUrls": [
                 "https://www.diken.com.tr/feed/"
               ],
@@ -6781,7 +6816,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.radikal.com.tr/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:51.047Z",
+              "lastCheckedAt": "2026-12-25T13:28:07.581Z",
               "attemptedUrls": [
                 "https://www.radikal.com.tr/feed/"
               ],
@@ -6797,7 +6832,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.cumhuriyet.com.tr/rss",
-              "lastCheckedAt": "2026-12-25T12:01:51.177Z",
+              "lastCheckedAt": "2026-12-25T13:28:07.624Z",
               "attemptedUrls": [
                 "https://www.cumhuriyet.com.tr/rss/son_dakika.xml"
               ],
@@ -6813,7 +6848,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://istanbullife.com.tr/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:51.263Z",
+              "lastCheckedAt": "2026-12-25T13:28:07.801Z",
               "attemptedUrls": [
                 "https://istanbullife.com.tr/feed/"
               ],
@@ -6968,12 +7003,32 @@
       },
       "source_digest": {
         "date": "2026-12-25",
-        "generated_at": "2026-12-25T12:02:01.524Z",
+        "generated_at": "2026-12-25T13:28:17.808Z",
         "provider": "openai",
         "model": "gpt-4.1-mini",
         "fallback_reason": null,
         "private_factual_digest": {
           "items": [
+            {
+              "source_title": "Özgür Özel ziyareti sonrasında Mansur Yavaş: 'Parti değişikliği söz konusu değil'",
+              "url": "https://www.bbc.com/turkce/articles/cqm22e840pdxo?at_medium=RSS&at_campaign=rss",
+              "source_name": "BBC Türkçe",
+              "category": "news",
+              "factual_summary": "Özgür Özel ziyareti sonrasında Mansur Yavaş: 'Parti değişikliği söz konusu değil'",
+              "detected_entities": [
+                "Özgür",
+                "Özel",
+                "Mansur",
+                "Yavaş",
+                "Parti"
+              ],
+              "topics": [
+                "bağımsız",
+                "başkanıyla",
+                "beş",
+                "birlikte"
+              ]
+            },
             {
               "source_title": "Kişisel verileri yaymakla suçlanan İmamoğlu: 'Kamuya açık olmayan bir şeyi ifşa etmiş değilim'",
               "url": "https://www.bbc.com/turkce/articles/c83vvldve99po?at_medium=RSS&at_campaign=rss",
@@ -7013,42 +7068,21 @@
               ]
             },
             {
-              "source_title": "Yapay zeka çağında öğrenciler için adil sınav mümkün mü, neler yapılabilir?",
-              "url": "https://www.bbc.com/turkce/articles/cmg44yvg6gv7o?at_medium=RSS&at_campaign=rss",
+              "source_title": "Dünyanın sarsılmaz görünen güçleri neden sanıldığından daha kırılgan olabilir?",
+              "url": "https://www.bbc.com/turkce/articles/cqkggr4w08jxo?at_medium=RSS&at_campaign=rss",
               "source_name": "BBC Türkçe",
               "category": "news",
-              "factual_summary": "Yapay zeka çağında öğrenciler için adil sınav mümkün mü, neler yapılabilir?",
+              "factual_summary": "Dünyanın sarsılmaz görünen güçleri neden sanıldığından daha kırılgan olabilir?",
               "detected_entities": [
-                "Yapay"
+                "Dünyanın"
               ],
               "topics": [
-                "zeka",
-                "adil",
-                "benimsemeye",
-                "buna",
-                "çaba",
-                "çağında"
-              ]
-            },
-            {
-              "source_title": "Reuters: Türkiye S-400'leri Endonezya'ya transfer ediyor",
-              "url": "https://www.bbc.com/turkce/articles/cr1554l0j4y8o?at_medium=RSS&at_campaign=rss",
-              "source_name": "BBC Türkçe",
-              "category": "news",
-              "factual_summary": "Reuters: Türkiye S-400'leri Endonezya'ya transfer ediyor",
-              "detected_entities": [
-                "Reuters",
-                "Türkiye",
-                "S-400'leri",
-                "Endonezya'ya"
-              ],
-              "topics": [
-                "açıklamada",
-                "ajansına",
-                "başlamasının",
-                "beklendiğini",
-                "ediyor",
-                "etmeye"
+                "kırılgan",
+                "neden",
+                "sanıldığından",
+                "anlatıyor",
+                "çıkarak",
+                "görünen"
               ]
             },
             {
@@ -7088,45 +7122,37 @@
               ]
             },
             {
-              "source_title": "Mansur Yavaş'tan Özgür Özel'e ziyaret: Açıklama yaptı",
-              "url": "https://www.birgun.net/haber/mansur-yavas-tan-ozgur-ozel-e-ziyaret-aciklama-yapti-754007",
+              "source_title": "Türkiye Kupası'nda son 16 eşleşmeleri belli oldu",
+              "url": "https://www.birgun.net/haber/turkiye-kupasi-nda-son-16-eslesmeleri-belli-oldu-754011",
               "source_name": "BirGün",
               "category": "news",
-              "factual_summary": "Mansur Yavaş'tan Özgür Özel'e ziyaret: Açıklama yaptı",
+              "factual_summary": "Türkiye Kupası'nda son 16 eşleşmeleri belli oldu",
               "detected_entities": [
-                "Mansur",
-                "Yavaş'tan",
-                "Özgür",
-                "Özel'e",
-                "Açıklama"
+                "Türkiye",
+                "Kupası'nda"
               ],
               "topics": [
-                "yaptı",
-                "ziyaret"
+                "belli",
+                "eşleşmeleri",
+                "eşleşti"
               ]
             },
             {
-              "source_title": "Toyota RAV4 Hybrid Türkiye Satış Fiyatı Belli Oldu: İşte 2026 RAV4 Fiyatları ve Paketleri",
-              "url": "https://www.birgun.net/haber/toyota-rav4-hybrid-turkiye-satis-fiyati-belli-oldu-iste-2026-rav4-fiyatlari-ve-paketleri-754006",
+              "source_title": "HPV aşısında iki doz mu, üç doz mu? 438 kişilik araştırmanın sonuçları açıklandı",
+              "url": "https://www.birgun.net/haber/hpv-asisinda-iki-doz-mu-uc-doz-mu-438-kisilik-arastirmanin-sonuclari-aciklandi-754012",
               "source_name": "BirGün",
               "category": "news",
-              "factual_summary": "Toyota RAV4 Hybrid Türkiye Satış Fiyatı Belli Oldu: İşte 2026 RAV4 Fiyatları ve Paketleri",
+              "factual_summary": "HPV aşısında iki doz mu, üç doz mu? 438 kişilik araştırmanın sonuçları açıklandı",
               "detected_entities": [
-                "Toyota",
-                "RAV4",
-                "Hybrid",
-                "Türkiye",
-                "Satış",
-                "Fiyatı",
-                "Belli",
-                "Oldu",
-                "İşte",
-                "Fiyatları",
-                "Paketleri"
+                "HPV"
               ],
               "topics": [
-                "bin",
-                "milyon"
+                "doz",
+                "iki",
+                "açıklandı",
+                "açısından",
+                "antikor",
+                "araştırmada"
               ]
             },
             {
@@ -7241,6 +7267,29 @@
               ]
             },
             {
+              "source_title": "Bu Demir Çağ Yerleşiminde Çocuklar Uzakta Büyümüş",
+              "url": "https://arkeofili.com/bu-demir-cag-yerlesiminde-cocuklar-uzakta-buyumus/",
+              "source_name": "Arkeofili",
+              "category": "science_culture",
+              "factual_summary": "Bu Demir Çağ Yerleşiminde Çocuklar Uzakta Büyümüş",
+              "detected_entities": [
+                "Bu",
+                "Demir",
+                "Çağ",
+                "Yerleşiminde",
+                "Çocuklar",
+                "Uzakta",
+                "Büyümüş"
+              ],
+              "topics": [
+                "başka",
+                "bölgede",
+                "burada",
+                "çocuktan",
+                "dokuz"
+              ]
+            },
+            {
               "source_title": "Mezopotamyalılar İlk Ticaret Ağlarını Nasıl Kurdu?",
               "url": "https://arkeofili.com/mezopotamyalilar-ilk-ticaret-aglarini-nasil-kurdu/",
               "source_name": "Arkeofili",
@@ -7326,27 +7375,6 @@
                 "boyunca",
                 "burada",
                 "geçtikten"
-              ]
-            },
-            {
-              "source_title": "2026 Yılında Dünyanın 10 Arkeolojik Keşfi",
-              "url": "https://arkeofili.com/2026-yilinda-dunyanin-10-arkeolojik-kesfi/",
-              "source_name": "Arkeofili",
-              "category": "science_culture",
-              "factual_summary": "2026 Yılında Dünyanın 10 Arkeolojik Keşfi",
-              "detected_entities": [
-                "Yılında",
-                "Dünyanın",
-                "Arkeolojik",
-                "Keşfi"
-              ],
-              "topics": [
-                "birbirinden",
-                "bulguların",
-                "burada",
-                "çapında",
-                "çıkan",
-                "çıkarıldığı"
               ]
             },
             {
@@ -7581,7 +7609,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://arkeofili.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:45.778Z",
+              "lastCheckedAt": "2026-12-25T13:28:03.250Z",
               "attemptedUrls": [
                 "https://arkeofili.com/feed/"
               ],
@@ -7597,7 +7625,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://evrimagaci.org/rss.xml",
-              "lastCheckedAt": "2026-12-25T12:01:45.779Z",
+              "lastCheckedAt": "2026-12-25T13:28:03.252Z",
               "attemptedUrls": [
                 "https://evrimagaci.org/rss.xml"
               ],
@@ -7613,7 +7641,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://altyazi.net/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:45.780Z",
+              "lastCheckedAt": "2026-12-25T13:28:03.253Z",
               "attemptedUrls": [
                 "https://altyazi.net/feed/"
               ],
@@ -7629,7 +7657,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.otekisinema.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:45.957Z",
+              "lastCheckedAt": "2026-12-25T13:28:03.394Z",
               "attemptedUrls": [
                 "https://www.otekisinema.com/feed/"
               ],
@@ -7645,7 +7673,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.bagimsizsinema.com/feed",
-              "lastCheckedAt": "2026-12-25T12:01:46.750Z",
+              "lastCheckedAt": "2026-12-25T13:28:04.014Z",
               "attemptedUrls": [
                 "https://www.bagimsizsinema.com/feed"
               ],
@@ -7661,7 +7689,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://artdogistanbul.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:46.787Z",
+              "lastCheckedAt": "2026-12-25T13:28:04.050Z",
               "attemptedUrls": [
                 "https://artdogistanbul.com/feed/"
               ],
@@ -7677,7 +7705,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://argonotlar.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:46.845Z",
+              "lastCheckedAt": "2026-12-25T13:28:04.248Z",
               "attemptedUrls": [
                 "https://argonotlar.com/feed/"
               ],
@@ -7693,7 +7721,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.arkitera.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:47.921Z",
+              "lastCheckedAt": "2026-12-25T13:28:04.661Z",
               "attemptedUrls": [
                 "https://www.arkitera.com/feed/"
               ],
@@ -7709,7 +7737,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.artkolik.net/feed",
-              "lastCheckedAt": "2026-12-25T12:01:48.066Z",
+              "lastCheckedAt": "2026-12-25T13:28:05.215Z",
               "attemptedUrls": [
                 "https://www.artkolik.net/feed"
               ],
@@ -7725,7 +7753,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://terrabayt.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:48.111Z",
+              "lastCheckedAt": "2026-12-25T13:28:05.990Z",
               "attemptedUrls": [
                 "https://terrabayt.com/feed/"
               ],
@@ -7741,7 +7769,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.nouvart.net/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:49.034Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.136Z",
               "attemptedUrls": [
                 "https://www.nouvart.net/feed/"
               ],
@@ -7757,7 +7785,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://feeds2.feedburner.com/itsnicethat/SlXC",
-              "lastCheckedAt": "2026-12-25T12:01:49.279Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.500Z",
               "attemptedUrls": [
                 "https://feeds2.feedburner.com/itsnicethat/SlXC"
               ],
@@ -7773,7 +7801,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://thecreativeindependent.com/feed.xml",
-              "lastCheckedAt": "2026-12-25T12:01:49.745Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.641Z",
               "attemptedUrls": [
                 "https://thecreativeindependent.com/feed.xml"
               ],
@@ -7789,7 +7817,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://bantmag.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:49.765Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.647Z",
               "attemptedUrls": [
                 "https://bantmag.com/feed/"
               ],
@@ -7805,7 +7833,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://manifold.press/rss",
-              "lastCheckedAt": "2026-12-25T12:01:50.000Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.741Z",
               "attemptedUrls": [
                 "https://manifold.press/rss"
               ],
@@ -7821,7 +7849,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://playtusu.com/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:50.015Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.783Z",
               "attemptedUrls": [
                 "https://playtusu.com/feed/"
               ],
@@ -7837,7 +7865,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.vesaire.press/rss/",
-              "lastCheckedAt": "2026-12-25T12:01:50.099Z",
+              "lastCheckedAt": "2026-12-25T13:28:06.904Z",
               "attemptedUrls": [
                 "https://vesaire.press/feed/"
               ],
@@ -7853,7 +7881,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://feeds.bbci.co.uk/turkce/rss.xml",
-              "lastCheckedAt": "2026-12-25T12:01:50.877Z",
+              "lastCheckedAt": "2026-12-25T13:28:07.432Z",
               "attemptedUrls": [
                 "https://feeds.bbci.co.uk/turkce/rss.xml"
               ],
@@ -7869,7 +7897,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.birgun.net/rss/home",
-              "lastCheckedAt": "2026-12-25T12:01:50.903Z",
+              "lastCheckedAt": "2026-12-25T13:28:07.435Z",
               "attemptedUrls": [
                 "https://www.birgun.net/rss/home"
               ],
@@ -7885,7 +7913,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.diken.com.tr/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:50.976Z",
+              "lastCheckedAt": "2026-12-25T13:28:07.515Z",
               "attemptedUrls": [
                 "https://www.diken.com.tr/feed/"
               ],
@@ -7901,7 +7929,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.radikal.com.tr/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:51.047Z",
+              "lastCheckedAt": "2026-12-25T13:28:07.581Z",
               "attemptedUrls": [
                 "https://www.radikal.com.tr/feed/"
               ],
@@ -7917,7 +7945,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://www.cumhuriyet.com.tr/rss",
-              "lastCheckedAt": "2026-12-25T12:01:51.177Z",
+              "lastCheckedAt": "2026-12-25T13:28:07.624Z",
               "attemptedUrls": [
                 "https://www.cumhuriyet.com.tr/rss/son_dakika.xml"
               ],
@@ -7933,7 +7961,7 @@
               "status": "ok",
               "item_count": 6,
               "usedUrl": "https://istanbullife.com.tr/feed/",
-              "lastCheckedAt": "2026-12-25T12:01:51.263Z",
+              "lastCheckedAt": "2026-12-25T13:28:07.801Z",
               "attemptedUrls": [
                 "https://istanbullife.com.tr/feed/"
               ],
@@ -7944,73 +7972,69 @@
         },
         "public_poetic_digest": {
           "safe_vocabulary_candidates": [
-            "adalet",
-            "bilgi",
-            "bilim",
-            "çağ",
-            "dava",
-            "doğa",
-            "duygu",
-            "etki",
-            "gelişim",
-            "görsel",
-            "haber",
-            "halk",
-            "insan",
-            "işaret",
-            "işlem",
-            "müzik",
-            "oyun",
+            "güven",
             "politik",
+            "ağırlaşma",
+            "öfke",
+            "arzu",
+            "melankoli",
+            "umut",
+            "açıklık",
+            "tutku",
+            "sağlık",
+            "araştırma",
             "sanat",
-            "sınav",
-            "süreç",
-            "teknoloji",
+            "sergi",
+            "müzik",
             "tarih",
-            "toplum"
+            "bilgi",
+            "çeşitlilik",
+            "doğa",
+            "iklim",
+            "oyun",
+            "eğlence",
+            "güç",
+            "kırılganlık",
+            "çocuk"
           ],
           "conceptual_drifts": [
-            "gündelik yaşamda politik baskının artması",
-            "bilginin paylaşımı ve gizliliği",
-            "teknolojinin eğitim ve adalet üzerindeki etkisi",
-            "doğa ve iklim değişikliği umutları"
+            "güç algısının kırılganlıkla değişmesi ve umut arayışı",
+            "tarih ve kültürel mirasın bilgi ve melankoli duygularını uyandırması"
           ],
           "aesthetic_cues": [
-            "açılan sergi duvarı ve görüntü baskısı",
-            "tuhaflaşan sahne atmosferi"
+            "ağırlaşan ve kabaran atmosferlerde melankoli ve öfke tonları",
+            "açılan sergi ve sahnelerde açıklık, arzu ve umut ışıkları",
+            "tarihsel ve kültürel anlatımlarda melankoli ve hassasiyet",
+            "yumuşayan gündelik temalarda şefkat ve umut"
           ],
-          "rhythm_cues": [
-            "yavaşlayan ve derinleşen bilgi akışı",
-            "dönemsel ve kuşaklar arası geçişler",
-            "dikkati yoğunlaştıran görsel ve işitsel hareketler"
-          ],
+          "rhythm_cues": [],
           "attention_shifts": [
-            "politik ve sosyal baskıdan sanata ve bilime geçiş",
-            "gündelikten derin zamana kayış",
-            "görselden işitsel ve duygusal odaklara dönüş",
-            "bireyselden toplumsala yönelim"
+            "güç ve kırılganlık kavramlarından doğa ve iklime yönelim",
+            "sağlık araştırmalarından tarihsel bilgilere kayış",
+            "eğlence ve oyun alanına odaklanma"
           ],
           "image_expansion_candidates": [
-            "doğa ve iklim görselleri",
-            "sanat sergilerinden sahneler",
-            "politik toplantı ve halk görüntüleri",
-            "müzik ve konser atmosferleri"
+            "politik baskının yoğun yüzleri ve kalabalıklar",
+            "sanat sergilerindeki ışık ve renk oyunları",
+            "tarihsel alanların doğa ile iç içe görüntüleri",
+            "müzik sahnelerinin hareketli ve tutkulu atmosferi",
+            "doğa ve iklimle ilgili umut verici gelişmelerin canlı imgeleri",
+            "eğlence dünyasının parlak ve çekici ışıkları"
           ],
           "sentence_moves": [
-            "bilgi ve duygu arasındaki ilişkiyi kurar",
-            "görsel ve işitsel unsurlarla atmosfer yaratır",
-            "toplumsal ve bireysel etkileri vurgular",
-            "dikkati farklı alanlara yönlendirir"
+            "politik haberlerde yoğun duygu ve baskı hissini yansıtma",
+            "tarihsel içeriklerde melankoli ve derinlik hissi verme",
+            "eğlence ve oyun haberlerinde yumuşaklık ve arzu yaratma"
           ],
           "internalized_effect": [
-            "derin düşünce ve farkındalık",
-            "duygusal yoğunluk ve empati",
-            "merak ve öğrenme isteği",
-            "sanatsal ve kültürel duyarlılık"
+            "sanat ve kültürle gelen açıklık ve umut duygusu",
+            "tarihsel bilginin uyandırdığı melankoli ve hassasiyet",
+            "doğa ve iklim gelişmelerinin verdiği umut",
+            "eğlence ve oyun alanının sunduğu yumuşaklık ve arzu"
           ],
           "rejected_unsafe_terms": [
-            "raw_entity_or_source:10",
-            "repeated_abstract_term:5"
+            "repeated_abstract_term:6",
+            "raw_entity_or_source:11"
           ],
           "do_not_surface_terms": [
             "yorgunluk",
@@ -8066,18 +8090,18 @@
               "kabaran",
               "açıcı",
               "açık",
-              "açıklamada",
+              "açıklandı",
+              "açısından",
               "adayı",
-              "adil",
-              "ajansına"
+              "alanında"
             ],
             "novelty_terms": [
               "açıcı",
               "açık",
-              "açıklamada",
+              "açıklandı",
+              "açısından",
               "adayı",
-              "adil",
-              "ajansına"
+              "alanında"
             ],
             "repeated_terms": [
               "basınç",
@@ -8088,19 +8112,20 @@
               "kabaran"
             ],
             "rejected_terms": [
-              "raw_entity_or_source:10",
-              "repeated_abstract_term:5"
+              "proper_or_source_name:1",
+              "repeated_abstract_term:6",
+              "raw_entity_or_source:11"
             ],
             "mood_bias": [
               "fatigue",
               "anger",
               "melancholy"
             ],
-            "aesthetic_weight": 0.14,
+            "aesthetic_weight": 0.15,
             "conceptual_weight": 0.33,
             "rhythm_weight": 0.43,
             "pressure_weight": 1,
-            "summary_for_prompt": "derin düşünce ve farkındalık; bilgi ve duygu arasındaki ilişkiyi kurar"
+            "summary_for_prompt": "sanat ve kültürle gelen açıklık ve umut duygusu; politik haberlerde yoğun duygu ve baskı hissini yansıtma"
           },
           {
             "category": "art",
@@ -8140,8 +8165,8 @@
               "farklı"
             ],
             "rejected_terms": [
-              "raw_entity_or_source:10",
-              "repeated_abstract_term:5"
+              "repeated_abstract_term:6",
+              "raw_entity_or_source:11"
             ],
             "mood_bias": [
               "clarity",
@@ -8152,7 +8177,7 @@
             "conceptual_weight": 0.71,
             "rhythm_weight": 0.5,
             "pressure_weight": 0.19,
-            "summary_for_prompt": "duygusal yoğunluk ve empati; görsel ve işitsel unsurlarla atmosfer yaratır"
+            "summary_for_prompt": "tarihsel bilginin uyandırdığı melankoli ve hassasiyet; tarihsel içeriklerde melankoli ve derinlik hissi verme"
           },
           {
             "category": "science_culture",
@@ -8172,16 +8197,16 @@
               "alan",
               "avlanmayı",
               "balık",
-              "birbirinden",
-              "adalet"
+              "başka",
+              "güven"
             ],
             "novelty_terms": [
               "ağlarının",
               "alan",
               "avlanmayı",
               "balık",
-              "birbirinden",
-              "adalet"
+              "başka",
+              "güven"
             ],
             "repeated_terms": [
               "açılan",
@@ -8192,19 +8217,19 @@
               "ait"
             ],
             "rejected_terms": [
-              "raw_entity_or_source:10",
-              "repeated_abstract_term:5"
+              "repeated_abstract_term:6",
+              "raw_entity_or_source:11"
             ],
             "mood_bias": [
               "clarity",
               "hope",
               "melancholy"
             ],
-            "aesthetic_weight": 0.34,
+            "aesthetic_weight": 0.35,
             "conceptual_weight": 1,
             "rhythm_weight": 0.29,
-            "pressure_weight": 0.22,
-            "summary_for_prompt": "merak ve öğrenme isteği; toplumsal ve bireysel etkileri vurgular"
+            "pressure_weight": 0.21,
+            "summary_for_prompt": "doğa ve iklim gelişmelerinin verdiği umut; eğlence ve oyun haberlerinde yumuşaklık ve arzu yaratma"
           },
           {
             "category": "entertainment",
@@ -8225,7 +8250,7 @@
               "akılda",
               "alıyor",
               "anlatısı",
-              "adalet"
+              "güven"
             ],
             "novelty_terms": [
               "açtı",
@@ -8233,7 +8258,7 @@
               "akılda",
               "alıyor",
               "anlatısı",
-              "adalet"
+              "güven"
             ],
             "repeated_terms": [
               "ışık",
@@ -8244,8 +8269,8 @@
               "tuhaflaşan"
             ],
             "rejected_terms": [
-              "raw_entity_or_source:10",
-              "repeated_abstract_term:5"
+              "repeated_abstract_term:6",
+              "raw_entity_or_source:11"
             ],
             "mood_bias": [
               "clarity",
@@ -8256,7 +8281,7 @@
             "conceptual_weight": 0.44,
             "rhythm_weight": 1,
             "pressure_weight": 0.27,
-            "summary_for_prompt": "sanatsal ve kültürel duyarlılık; dikkati farklı alanlara yönlendirir"
+            "summary_for_prompt": "eğlence ve oyun alanının sunduğu yumuşaklık ve arzu; politik haberlerde yoğun duygu ve baskı hissini yansıtma"
           },
           {
             "category": "life",
@@ -8274,19 +8299,19 @@
               "appealing",
               "array",
               "range",
-              "adalet",
-              "bilgi",
-              "bilim",
-              "çağ"
+              "güven",
+              "politik",
+              "ağırlaşma",
+              "öfke"
             ],
             "novelty_terms": [
               "appealing",
               "array",
               "range",
-              "adalet",
-              "bilgi",
-              "bilim",
-              "çağ"
+              "güven",
+              "politik",
+              "ağırlaşma",
+              "öfke"
             ],
             "repeated_terms": [
               "gündelik",
@@ -8300,8 +8325,8 @@
             ],
             "rejected_terms": [
               "proper_or_source_name:11",
-              "raw_entity_or_source:10",
-              "repeated_abstract_term:5"
+              "repeated_abstract_term:6",
+              "raw_entity_or_source:11"
             ],
             "mood_bias": [
               "tenderness",
@@ -8312,7 +8337,7 @@
             "conceptual_weight": 0.32,
             "rhythm_weight": 0.48,
             "pressure_weight": 0.22,
-            "summary_for_prompt": "derin düşünce ve farkındalık; bilgi ve duygu arasındaki ilişkiyi kurar"
+            "summary_for_prompt": "sanat ve kültürle gelen açıklık ve umut duygusu; tarihsel içeriklerde melankoli ve derinlik hissi verme"
           }
         ],
         "safety": {
@@ -8356,7 +8381,7 @@
         "object_focus": "bilgisayar ekranı",
         "movement": "odanın içinde kısa ve kararsız adımlar atıyor",
         "date": "2026-12-25",
-        "generated_at": "2026-12-25T12:02:01.590Z",
+        "generated_at": "2026-12-25T13:28:17.860Z",
         "wake_time": "08:00",
         "mood": "bir şeye uzanan",
         "energy": 0.52,
