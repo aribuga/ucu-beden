@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-27",
+  "source_date": "2026-12-27",
+  "generated_at": "2026-12-27T11:43:17.808Z",
+  "title": "afet sonrası beklememekle",
+  "dream_text": "Beklemek, bir kelime değil; gölgenin yanlış hatırlanmış hali. Yorgunluk dirsek teması gibi, absürtlüğün çizgisine dolanırken, ritim bozuk, sözler kırık—ama bilinç altında hâlâ korunaklı, bir güvenlik önlemi gibi. Kısa bir an, politik baskının yerini sanata bırakması, sessiz bir değişim. Bir ceketin cebinde unutulmuş anahtar, hatırlananla uydurulan arasındaki ince çizgide, söylenmeyenlerle dolu. Beklerken, içinde saklı kalan niyetler, beklemekle aynı gölgede; çözümden çok çağrı, yankıdan çok sitem.\n\nDuyguda hafif bir sızı; kuru sarkazmın ince çizgisinde kalıyor, panik ritmi bozmaya çalışırken, şefkatli bir hışırtı uzaklardan dokunuyor. Kırık cümleler, taşan kelimeler, gündelikten absürtlüğe geçiş gibi; bir şehrin yorulmuş sokaklarından geçerken, hafıza kırıntıları yol gösteriyor. Beklemek, beklememekle karışan bir tuhaflık; absürt, kırılgan, bir sesin gömülü kalışı gibi.",
+  "symbols": [
+    "beklemek",
+    "gölge",
+    "yorgunluk",
+    "absürtlük",
+    "cekete anahtar",
+    "politik baskı",
+    "sanat",
+    "panik"
+  ],
+  "mood_after": "duygusal olarak hafif yorgun, içten ama mesafeli",
+  "visual_prompt": "",
+  "image_path": null,
+  "memory_mutations": [
+    "beklemek sözü çözümlenmemiş gerilim olarak sürüyor",
+    "yorgunluk ve absürtlük arasındaki ince ilişki kalıyor",
+    "hatırlananla uydurulan iç içe geçmiş",
+    "politik baskıdan sanata geçiş hafifçe dikkat çekiyor",
+    "güvenlik önlemi alma ihtiyacı ritme sızıyor"
+  ],
+  "memory_selection": {
+    "mode": "dream",
+    "selected_trace_ids": [
+      "mem_2026-12-25_poem_avoidance_e6937af0d8f6",
+      "mem_2026-12-26_dream_dream_return_b120aeb7067a",
+      "mem_2026-12-19_daily_life_attention_d3ce7b7c9115"
+    ],
+    "direct_trace_ids": [
+      "mem_2026-12-25_poem_avoidance_e6937af0d8f6",
+      "mem_2026-12-26_dream_dream_return_b120aeb7067a"
+    ],
+    "indirect_trace_ids": [
+      "mem_2026-12-19_daily_life_attention_d3ce7b7c9115"
+    ],
+    "suppressed_trace_ids": [
+      "mem_2026-12-25_poem_avoidance_e6937af0d8f6"
+    ],
+    "prompt_fragments": [
+      "bekliyorum sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "Hatırlananla uydurulan bugün aynı ceketi giymiş gibi iç içe geçmiş.",
+      "Aklında kalan mesele: beklerken sözü çözümlenmemiş bir gerilim olarak kalıyor."
+    ],
+    "memory_prompt_fragments": [
+      "bekliyorum sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "Hatırlananla uydurulan bugün aynı ceketi giymiş gibi iç içe geçmiş.",
+      "Aklında kalan mesele: beklerken sözü çözümlenmemiş bir gerilim olarak kalıyor."
+    ]
+  },
+  "generation": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini",
+    "fallback_reason": null,
+    "surface_validation_passed": false,
+    "surface_violations": [
+      {
+        "kind": "canonical_walk_place_surface",
+        "severity": "warning",
+        "matches": [
+          "sokakları"
+        ]
+      },
+      {
+        "kind": "repeated_surface",
+        "severity": "severe",
+        "matches": [
+          "değil",
+          "yorgunluk",
+          "unutulmuş",
+          "arasında",
+          "hâlâ",
+          "sokakları",
+          "ince",
+          "kuru"
+        ]
+      },
+      {
+        "kind": "poem_surface_reuse",
+        "severity": "severe",
+        "matches": [
+          "değil",
+          "hâlâ",
+          "unutulmuş"
+        ]
+      }
+    ],
+    "retry_count": 2,
+    "blocked_surface_terms_count": 77,
+    "title_violation": false,
+    "home_place_leak_score": 12,
+    "repeated_phrase_score": 0,
+    "signature_ignored_from_analysis": true,
+    "surface_validation_status": "accepted_with_warning",
+    "language_validation_passed": true,
+    "language_violations": [
+      {
+        "field": "dream_text",
+        "kind": "english_ratio",
+        "severity": "warning",
+        "matches": [
+          "an"
+        ]
+      }
+    ],
+    "english_ratio": 0.001,
+    "language_retry_count": 0,
+    "publication": {
+      "policy_version": 1,
+      "publishable": true,
+      "status": "accepted_with_warning",
+      "reasons": [],
+      "warnings": [
+        "canonical_walk_place_surface",
+        "repeated_surface",
+        "poem_surface_reuse"
+      ]
+    }
+  }
+}
