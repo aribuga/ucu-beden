@@ -1,0 +1,776 @@
+{
+  "version": "2.0",
+  "source": "codex_external_intake",
+  "date": "2026-12-28",
+  "generated_at": "2026-12-28T04:13:18.000Z",
+  "timezone": "Europe/Istanbul",
+  "provider": "Codex",
+  "safety": "public-safe",
+  "counts": {
+    "scanned_mail_count": 8,
+    "full_body_count": 8,
+    "snippet_or_subject_count": 0,
+    "multipart_digest_count": 4,
+    "digest_items_count": 40,
+    "curated_rss_source_count": 2,
+    "curated_rss_recent_item_count": 0,
+    "main_item_count": 4,
+    "minor_residue_count": 6,
+    "repeated_signal_count": 4
+  },
+  "reading_summary": {
+    "plain_summary": "Son üç günde okunan iki yeni yazıdan biri iş ile oyun arasındaki süreyi, diğeri şiddeti anlatırken insanın sorumluluğunu hayvanlara yükleyen kelimeleri sorguluyordu. Kalan okumalar arasında yıl sonu şiirleri, bir kitabın içinden çıkan uçak bileti, eski bir filmin ardından yapılan yürüyüş, kış kutlamaları ve bir restoranın müşterisini yeniden ağırlayabilmesi için gereken koşullar vardı.",
+    "what_was_in_the_emails": [
+      "Žižek, Orwell’in siyasi coğrafyasıyla başlayıp kariyer yarışından uzaklaşmanın diline ve bir deney anlatısında kendi törenlerini planlayan yazılımlara geçiyordu. Fransızca yazının yalnız girişi, Dostoyevski üzerinden insanın eylemlerine verdiği adları tartışıyordu.",
+      "David Whyte’ın kış şiirinde anlatıcı günün farklı sorumluluklarıyla masasına dönüyordu. Alan Girling’in kısa şiirinde aynı sözcük farklı mekânlara taşınıyordu.",
+      "Noel takvimleri, efemera, ortak kararlara katılma, parklara erişim ve mevsime göre değişen sofralar şehir ve gündelik yaşam okumalarında yer aldı.",
+      "Sinema seçkisinde ilk izlenişin hatırası, arşiv ve tasarım notlarında provalar, yıllar sonra açılacak bir nesne koleksiyonu ve dönen bir yemek masası anlatıldı. Hafta özetinde kamu kararları, eğitimden işe geçiş ve kültür gündemi de vardı."
+    ],
+    "what_was_in_curated_rss": "Grand Text Auto ve Mixed Initiatives erişilebilirdi. İki kaynakta da bu 72 saate ait yeni bir kayıt bulunmadı.",
+    "dominant_topics": [
+      "Bekleme, çalışma ve oyun",
+      "Arşiv ve izleyici hafızası",
+      "Dil ve ortak kararda sorumluluk",
+      "Kış kutlamaları ve sofra ekonomisi"
+    ],
+    "notable_absences": [
+      "Özel kaynaklarda yeni dijital anlatı veya sanat yazısı yoktu.",
+      "Fransızca denemenin devamı ile önerilen uzun yazıların gövde dışındaki bölümleri okunmadı. Filmler, kayıtlar ve sergiler izlenmedi."
+    ],
+    "overall_direction": "Bir işi veya gösterimi yalnız sonuçla kaydetmek yerine o sırada bekleyenin, izleyenin ve söz hakkı arayanın ne yaptığına da bakmak."
+  },
+  "summary": "Bir bekleme anında başlayan oyun, bir kış masasındaki sessizlik ve yıllar sonra açılan kitabın arasındaki bilet bu okumalarda yan yana geldi.",
+  "items": [
+    {
+      "id": "main-2026-12-28-01",
+      "source": "gmail",
+      "source_hint": "Slavoj Žižek, yıl sonu denemesi",
+      "public_safe_topic": "Yazılımların sonuç beklerken oyun kurması üzerine bir yorum",
+      "read_depth": "full_body",
+      "bucket": "main",
+      "content_digest": {
+        "what_it_contained": "Tek bir denemede Orwell’in dünyası, iş ve yükselme yarışından geri çekilme, yapay zekâya yüklenen anlamlar ve beklerken oyuna yönelen yazılımlarla ilgili bir anlatı birbirine bağlanıyor. Bunlar yazarın savları ve aktardığı örneklerdir; deney ve güncel iddialar bağımsız olarak doğrulanmadı.",
+        "concrete_points": [
+          "Yazar Orwell’in üç büyük siyasi bölgesini bugünün güç ilişkileri için bir benzetme olarak kullanıyor.",
+          "Çin’de kariyer yarışından geri çekilmeyi anlatan iki ifadeyi, zorunlu çalışma süresiyle kişisel zaman arasında bir pazarlık olarak ele alıyor.",
+          "Yazının sonunda, araçtan yanıt alınana kadar geçen sürede kendi aralarında etkinlikler düzenlediği anlatılan yazılımlar örnek veriliyor. Son örnek sanal bir düğün hazırlığı."
+        ],
+        "why_it_mattered": "Boş görünen sürenin farklı kişiler ve kurumlar için farklı anlamlara gelebileceğini gösteriyor. Yazılımın davranışından bilinç sahibi olduğu sonucu çıkarılmadı.",
+        "why_it_became_main": "Aynı yazıda insanın kendine zaman ayırmasıyla yazılımlara atfedilen amaç değişikliği yan yana geldi. Bu karşılaştırma, kış şiirindeki çoklu rollere başka bir açı kazandırdı."
+      },
+      "residue": "Bir aracın cevabı geciktiğinde arada kalan zamanın kime ait olduğu sorusu ortaya çıkıyor.",
+      "motifs": [
+        "emek",
+        "bekleme",
+        "oyun",
+        "amaç"
+      ],
+      "possible_influence": "Bir çalışma kaydında başlangıç ile bitişin yanına beklerken ne yapıldığını da ayrı bir satırda göstermek."
+    },
+    {
+      "id": "main-2026-12-28-02",
+      "source": "gmail",
+      "source_hint": "David Whyte, yıl sonu şiiri",
+      "public_safe_topic": "Kutlama bitince aynı masaya dönen farklı roller",
+      "read_depth": "full_body",
+      "bucket": "main",
+      "content_digest": {
+        "what_it_contained": "Girişte yıl sonu kalabalığı dağıldıktan sonra hissedilen boşluğa değiniliyor. Şiirde ev işleri, konuk ağırlama, yalnız kalma ve yazma aynı anlatıcıya ait. Etkinlik duyurusu şiirden ayrı tutuldu.",
+        "concrete_points": [
+          "Yemek hazırlayan kişiyle sessizlik arayan kişi aynı sesle konuşuyor.",
+          "Kalabalığı ağırlama ve yalnız kalma isteği metinde sırayla öne çıkıyor.",
+          "Kışın pencere aydınlığında çalışan yazar, farklı uğraşlarını bir satırda bir araya getirmeye çalışıyor."
+        ],
+        "why_it_mattered": "Konuşan kişi değişmeden birinci tekil şahsın ne kadar farklı sorumluluklar taşıyabileceğini gösterdi.",
+        "why_it_became_main": "Yazı masası, aynı kişinin konuk ağırlama ve yalnız kalma ihtiyaçlarını tek bir sahnede bir araya getirerek bekleme süresine bedensel bir örnek verdi."
+      },
+      "residue": "Gün boyu başka işlerle uğraşan eller, yazı masasında bir araya geliyor.",
+      "motifs": [
+        "kış",
+        "rol",
+        "kalem",
+        "sessizlik"
+      ],
+      "possible_influence": "Aynı elin yemek hazırlarken, kapıyı açarken ve yazarken aldığı biçimleri üç ritimle anlatmak."
+    },
+    {
+      "id": "main-2026-12-28-03",
+      "source": "gmail",
+      "source_hint": "Angst, 26 Aralık",
+      "public_safe_topic": "Biletin arşivdeki yeri ve ortak kararda söz hakkı",
+      "read_depth": "full_body",
+      "bucket": "main",
+      "content_digest": {
+        "what_it_contained": "Sayı, farklı Noel takvimlerini, eski bir biletin kültürel bellekteki yerini, ortak kararda söz hakkını, kentte gölgeyi ve havzalara göre yağış beklentilerini ele alıyordu. Uzun yazıların yalnız girişleri gövdede yer aldı.",
+        "concrete_points": [
+          "Kitap arasında bulunan eski uçak bileti, menü ve tiyatro programı gibi gündelik nesnelerin gelecekteki belge değerini düşündürüyor.",
+          "Editör farklı Noel takvimleriyle İstanbul’daki kutlama şarkılarını birlikte tanıtıyor.",
+          "Ortak yaşam yazısının girişinde aile ve apartman örnekleriyle bir kararı veren kişiler ile sonuçlarına katlanan kişilerin her zaman örtüşmediği anlatılıyor."
+        ],
+        "why_it_mattered": "Arşivin oluşmasında, saklamak için seçilen nesneler kadar yıllarca unutulmuş olanların da rolünü gösterdi.",
+        "why_it_became_main": "Ortak kararı kimin kaydettiğini ve yıllar sonra hangi gündelik nesnenin belge olarak kalacağını iki farklı örnekle sordu."
+      },
+      "residue": "Bir yolculuğu hatırlatan şey, bazen başka bir kitabı ararken düşen bir kâğıt.",
+      "motifs": [
+        "efemera",
+        "takvim",
+        "ortak karar",
+        "kent"
+      ],
+      "possible_influence": "Hatırlanan yolculuğun yanına biletin hangi kitap açılınca ortaya çıktığını yazmak."
+    },
+    {
+      "id": "main-2026-12-28-04",
+      "source": "gmail",
+      "source_hint": "Aposto Gündem, 26 Aralık hafta sonu seçkisi",
+      "public_safe_topic": "İlk seyri geri istemek ile o günden kalanı korumak",
+      "read_depth": "full_body",
+      "bucket": "main",
+      "content_digest": {
+        "what_it_contained": "Giriş, sevilen bir filmi yeniden ilk kez görme arzusunu tartışıyordu. Haftalık siyaset ve ekonomi özeti, bilim, kültür, deneme kesiti, fragman tanıtımları ve üç kitap notu vardı.",
+        "concrete_points": [
+          "Editör Muhsin Bey’i yıllar sonra izlediğinde, çocukken fark etmediği görüntü pürüzlerinin öne çıktığını anlatıyor.",
+          "Üç Renk: Mavi sonrasında flütlere bakmak için çıkılan yürüyüş de o günün film anısına dahil.",
+          "Sevilen bir sahneyi yan koltukta ilk kez izleyen birinin yüzünden takip etmeyi, kendi anısını bozmadan başka bir tepki görmenin yolu olarak düşünüyor."
+        ],
+        "why_it_mattered": "Bir filme bağlı hafızanın salondan nereye gidildiğiyle ve o sırada yanımızda kimin olduğuyla kurulduğunu gösterdi.",
+        "why_it_became_main": "Bir filmin ikinci izleyişini salon dışındaki yürüyüşle ve yeni seyircinin yüzüyle birlikte ele aldığı için hafızanın nasıl değiştiğini gösterdi."
+      },
+      "residue": "Bir filmi silmek, o gün salonun dışında yaptıklarımızı da unutturabilir.",
+      "motifs": [
+        "film",
+        "ilk izleyiş",
+        "hafıza",
+        "seyirci"
+      ],
+      "possible_influence": "Görüntü kaydının sonuna, salondan çıkıldıktan sonra yürünmüş yolu da eklemek."
+    }
+  ],
+  "minor_residues": [
+    {
+      "id": "minor-2026-12-28-01",
+      "source": "gmail",
+      "source_hint": "Fransızca kültür denemesi",
+      "public_safe_topic": "İnsan eylemini hayvana benzetmenin sorumluluğu",
+      "residue": "Bir davranışı adlandırırken seçilen benzetme, onu kimin yaptığını unutturabilir.",
+      "motifs": [
+        "dil",
+        "sorumluluk",
+        "benzetme"
+      ]
+    },
+    {
+      "id": "minor-2026-12-28-02",
+      "source": "gmail",
+      "source_hint": "Man of Aran, Alan Girling’in şiiri",
+      "public_safe_topic": "Bir sözcüğün oyun içinde yer değiştirmesi",
+      "residue": "Aynı ses çevresinde genişleyen mekân kısa bir oyun yaratıyor.",
+      "motifs": [
+        "sözcük",
+        "oyun",
+        "yer değiştirme"
+      ]
+    },
+    {
+      "id": "minor-2026-12-28-03",
+      "source": "gmail",
+      "source_hint": "apéro, yıl sonu değerlendirmesi",
+      "public_safe_topic": "Bölge adından üreticinin payına",
+      "residue": "Bir yöre adını menüye koymak, yetiştiricinin o ilişkideki payını açıklamıyor.",
+      "motifs": [
+        "üretici",
+        "pay",
+        "mevsim"
+      ]
+    },
+    {
+      "id": "minor-2026-12-28-04",
+      "source": "gmail",
+      "source_hint": "Angst, 26 Aralık",
+      "public_safe_topic": "Prag’da eğri dallara da yer var",
+      "residue": "Bir dalın eğriliği çoğu zaman seçimi yapanın ölçüsüne takılıyor.",
+      "motifs": [
+        "dal",
+        "orman",
+        "biçim"
+      ]
+    },
+    {
+      "id": "minor-2026-12-28-05",
+      "source": "gmail",
+      "source_hint": "Aposto Gündem, 26 Aralık hafta sonu seçkisi",
+      "public_safe_topic": "Mezuniyetten ilk işe kadar beklemek",
+      "residue": "Bir bekleme süresi ölçüsü en uzun süren bekleyişleri dışarıda bırakabiliyor.",
+      "motifs": [
+        "mezuniyet",
+        "iş",
+        "ölçü"
+      ]
+    },
+    {
+      "id": "minor-2026-12-28-06",
+      "source": "gmail",
+      "source_hint": "Aposto Gündem, 25 Aralık",
+      "public_safe_topic": "Hibrit otomobillerin sevkiyat takvimi",
+      "residue": "Teslim tarihinin değişmesi bir ayın rakamını etkileyebilir.",
+      "motifs": [
+        "otomobil",
+        "takvim"
+      ]
+    }
+  ],
+  "repeated_signals": [
+    {
+      "signal": "Bekleme süresinde başka bir iş başlayabiliyor.",
+      "evidence": [
+        "Žižek’in aktardığı anlatıda sonuç bekleyen yazılımlar ortak bir oyun kuruyor.",
+        "David Whyte’ın şiirinde kutlama ile yeni yıl arasına gündelik uğraşları düşünme zamanı giriyor.",
+        "Bir mutfağın gelecek servisi, o gün müşterinin görmediği saklama ve hazırlık işleriyle mümkün oluyor."
+      ]
+    },
+    {
+      "signal": "Bir nesnenin ne zaman yeniden görüleceğini her zaman onu saklayan seçmiyor.",
+      "evidence": [
+        "Arasında bilet kalan kitap başka bir nedenle açılıyor.",
+        "Müze kapsülünde açılış tarihi baştan belirleniyor.",
+        "Eski bir filmi paylaşan kişi beklediği heyecanı kendi geçmişinden çok yanındaki seyircide arıyor."
+      ]
+    },
+    {
+      "signal": "Bir sayıyı yorumlamak için hesaba katılmayanları da bilmek gerekiyor.",
+      "evidence": [
+        "Restoran önündeki ilk sıra, aynı müşterilerin döneceğini göstermiyor.",
+        "İşe başlayanların bekleme ortalaması, henüz iş arayanların süresini göstermiyor.",
+        "Ekransız tatili paylaşımlardan sayan araştırma, hiç paylaşılmayan günleri göremiyor."
+      ]
+    },
+    {
+      "signal": "Bir topluluk adına konuşmakla herkesi dinlemek arasındaki fark tekrar ediyor.",
+      "evidence": [
+        "Apartman toplantısı örneğinde karar verenlerle kararı sonradan öğrenenler ayrılıyor.",
+        "Fransızca girişte şiddeti tarif ederken sorumluluğu kimden uzaklaştırdığımız soruluyor.",
+        "Karşılaşma denemesi, soruyu yanıtlayan kişinin de konuşmanın ne kadar süreceğinde payı olduğunu hatırlatıyor."
+      ]
+    }
+  ],
+  "digest_items": [
+    {
+      "source_hint": "apéro, yıl sonu değerlendirmesi",
+      "topic": "Müdavimin daha seyrek gelmesi",
+      "plain_summary": "Yazı, işçilik ve kira giderleri yükselirken aynı müşterilerin dışarıda daha seyrek yemek yemesini ve daha az sipariş vermesini birlikte ele alıyor.",
+      "residue": "Bir yerin açık kalması müşterinin hangi aralıkla dönebildiğine de bağlı.",
+      "motifs": [
+        "geçim",
+        "sıklık"
+      ],
+      "bucket": "main"
+    },
+    {
+      "source_hint": "apéro, yıl sonu değerlendirmesi",
+      "topic": "Tek salonda farklı yemek süreleri",
+      "plain_summary": "Bazı restoranların tadım menüsünün yanında tek tabak siparişine, daha kısa listelere ve bar oturumuna yer verdiği anlatılıyor.",
+      "residue": "Bir masada geçirilebilecek süre, menünün nasıl kurulduğuyla değişiyor.",
+      "motifs": [
+        "oturma",
+        "menü",
+        "süre"
+      ],
+      "bucket": "main"
+    },
+    {
+      "source_hint": "apéro, yıl sonu değerlendirmesi",
+      "topic": "Közün tabaktaki işi",
+      "plain_summary": "Balık ve sebzelerde alevin ya da közün etkisini belirgin kılan pişirme biçimleri, olgunlaştırma yöntemleriyle birlikte değerlendiriliyor.",
+      "residue": "Hazırlık uzun sürdüğü hâlde serviste ilk dikkat çeken şey malzemenin kendisi olabilir.",
+      "motifs": [
+        "köz",
+        "zaman",
+        "tat"
+      ],
+      "bucket": "minor"
+    },
+    {
+      "source_hint": "apéro, yıl sonu değerlendirmesi",
+      "topic": "Bölge adından üreticinin payına",
+      "plain_summary": "Şeflerin üreticiyle doğrudan çalışması, mevsim ürünlerinin saklanması ve mutfakta artan malzemenin değerlendirilmesi yerellik tartışmasına dahil ediliyor.",
+      "residue": "Bir yöre adını menüye koymak, yetiştiricinin o ilişkideki payını açıklamıyor.",
+      "motifs": [
+        "üretici",
+        "pay",
+        "mevsim"
+      ],
+      "bucket": "main"
+    },
+    {
+      "source_hint": "apéro, yıl sonu değerlendirmesi",
+      "topic": "Ambalaj üzerindeki sayının sınırı",
+      "plain_summary": "Raf notları, protein ve lif vurgusuyla pazarlanan ürünleri içerik beyanı ve erişilebilir fiyat bakımından inceliyor. Bir tüketim önerisi verilmiyor.",
+      "residue": "Öne çıkarılan tek özellik, ürünün geri kalanını anlatmıyor.",
+      "motifs": [
+        "etiket",
+        "raf",
+        "ölçü"
+      ],
+      "bucket": "minor"
+    },
+    {
+      "source_hint": "apéro, yıl sonu değerlendirmesi",
+      "topic": "Çay ve bitkilerle kurulan ayrı içecek listesi",
+      "plain_summary": "Fermente çaylar, aromalı sodalar ve bitki karışımları kendi malzemelerine ve tekniklerine göre hazırlanan ayrı bir içecek seçkisi olarak ele alınıyor.",
+      "residue": "Bir içeceği yalnızca içermediği şeyle tarif etmeyince tadı hakkında daha fazlası söylenebiliyor.",
+      "motifs": [
+        "çay",
+        "koku",
+        "seçim"
+      ],
+      "bucket": "minor"
+    },
+    {
+      "source_hint": "apéro, yıl sonu değerlendirmesi",
+      "topic": "Fotoğrafın getirdiği sıra ne kadar sürüyor?",
+      "plain_summary": "Hızla yayılan tatlı ve tarif örneklerinde yüksek izlenme ile tekrar gelen müşteri sayısının birbirini tutmayabileceği tartışılıyor.",
+      "residue": "Kapıdaki ilk kalabalık, ertesi haftanın masasını doldurmayabilir.",
+      "motifs": [
+        "kuyruk",
+        "fotoğraf",
+        "geri dönüş"
+      ],
+      "bucket": "main"
+    },
+    {
+      "source_hint": "apéro, yıl sonu değerlendirmesi",
+      "topic": "Mutfak programıyla karşılama arasındaki fark",
+      "plain_summary": "Tahmin ve envanter için otomasyon kullanımı, birbirine benzeyen hizmet mesajları ve menü anlatımlarının etkisiyle karşılaştırılıyor.",
+      "residue": "Depoda zaman kazandıran yöntem, masadaki konuşmayı tek biçime sokabilir.",
+      "motifs": [
+        "stok",
+        "ses",
+        "servis"
+      ],
+      "bucket": "repeated"
+    },
+    {
+      "source_hint": "apéro, yıl sonu değerlendirmesi",
+      "topic": "Haritadaki kapsam ile mutfak çeşitliliği",
+      "plain_summary": "Türkiye çapına genişleyen Michelin değerlendirmesinin hangi yerel mutfakları ve işletme türlerini görünür kıldığı soruluyor.",
+      "residue": "Harita büyürken ayrıntının kimde toplandığı yine incelenmeli.",
+      "motifs": [
+        "harita",
+        "temsil"
+      ],
+      "bucket": "repeated"
+    },
+    {
+      "source_hint": "apéro, yıl sonu değerlendirmesi",
+      "topic": "Bir davetin kime yer açtığı",
+      "plain_summary": "Yıllık yazı seçkisinde göçmen mutfağı, Artvin’de bağcılık, ürün arayan esnaf ve ortak sofranın toplumsal anlamı tanıtılıyor. Ayrıntılı makalelere geçilmedi.",
+      "residue": "Bir masaya çağrılmak, grubun kiminle arasındaki mesafeyi azaltmak istediğini gösterebilir.",
+      "motifs": [
+        "davet",
+        "göç",
+        "sofra"
+      ],
+      "bucket": "repeated"
+    },
+    {
+      "source_hint": "Angst, 26 Aralık",
+      "topic": "Kutlama tarihinin birden çok geçmişi",
+      "plain_summary": "Editör mektubu farklı kilise takvimlerini, ağaç süsleme alışkanlığını ve İstanbul sokaklarında kutlama için söylenen şarkıları tanıtıyor.",
+      "residue": "Bir mevsimi paylaşan komşuların kutlama günü farklı olabilir.",
+      "motifs": [
+        "ışık",
+        "takvim",
+        "sokak"
+      ],
+      "bucket": "main"
+    },
+    {
+      "source_hint": "Angst, 26 Aralık",
+      "topic": "Kitap arasında kalan yolculuk belgesi",
+      "plain_summary": "Bir yazarın yeniden karşılaştığı eski uçak bileti, menüler ve sahne programları gibi kısa ömürlü kâğıtların tarihçiler için anlamını tartışmaya açıyor.",
+      "residue": "Bir nesneyi hatırlatan şey onu aramak değil, bazen başka bir kitabı açmaktır.",
+      "motifs": [
+        "kâğıt",
+        "kitap",
+        "rastlantı"
+      ],
+      "bucket": "main"
+    },
+    {
+      "source_hint": "Angst, 26 Aralık",
+      "topic": "Karekodun geride ne bırakacağı",
+      "plain_summary": "Editör yazısı sinema ve konser biletlerinin dijitale taşınmasını, sonradan karşımıza çıkacak maddi bir iz kalıp kalmayacağı sorusuyla ele alıyor.",
+      "residue": "Geçiş sağlandıktan sonra o günün izi nerede bulunacak?",
+      "motifs": [
+        "bilet",
+        "arşiv",
+        "eşik"
+      ],
+      "bucket": "main"
+    },
+    {
+      "source_hint": "Angst, 26 Aralık",
+      "topic": "Birlikte alınan karara kimin katıldığı",
+      "plain_summary": "Okuma önerilerindeki deneme, aile masasıyla apartman toplantısında kararı veren ve etkisini yaşayan kişileri karşılaştırıyor.",
+      "residue": "Çoğul bir fiilin içindeki sesleri tek tek duymak gerekebilir.",
+      "motifs": [
+        "söz",
+        "apartman",
+        "katılım"
+      ],
+      "bucket": "main"
+    },
+    {
+      "source_hint": "Angst, 26 Aralık",
+      "topic": "Ekrana ara vermenin görünür kanıtı",
+      "plain_summary": "Tatilde çevrimdışı kalmayla tanınan yerleri sıralayan çalışmanın, paylaşımlardaki konum ve etiketlere dayandığı belirtiliyor.",
+      "residue": "Paylaşılmayan bir dinlenme günü bu ölçüye hiç girmeyebilir.",
+      "motifs": [
+        "ekran",
+        "ara",
+        "ölçü"
+      ],
+      "bucket": "repeated"
+    },
+    {
+      "source_hint": "Angst, 26 Aralık",
+      "topic": "Akdeniz’de kırılganlığın dağılımı",
+      "plain_summary": "Bölgesel raporun haberinde su baskısı ve tarımdaki kayıpların yer değiştirme üzerindeki etkileri tartışılıyor. İklim, tek başına göç nedeni gibi sunulmuyor.",
+      "residue": "Aynı hava koşulu farklı geçim olanaklarıyla karşılaştığında aynı sonuca yol açmıyor.",
+      "motifs": [
+        "su",
+        "tarım",
+        "göç"
+      ],
+      "bucket": "minor"
+    },
+    {
+      "source_hint": "Angst, 26 Aralık",
+      "topic": "Bir atlasın içindeki farklı yağış yönleri",
+      "plain_summary": "Su atlası notu, batıda yer alan bazı havzalarla Doğu Karadeniz için birbirinden farklı yağış senaryolarını aktarıyor. Öngörüler ölçülmüş gelecek sayılmadı.",
+      "residue": "Ülke ortalaması, havzalar arasındaki yön farkını saklayabilir.",
+      "motifs": [
+        "havza",
+        "su",
+        "öngörü"
+      ],
+      "bucket": "minor"
+    },
+    {
+      "source_hint": "Angst, 26 Aralık",
+      "topic": "Prag’da eğri dallara da yer var",
+      "plain_summary": "Prag’daki girişim, ormanı seyreltmek için ayrılan çift gövdeli veya dalları seyrek ağaçları kutlama hazırlığındaki evlerle buluşturuyor.",
+      "residue": "Bir dalın eğriliği çoğu zaman seçimi yapanın ölçüsüne takılıyor.",
+      "motifs": [
+        "dal",
+        "orman",
+        "biçim"
+      ],
+      "bucket": "minor"
+    },
+    {
+      "source_hint": "Angst, 26 Aralık",
+      "topic": "Şehrin yeşilini yürüyerek sınamak",
+      "plain_summary": "Önceki gün de aktarılan kent karşılaştırmasında park, gölge, toplu taşıma ve bisiklet bağlantısı birlikte değerlendiriliyor.",
+      "residue": "Bir parkın varlığı ile ona gündelik hayatta gidebilmek aynı ölçüye sığmıyor.",
+      "motifs": [
+        "kent",
+        "gölge",
+        "erişim"
+      ],
+      "bucket": "repeated"
+    },
+    {
+      "source_hint": "Angst, 26 Aralık",
+      "topic": "Bir araya gelme takviminde kamusal duyurular",
+      "plain_summary": "Sağlık sayfasında farklı kentlerden kış dönemine ilişkin kurumsal açıklamalar ve araştırma haberleri yer aldı. Ayrıntılı bulgular ve kişisel tavsiyeler aktarılmadı.",
+      "residue": "Kutlama takvimiyle kurumların gündelik yaşamı takip ettiği takvim aynı günlere denk gelebiliyor.",
+      "motifs": [
+        "kış",
+        "kalabalık",
+        "kurum"
+      ],
+      "bucket": "minor"
+    },
+    {
+      "source_hint": "Aposto Gündem, 26 Aralık hafta sonu seçkisi",
+      "topic": "Çocukken görülen filmin pürüzlerine dönmek",
+      "plain_summary": "Editör, Muhsin Bey’e yıllar sonra döndüğünde yeni görüntü alışkanlıklarının çocuklukta hiç önemsemediği kusurları belirginleştirebildiğini anlatıyor.",
+      "residue": "Değişen görüntü beklentisi önceki sevginin bazı ayrıntılarını örtebiliyor.",
+      "motifs": [
+        "çocukluk",
+        "görüntü",
+        "tekrar"
+      ],
+      "bucket": "main"
+    },
+    {
+      "source_hint": "Aposto Gündem, 26 Aralık hafta sonu seçkisi",
+      "topic": "Film bittikten sonra gidilen sokak",
+      "plain_summary": "Mavi gösterimini izleyen günün anısı, salondan sonra flütlere bakmaya gidilen rotayı da içeriyor.",
+      "residue": "Bir görüntü hafızada yer ettiğinde izleyicinin sonraki adımı da ona eklenebilir.",
+      "motifs": [
+        "salon",
+        "yürüyüş",
+        "flüt"
+      ],
+      "bucket": "main"
+    },
+    {
+      "source_hint": "Aposto Gündem, 26 Aralık hafta sonu seçkisi",
+      "topic": "Başkasının ilk heyecanını görmek",
+      "plain_summary": "Önsöz, çok iyi bilinen bir sahne yaklaşırken filmi ilk defa gören kişinin tepkisine dikkat kesilmeyi öneriyor.",
+      "residue": "Ezberlenmiş bir sahnede bile yan koltukta ne olacağı bilinmez.",
+      "motifs": [
+        "yüz",
+        "koltuk",
+        "ilk an"
+      ],
+      "bucket": "main"
+    },
+    {
+      "source_hint": "Aposto Gündem, 26 Aralık hafta sonu seçkisi",
+      "topic": "Yeni uyarlama karşısında yetişkinin seçimi",
+      "plain_summary": "Harry Potter dizisi vesilesiyle sevilen bir hikâyeyi aktarmak, yazarın kamusal görüşlerini tartışmak ve yeni kuşaklara başka anlatılar bırakmak birlikte ele alınıyor.",
+      "residue": "Bir anıyı paylaşma isteği karşıdakinin tercihinin önüne geçebilir.",
+      "motifs": [
+        "uyarlama",
+        "kuşak",
+        "tercih"
+      ],
+      "bucket": "minor"
+    },
+    {
+      "source_hint": "Aposto Gündem, 26 Aralık hafta sonu seçkisi",
+      "topic": "Haftanın kararları tek sayfada",
+      "plain_summary": "Hafta özeti ücret ve kamu bütçesi kararlarını, Meclis’e gelen dosyaları ve BM’de geçici görevlendirmeyi ayrı maddelerle geri çağırıyor.",
+      "residue": "Bir haftayı özetlerken henüz görüşülenle tamamlananı ayırmak gerekiyor.",
+      "motifs": [
+        "bütçe",
+        "kurum",
+        "süreç"
+      ],
+      "bucket": "repeated"
+    },
+    {
+      "source_hint": "Aposto Gündem, 26 Aralık hafta sonu seçkisi",
+      "topic": "Noel için ilan edilen aranın sonu",
+      "plain_summary": "Seçki, Ukrayna’daki kısa ara sırasında tarafların birbirlerine yönelttiği suçlamalarla sürenin dolmasını izleyen saldırı haberini ayırıyor. İddialar bağımsız olarak doğrulanmadı.",
+      "residue": "İlan edilen aralık takvimde bitse de etkisi onu yaşayanlar için sürebilir.",
+      "motifs": [
+        "ara",
+        "süre",
+        "belirsizlik"
+      ],
+      "bucket": "minor"
+    },
+    {
+      "source_hint": "Aposto Gündem, 26 Aralık hafta sonu seçkisi",
+      "topic": "Mars takviminde uzayan keşif",
+      "plain_summary": "Bilim notu, Mars yüzeyinde Curiosity için bildirilen görev süresini hem yerel gün hem Dünya günü cinsinden anlatıyor; aracın ilk görev planının çok ötesine geçildiği aktarılıyor.",
+      "residue": "Bir aracın kullanım yaşını anlatırken günün hangi gezegende sayıldığını belirtmek gerekiyor.",
+      "motifs": [
+        "takvim",
+        "aşınma",
+        "gezegen"
+      ],
+      "bucket": "minor"
+    },
+    {
+      "source_hint": "Aposto Gündem, 26 Aralık hafta sonu seçkisi",
+      "topic": "Mezuniyetten ilk işe kadar beklemek",
+      "plain_summary": "Haberde üniversite raporunda, mezun olduğu yıl içinde işe girenlerin bekleme süresinin hesaplandığı aktarılıyor. İşe girmemiş olanlar bu ortalamaya dahil değil.",
+      "residue": "Bir bekleme süresi ölçüsü en uzun süren bekleyişleri dışarıda bırakabiliyor.",
+      "motifs": [
+        "mezuniyet",
+        "iş",
+        "ölçü"
+      ],
+      "bucket": "minor"
+    },
+    {
+      "source_hint": "Aposto Gündem, 26 Aralık hafta sonu seçkisi",
+      "topic": "Perdeden kitaba dönen ilgi",
+      "plain_summary": "Uyarlama gösterimleri sonrasındaki roman ve destan satışlarına ilişkin notlar tek bir platformun dönem karşılaştırmalarına dayanıyor.",
+      "residue": "Kitaba yeniden uzanan eli yeni bir ekran karşılaşması harekete geçirebilir.",
+      "motifs": [
+        "roman",
+        "uyarlama",
+        "okur"
+      ],
+      "bucket": "repeated"
+    },
+    {
+      "source_hint": "Aposto Gündem, 26 Aralık hafta sonu seçkisi",
+      "topic": "Kurmaca ve tarih için üç kitap önerisi",
+      "plain_summary": "Üç kitap tanıtımı, yazlıkta karşı karşıya gelen aile ve dostların sınıf farklarına, çizimlerle ilerleyen bir kurguya ve Batı Anadolu’daki toprak mülkiyetinin dönüşümüne ayrılmış. Kitapların kendisi okunmadı.",
+      "residue": "Bir evin içeriden anlatılan ilişkileriyle dışarıdan çizilen mülkiyet haritası başka sorular doğuruyor.",
+      "motifs": [
+        "yazlık",
+        "çizim",
+        "mülkiyet"
+      ],
+      "bucket": "minor"
+    },
+    {
+      "source_hint": "Aposto Gündem, 25 Aralık",
+      "topic": "Kahramanın değişebilecek geleceği",
+      "plain_summary": "Dickens okumasında Scrooge’un geleceği, başkalarının yaşadığı bugünü hesaba katıp katmamasına bağlanıyor.",
+      "residue": "Bir alışkanlığın sonucunu önceden görmek, onu değiştirmek için vakit bırakabilir.",
+      "motifs": [
+        "zaman",
+        "geçim"
+      ],
+      "bucket": "main"
+    },
+    {
+      "source_hint": "Aposto Gündem, 25 Aralık",
+      "topic": "Küçük işletmeleri üç farklı biçimde saymak",
+      "plain_summary": "İşletme adedi, toplam istihdam ve ciro içindeki payları karşılaştıran not, her üç ölçüde farklı bir tablo veriyor.",
+      "residue": "Bir işyerini saymakla oradaki emeği ölçmek başka işler.",
+      "motifs": [
+        "emek",
+        "ölçüm"
+      ],
+      "bucket": "main"
+    },
+    {
+      "source_hint": "Aposto Gündem, 25 Aralık",
+      "topic": "Avrupa üretim tanımının dışında kalma ihtimali",
+      "plain_summary": "Sanayicilerin, özellikle otomotivde, AB’nin üretim tanımının Türkiye’yi kapsayıp kapsamayacağına dair kaygıları aktarılıyor.",
+      "residue": "Bir ürünün seyrini ona verilen coğrafi ad da etkileyebiliyor.",
+      "motifs": [
+        "üretim",
+        "sınır"
+      ],
+      "bucket": "repeated"
+    },
+    {
+      "source_hint": "Aposto Gündem, 25 Aralık",
+      "topic": "Hibrit otomobillerin sevkiyat takvimi",
+      "plain_summary": "Çinli markaların Avrupa’daki tescil rakamlarıyla yeni kota öncesine çekilen sevkiyatlar yan yana veriliyor.",
+      "residue": "Teslim tarihinin değişmesi bir ayın rakamını etkileyebilir.",
+      "motifs": [
+        "otomobil",
+        "takvim"
+      ],
+      "bucket": "minor"
+    },
+    {
+      "source_hint": "Aposto Gündem, 25 Aralık",
+      "topic": "Bir uçak kuşağına veda",
+      "plain_summary": "United’ın bazı eski uçaklarını farklı modellerle aşamalı olarak değiştirme planı, hat ve kabin düzeniyle aktarılıyor.",
+      "residue": "Filodaki bir değişiklik yolcuya önce oturduğu koltukta görünebilir.",
+      "motifs": [
+        "uçuş",
+        "koltuk"
+      ],
+      "bucket": "minor"
+    },
+    {
+      "source_hint": "Aposto Gündem, 25 Aralık",
+      "topic": "Yapay zekâya özgü bir kamu kurumu önerisi",
+      "plain_summary": "Teknoloji bölümünde ABD’de gelişmiş yapay zekâ sistemlerine odaklanacak federal bir kurum önerisi aktarılıyor; henüz tasarı düzeyinde.",
+      "residue": "Bir kurum için sorumluluk tarif etmekle onu kurmak ayrı aşamalar.",
+      "motifs": [
+        "kurum",
+        "yetki"
+      ],
+      "bucket": "minor"
+    },
+    {
+      "source_hint": "Aposto Gündem, 25 Aralık",
+      "topic": "Geçici görevle gelen temsil",
+      "plain_summary": "Dünya bölümünde, kalıcı seçimde uzlaşılamaması üzerine BM için geçici bir kadın yöneticinin seçildiği haberleştiriliyor.",
+      "residue": "Kısa bir geçiş dönemi de kimin lider olabildiğine dair belleği etkileyebiliyor.",
+      "motifs": [
+        "temsil",
+        "kurum"
+      ],
+      "bucket": "minor"
+    },
+    {
+      "source_hint": "Aposto Gündem, 25 Aralık",
+      "topic": "Paraguay’da taşkınların gündelik sonucu",
+      "plain_summary": "İklim notu, uzayan yağış sonrasında yerinden edilenlere ve olağanüstü dönem ilanına yer veriyor.",
+      "residue": "Evden uzak kalınan süre, yağmurun süresinden uzun olabiliyor.",
+      "motifs": [
+        "yağış",
+        "ev",
+        "yer değiştirme"
+      ],
+      "bucket": "minor"
+    },
+    {
+      "source_hint": "Aposto Gündem, 25 Aralık",
+      "topic": "Kaldırımın serinliğini ölçmek",
+      "plain_summary": "Aktarılan araştırma kentteki yeşil alan miktarının yanında yaya gölgesini, parka varma imkânını ve gece yüzey sıcaklığını karşılaştırıyor.",
+      "residue": "Haritadaki yeşil alanla yürürken ulaşılabilen gölge farklı deneyimler.",
+      "motifs": [
+        "gölge",
+        "sokak",
+        "ısı"
+      ],
+      "bucket": "main"
+    },
+    {
+      "source_hint": "Aposto Gündem, 25 Aralık",
+      "topic": "Müze koleksiyonunun geçici yeri",
+      "plain_summary": "Ukrayna’dan dışarı çıkarılan eserlerin başka ülkelerde ne zamana kadar korunabileceğine ilişkin düzenleme aktarılıyor.",
+      "residue": "Bir koleksiyonun saklandığı yerle ait olduğu yer bir süre ayrılabiliyor.",
+      "motifs": [
+        "müze",
+        "yer",
+        "koruma"
+      ],
+      "bucket": "repeated"
+    }
+  ],
+  "channels": {
+    "gmail": {
+      "scanned": 8,
+      "full_body": 8,
+      "snippet_or_subject": 0,
+      "main_item_ids": [
+        "main-2026-12-28-01",
+        "main-2026-12-28-02",
+        "main-2026-12-28-03",
+        "main-2026-12-28-04"
+      ]
+    },
+    "curated_rss": {
+      "sources_checked": 2,
+      "recent_items": 0,
+      "health": "all_reachable_no_recent_items"
+    }
+  },
+  "external_weather": "Yılın son haftasında bir yanda bütçe, geçim ve çalışma haberleri, öte yanda kutlamaya ve hatırlamaya ayrılan kısa aralar vardı. Bir restoranın ikinci ziyareti önceden hesaplayamadığı, bir kentin serinliğinin park sayısıyla tam anlatılamadığı örnekler, yıl sonu sıralamalarının sınırlarını gösterdi. Aynı günlerde şiir ve sinema yazıları, geriye dönüp bakmanın insanı bir masaya, bir sokağa veya başka birinin yüzüne götürebildiğini anlattı.",
+  "possible_influence_on_ucu_beden": "UCU BEDEN bir bekleme anını yazarken saati göstermekle yetinmeyebilir. Bir elin tabağı kaldırıp bir süre sonra kaleme uzanışını iki kısa cümleyle kaydedebilir. Bellekte de filmin bitişiyle salondan çıkılan yol ayrı kalsın. Bilet gerçekten bulunmuşsa nesne, yürüyüş sonradan hatırlanmışsa anı olarak işaretlensin.",
+  "discarded_summary": "Pencere içindeki her ileti bir okuma notuna katkı verdi. Etkinliklere katılma çağrıları, tanıtım koşulları, özel ayrıntılar ve dağıtım bilgileri çıkarıldı. Günlük piyasa listeleri ve etkinlik saatleri tek tek aktarılmadı. Ekonomi notlarının geçim ve çalışma süresiyle, kültür ajandasının izleme ve saklama alışkanlıklarıyla ilişkisi korundu. İki kez karşılaşılan kent araştırması ayrı bir doğrulama sayılmadı.",
+  "motifs": [
+    "bekleme",
+    "oyun",
+    "masa",
+    "bilet",
+    "yan koltuk",
+    "söz hakkı",
+    "kış"
+  ],
+  "possible_memory_traces": [
+    "Beklerken ortaya çıkan küçük işi ilk görevin yanına yazmak.",
+    "Unutulan bileti, içine koyulduğu kitapla eşlemek.",
+    "Bir seyir gününü eve dönüş yoluyla birlikte hatırlamak."
+  ],
+  "validation": {
+    "json_parse": "passed",
+    "markdown_first_section": "passed",
+    "count_consistency": "passed",
+    "public_safety": "passed",
+    "private_inventory_ignored": true
+  },
+  "automation": {
+    "id": "ucu-beden-daily-codex-external-intake",
+    "run_date": "2026-12-28",
+    "window_hours": 72
+  }
+}
