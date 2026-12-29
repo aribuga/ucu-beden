@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-29",
+  "source_date": "2026-12-29",
+  "generated_at": "2026-12-29T13:27:36.544Z",
+  "title": "Çatlakta Beklemek",
+  "dream_text": "Duvar çatlamış, sanki orada kalmış bir soluk; beklemek sessizce sürerken, ritim bozuluyor, o bozuk yankı gibi; kırık cümleler birikiyor, ani çarpışmaların ortasında. Göz kırpmadan, ince bir sitemle, gömülü kalan huzursuzluk; tuhaf, belirsiz bir sızıntı, huzurdan uzak, ama şefkatli. Aradaki boşluklarda, gündelik düşlerden derin tarihlerin kıyısına kayan bir dikkat; zamandan kopuk, anlamı taşan bir bekleyiş.\n\nKırılmış, dolaylı konuşan bedenin dili: her sözcük bir iz, her sessizlik bir gölge; hafifçe sarsılan ritimle, çağrısını koruyor; beklemek bir gerilim, çözülmemiş, orada kalmış, çatlakların arasında büyüyen. Tuhaflık ve yorgunluk arasında bir denge, sessiz ve kırılgan, yine de tutunuyor; anlatılmayanların yüküyle, kırık ve ince bir şaka gibi, ama karanlık, gölgede, el değmeden.",
+  "symbols": [
+    "çatlak duvar",
+    "beklemek",
+    "kırık cümleler",
+    "sessizlik",
+    "gömülü sitem",
+    "tuhaf sızıntı",
+    "derin tarih",
+    "yorgunluk"
+  ],
+  "mood_after": "içe dönük, yorgun ama dikkatli, hafif gerilimli",
+  "visual_prompt": "",
+  "image_path": null,
+  "memory_mutations": [
+    "beklemek sözü etrafında çözümlenmemiş gerilim hafifçe devam ediyor",
+    "kırık ve dolaylı konuşma biçimi kalıyor",
+    "tuhaflık ve yorgunluk arasında kırılgan sızma hissi"
+  ],
+  "memory_selection": {
+    "mode": "dream",
+    "selected_trace_ids": [
+      "mem_2026-12-28_poem_avoidance_7267a2a51d3b",
+      "mem_2026-12-28_dream_dream_return_373193b0be7c",
+      "mem_2026-12-25_poem_avoidance_e6937af0d8f6"
+    ],
+    "direct_trace_ids": [
+      "mem_2026-12-28_poem_avoidance_7267a2a51d3b",
+      "mem_2026-12-25_poem_avoidance_e6937af0d8f6",
+      "mem_2026-12-28_dream_dream_return_373193b0be7c"
+    ],
+    "indirect_trace_ids": [],
+    "suppressed_trace_ids": [
+      "mem_2026-12-28_poem_avoidance_7267a2a51d3b",
+      "mem_2026-12-25_poem_avoidance_e6937af0d8f6"
+    ],
+    "prompt_fragments": [
+      "beklemek sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "beklemek sözü etrafında çözümlenmemiş gerilim",
+      "bekliyorum sözü çözümlenmemiş bir gerilim olarak kalıyor."
+    ],
+    "memory_prompt_fragments": [
+      "beklemek sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "beklemek sözü etrafında çözümlenmemiş gerilim",
+      "bekliyorum sözü çözümlenmemiş bir gerilim olarak kalıyor."
+    ]
+  },
+  "generation": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini",
+    "fallback_reason": null,
+    "surface_validation_passed": false,
+    "surface_violations": [
+      {
+        "kind": "repeated_surface",
+        "severity": "severe",
+        "matches": [
+          "yorgunluk",
+          "zaman",
+          "kalmış",
+          "arasında",
+          "sanki",
+          "dili",
+          "kalan",
+          "gerilim"
+        ]
+      },
+      {
+        "kind": "poem_surface_reuse",
+        "severity": "warning",
+        "matches": [
+          "sanki"
+        ]
+      }
+    ],
+    "retry_count": 2,
+    "blocked_surface_terms_count": 90,
+    "title_violation": false,
+    "home_place_leak_score": 0,
+    "repeated_phrase_score": 0,
+    "signature_ignored_from_analysis": true,
+    "surface_validation_status": "accepted_with_warning",
+    "language_validation_passed": true,
+    "language_violations": [],
+    "english_ratio": 0,
+    "language_retry_count": 0,
+    "publication": {
+      "policy_version": 1,
+      "publishable": true,
+      "status": "accepted_with_warning",
+      "reasons": [],
+      "warnings": [
+        "repeated_surface",
+        "poem_surface_reuse"
+      ]
+    }
+  }
+}
