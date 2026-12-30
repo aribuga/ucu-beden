@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-30",
+  "source_date": "2026-12-30",
+  "generated_at": "2026-12-30T12:43:16.900Z",
+  "title": "Ceket ve Bekleyiş",
+  "dream_text": "Ceketin yakasında bir kırık ışık; beklemek, beklemek—sözler dağılır, gerilim saklanır ceplerin içinde. Bir an duraksamış şehir, yorgun adımların arasında; anlatılmamış, çarpışan nesneler gibi, sessiz bir sıkışıklık. Gözler bir yanılsamanın kıyısında, ince bir sitemle gömülü, panikle bozulan ritimlerde kayboluyor; oysa anlatılan az, söylenmeyen çok. Enerji parçalı, bekleyişin tuhaf ağırlığıyla dans ederken, günlük sıradanlık absürdü kucaklıyor kırık dizeyle.",
+  "symbols": [
+    "ceket",
+    "beklemek",
+    "şehir",
+    "adımlar",
+    "gerilim",
+    "enerji",
+    "dize"
+  ],
+  "mood_after": "hafif yorgun ve tuhaf bir huzursuzluk",
+  "visual_prompt": "",
+  "image_path": null,
+  "memory_mutations": [
+    "beklemek kelimesinin taşıdığı çözümlenmemiş gerilim",
+    "ceket çevresinde hatırlanan ilişki",
+    "enerjinin dağılması arasında kalan sıkışmış bekleyiş"
+  ],
+  "memory_selection": {
+    "mode": "dream",
+    "selected_trace_ids": [
+      "mem_2026-12-27_poem_avoidance_0ed1f1feeba3",
+      "mem_2026-12-28_dream_dream_return_373193b0be7c",
+      "mem_2026-12-25_poem_avoidance_e6937af0d8f6"
+    ],
+    "direct_trace_ids": [
+      "mem_2026-12-27_poem_avoidance_0ed1f1feeba3",
+      "mem_2026-12-25_poem_avoidance_e6937af0d8f6",
+      "mem_2026-12-28_dream_dream_return_373193b0be7c"
+    ],
+    "indirect_trace_ids": [],
+    "suppressed_trace_ids": [
+      "mem_2026-12-27_poem_avoidance_0ed1f1feeba3",
+      "mem_2026-12-25_poem_avoidance_e6937af0d8f6"
+    ],
+    "prompt_fragments": [
+      "beklemek sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "beklemek sözü etrafında çözümlenmemiş gerilim",
+      "bekliyorum sözü çözümlenmemiş bir gerilim olarak kalıyor."
+    ],
+    "memory_prompt_fragments": [
+      "beklemek sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "beklemek sözü etrafında çözümlenmemiş gerilim",
+      "bekliyorum sözü çözümlenmemiş bir gerilim olarak kalıyor."
+    ]
+  },
+  "generation": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini",
+    "fallback_reason": null,
+    "surface_validation_passed": true,
+    "surface_violations": [
+      {
+        "kind": "repeated_surface",
+        "severity": "warning",
+        "matches": [
+          "şehir",
+          "yorgun",
+          "gerilim"
+        ]
+      },
+      {
+        "kind": "poem_surface_reuse",
+        "severity": "warning",
+        "matches": [
+          "şehir"
+        ]
+      }
+    ],
+    "retry_count": 1,
+    "blocked_surface_terms_count": 91,
+    "title_violation": false,
+    "home_place_leak_score": 0,
+    "repeated_phrase_score": 0,
+    "signature_ignored_from_analysis": true,
+    "surface_validation_status": "accepted_with_warning",
+    "language_validation_passed": true,
+    "language_violations": [
+      {
+        "field": "dream_text",
+        "kind": "english_ratio",
+        "severity": "warning",
+        "matches": [
+          "an"
+        ]
+      }
+    ],
+    "english_ratio": 0.002,
+    "language_retry_count": 0,
+    "publication": {
+      "policy_version": 1,
+      "publishable": true,
+      "status": "accepted_with_warning",
+      "reasons": [],
+      "warnings": [
+        "repeated_surface",
+        "poem_surface_reuse"
+      ]
+    }
+  }
+}
