@@ -1,33 +1,19 @@
 {
   "name": "UCU BEDEN",
-  "generated_days": 210,
-  "age_months": 210,
-  "last_generated_date": "2026-12-31",
+  "generated_days": 211,
+  "age_months": 211,
+  "last_generated_date": "2027-01-01",
   "last_mood": {
-    "melancholy": 54,
-    "anger": 27,
-    "tenderness": 52,
-    "fatigue": 59,
+    "melancholy": 47,
+    "anger": 28,
+    "tenderness": 51,
+    "fatigue": 57,
     "absurdity": 52,
     "clarity": 41,
-    "desire": 57,
-    "hope": 46
+    "desire": 53,
+    "hope": 49
   },
   "mood_history": [
-    {
-      "date": "2026-12-02",
-      "mood": {
-        "melancholy": 46,
-        "anger": 30,
-        "tenderness": 63,
-        "fatigue": 56,
-        "absurdity": 49,
-        "clarity": 50,
-        "desire": 52,
-        "hope": 49
-      },
-      "sentence": "Bugünkü hali: Şefkat yorgunluğa, arzu dikkat dağınıklığına karışmış; hafıza derin, enerji dengede, içten bir karışıklık hâkim."
-    },
     {
       "date": "2026-12-03",
       "mood": {
@@ -433,6 +419,20 @@
         "hope": 46
       },
       "sentence": "Bugünkü hali: Yorgunluk ve melankoliyle birleşen tuhaf bir bekleyiş; hafifçe dağılan dikkatle beraber, durmakta olan bir ritmi içten sızan bir gerginlikle taşımak."
+    },
+    {
+      "date": "2027-01-01",
+      "mood": {
+        "melancholy": 47,
+        "anger": 28,
+        "tenderness": 51,
+        "fatigue": 57,
+        "absurdity": 52,
+        "clarity": 41,
+        "desire": 53,
+        "hope": 49
+      },
+      "sentence": "Bugünkü hali: Yorgunluğun ve tuhaflığın ince sızıntıları arasında, dikkat dağınık ve duygu hafif gerilimle karışık."
     }
   ],
   "dominant_words": [
@@ -452,8 +452,8 @@
     "yorgun",
     "belki",
     "sanki",
-    "kendi",
     "unutulmuş",
+    "kendi",
     "dikkat",
     "kelimeler"
   ],
@@ -501,7 +501,7 @@
     "tozlu",
     "yerde"
   ],
-  "memory_density": 61,
+  "memory_density": 63,
   "home_memory": {
     "frequent_locations": [
       "salondaki gri koltuk",
@@ -524,9 +524,9 @@
       "dili kuru, gövdesi nemli ve ağır",
       "dili kuru, gövdesi nemli ve ağır",
       "dili kuru, gövdesi nemli ve ağır",
-      "dili kuru, gövdesi nemli ve ağır",
       "bacakları uykudan yeni çıkmış gibi sıcak",
       "dili kuru, gövdesi nemli ve ağır",
+      "bacakları uykudan yeni çıkmış gibi sıcak",
       "bacakları uykudan yeni çıkmış gibi sıcak"
     ]
   },
@@ -634,7 +634,6 @@
     "things_it_is_forgetting": [
       "şefkat",
       "hafıza",
-      "yorgun",
       "dikkat"
     ],
     "things_it_keeps_returning_to": [
@@ -654,9 +653,9 @@
   },
   "memory_layers": {
     "short_term": [
-      "2026-12-29: çatlak duvarın çevresinde bir ilişki hatırlanıyor. | nyarımın sözü çözümlenmemiş bir gerilim olarak kalıyor.",
       "2026-12-30: ceket çevresinde bir ilişki hatırlanıyor. | beklemek sözü çözümlenmemiş bir gerilim olarak kalıyor.",
-      "2026-12-31: yere çevresinde bir ilişki hatırlanıyor. | yarım sözü çözümlenmemiş bir gerilim olarak kalıyor."
+      "2026-12-31: yere çevresinde bir ilişki hatırlanıyor. | yarım sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "2027-01-01: asansör çevresinde bir ilişki hatırlanıyor. | beklediği sözü çözümlenmemiş bir gerilim olarak kalıyor. | beklemek sözü cümlede yineleniyor."
     ],
     "mid_term": [
       "Tekrar eden imgeler: sessiz, ağır, yorgun, kelimeler, gözlerim, tarih, biriken, kırılgan",
@@ -667,9 +666,10 @@
       "UCU BEDEN'in 17. üretim yılı, 193–204. üretim aylarını kapsıyor. 12 uygun şiirde dize başına ortalama 7.98 sözcük var. Öne çıkan sözcükler: biraz, değil, ne, sadece, bekledim, şey."
     ],
     "dim_suppressed": [
-      "bekleyiş sözü etrafındaki çözümlenmemiş gerilim yeniden yüzeye çıktı",
-      "önceki gerginlik ritmi hafifçe etkiliyor",
-      "dikkat politik karmaşıklıktan kazalara ve kültüre kayıyor",
+      "Beklemek artık sadece kelime değil, düğümlenmiş bir iz bırakıyor",
+      "Asansör sesi bekleyişin ritmini bozuyor, ama tamamlamıyor",
+      "Arzu yorgunluğun içinde bir gölge gibi; var ama görünmez",
+      "Sağlık ve ekonomi arasındaki geçiş, zihinde renk değiştiren bir perde",
       "absürt ile şefkat arasındaki ince bağımlılık",
       "absürt ve şefkat dolu duygusal bağların harmanı",
       "absürtlük ile yorgunluk arasındaki duygusal ilişki belirginleşiyor",
@@ -685,59 +685,52 @@
     ]
   },
   "memory_pressure_analysis": {
-    "value": 0.609,
+    "value": 0.625,
     "contributing_trace_ids": [
+      "mem_2027-01-01_poem_avoidance_8090be672ac2",
       "mem_2026-12-31_poem_avoidance_3d78df4e2dfb",
+      "mem_2027-01-01_contact_residue_external_pressure_df9b60345c24",
+      "mem_2027-01-01_daily_life_avoidance_c888746d69fb",
       "mem_2026-12-30_poem_avoidance_b9deea176170",
+      "mem_2027-01-01_contact_residue_external_pressure_bf8bfcb058d4",
       "mem_2026-12-31_contact_residue_external_pressure_73c16e541b6d",
-      "mem_2026-12-31_daily_life_avoidance_9683d83f7b29",
       "mem_2026-12-29_poem_avoidance_9ffc471c0264",
-      "mem_2026-12-31_contact_residue_external_pressure_1ab847f87bbe",
-      "mem_2026-12-30_contact_residue_external_pressure_cfa0298af8aa",
+      "mem_2027-01-01_dream_dream_return_bb9aec4e8347",
+      "mem_2027-01-01_walk_route_0efdc3510837",
       "mem_2026-12-31_dream_dream_return_69a3f818215b",
-      "mem_2026-12-31_poem_episodic_f13a1ed02bbe",
-      "mem_2026-12-31_walk_route_1a095e89e665",
-      "mem_2026-12-30_dream_dream_return_ffba218cf270",
-      "mem_2026-12-30_walk_route_fb58b5922d96"
+      "mem_2026-12-31_walk_route_1a095e89e665"
     ],
     "recent_count": 12,
-    "unresolved_count": 4,
-    "as_of": "2026-12-31"
+    "unresolved_count": 5,
+    "as_of": "2027-01-01"
   },
   "character_evolution": {
     "version": 1,
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-01",
     "phase": "after",
-    "completed_days": 210,
-    "evidence_poem_count": 175,
+    "completed_days": 211,
+    "evidence_poem_count": 176,
     "previous_mood": {
-      "melancholy": 54,
-      "anger": 27,
-      "tenderness": 52,
-      "fatigue": 59,
+      "melancholy": 47,
+      "anger": 28,
+      "tenderness": 51,
+      "fatigue": 57,
       "absurdity": 52,
       "clarity": 41,
-      "desire": 57,
-      "hope": 46
+      "desire": 53,
+      "hope": 49
     },
     "emotional_background": {
-      "melancholy": 49.546,
-      "anger": 26.62,
-      "tenderness": 50.844,
-      "fatigue": 58.617,
-      "absurdity": 52.546,
-      "clarity": 40.987,
-      "desire": 49.737,
-      "hope": 44.637
+      "melancholy": 48.592,
+      "anger": 26.392,
+      "tenderness": 50.708,
+      "fatigue": 57.786,
+      "absurdity": 52.009,
+      "clarity": 40.529,
+      "desire": 49.478,
+      "hope": 45.009
     },
     "background_evidence": [
-      {
-        "source_kind": "poem",
-        "source_date": "2026-12-24",
-        "source_ref": "data/generated_poems/2026-12-24.json",
-        "source_hash": "03edf952ef6fa46ed3a7810bb5b84dc0b96dd3d2601805d7cf5ca179c2c94c0a",
-        "field": "mood"
-      },
       {
         "source_kind": "poem",
         "source_date": "2026-12-25",
@@ -786,12 +779,19 @@
         "source_ref": "data/generated_poems/2026-12-31.json",
         "source_hash": "6435933891ff2c4b4f66a8b588361781abd34c7d3495b4111b6173a4a0d58d0b",
         "field": "mood"
+      },
+      {
+        "source_kind": "poem",
+        "source_date": "2027-01-01",
+        "source_ref": "data/generated_poems/2027-01-01.json",
+        "source_hash": "af2e1df2467e92e9c2be1ce762d07eed4c4c54a4f9f96d9911eb4db62f08e6db",
+        "field": "mood"
       }
     ],
     "dream_aftereffect": {
       "interpretation": true,
-      "source_ref": "data/dreams/2026-12-30.json",
-      "source_date": "2026-12-30",
+      "source_ref": "data/dreams/2026-12-31.json",
+      "source_date": "2026-12-31",
       "age_days": 1,
       "decay": 1,
       "label": "süren gerginlik",
@@ -803,13 +803,13 @@
       "evidence": [
         {
           "source_kind": "dream",
-          "source_date": "2026-12-30",
-          "source_ref": "data/dreams/2026-12-30.json",
-          "source_hash": "a5ffedcd2d26b6911cbd3776989ef61ae3daa6ebb1c38f0cd862e2827282c8aa",
+          "source_date": "2026-12-31",
+          "source_ref": "data/dreams/2026-12-31.json",
+          "source_hash": "c228227d754a81575fb8fa709d00ccb34be8c9c0a5a822f4e23462a2510af56f",
           "field": "mood_after",
-          "start": 26,
-          "end": 37,
-          "quote": "huzursuzluk"
+          "start": 18,
+          "end": 26,
+          "quote": "huzursuz"
         }
       ]
     },
@@ -1079,6 +1079,30 @@
           }
         ],
         "resolution": null
+      },
+      {
+        "id": "intention-0140909ffce044e5",
+        "interpretation": true,
+        "summary": "beklediği sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+        "anchors": [
+          "bekledik"
+        ],
+        "opened_on": "2027-01-01",
+        "last_seen_on": "2027-01-01",
+        "status": "open",
+        "evidence": [
+          {
+            "source_kind": "poem",
+            "source_date": "2027-01-01",
+            "source_ref": "data/generated_poems/2027-01-01.json",
+            "source_hash": "af2e1df2467e92e9c2be1ce762d07eed4c4c54a4f9f96d9911eb4db62f08e6db",
+            "field": "poem_text",
+            "start": 160,
+            "end": 169,
+            "quote": "beklediği"
+          }
+        ],
+        "resolution": null
       }
     ],
     "open_intentions": [
@@ -1187,6 +1211,30 @@
         "resolution": null
       },
       {
+        "id": "intention-0140909ffce044e5",
+        "interpretation": true,
+        "summary": "beklediği sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+        "anchors": [
+          "bekledik"
+        ],
+        "opened_on": "2027-01-01",
+        "last_seen_on": "2027-01-01",
+        "status": "open",
+        "evidence": [
+          {
+            "source_kind": "poem",
+            "source_date": "2027-01-01",
+            "source_ref": "data/generated_poems/2027-01-01.json",
+            "source_hash": "af2e1df2467e92e9c2be1ce762d07eed4c4c54a4f9f96d9911eb4db62f08e6db",
+            "field": "poem_text",
+            "start": 160,
+            "end": 169,
+            "quote": "beklediği"
+          }
+        ],
+        "resolution": null
+      },
+      {
         "id": "intention-87ad8893bf0b50cf",
         "interpretation": true,
         "summary": "beklemek sözü çözümlenmemiş bir gerilim olarak kalıyor.",
@@ -1236,30 +1284,6 @@
             "start": 0,
             "end": 8,
             "quote": "Beklemek"
-          }
-        ],
-        "resolution": null
-      },
-      {
-        "id": "intention-c8bab5de964c36f9",
-        "interpretation": true,
-        "summary": "bekleyişle sözü çözümlenmemiş bir gerilim olarak kalıyor.",
-        "anchors": [
-          "bekleyişl"
-        ],
-        "opened_on": "2026-12-22",
-        "last_seen_on": "2026-12-22",
-        "status": "open",
-        "evidence": [
-          {
-            "source_kind": "poem",
-            "source_date": "2026-12-22",
-            "source_ref": "data/generated_poems/2026-12-22.json",
-            "source_hash": "7e30c920052cc866755b9526dfd0f6ea98b576f565bd583e7f9922c664ca4854",
-            "field": "poem_text",
-            "start": 94,
-            "end": 104,
-            "quote": "bekleyişle"
           }
         ],
         "resolution": null
@@ -3210,6 +3234,6 @@
         "note": "Ölçülen örüntüler küçük yazma denemelerine çevrildi; estetik başarı veya yaşa bağlı evre varsayılmadı."
       }
     ],
-    "signature": "c79ff6e94d2b196622151c3d2ee097401a259421e9bd277f1323012f29f600cd"
+    "signature": "c6f40dc16784bb7fdec765f2ab13d4bdb6f3c71679824606d1b2b63e575d6aaa"
   }
 }

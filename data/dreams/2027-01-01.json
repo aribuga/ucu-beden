@@ -1,0 +1,108 @@
+{
+  "date": "2027-01-01",
+  "source_date": "2027-01-01",
+  "generated_at": "2027-01-01T13:32:06.506Z",
+  "title": "asansör tortusu",
+  "dream_text": "Bir asansör inerken ses kesilir, beklenirken zamanı dilimler, adımlar yorgun ve sessiz. Arka planda sağlık yasaları, ekonomiyle dans eder gibi; dikkatim başka yöne kayar, sanki başka bir oda, başka bir bekleyiş. Kuru bir gülümseme, belirsiz bir sitem, sanki sözcüklerin arasında bir boşluk var, doldurulamayan. Yorgunluk ve arzu birbirine karışıyor, asansör kapısı kapanmadan önce, söylenmemiş bir cümlenin gölgesi düşüyor. Sesin yankısı, kırık bir ritim gibi; beklemek, hem var hem yok, hafızanın kıyısında gizlenmiş.",
+  "symbols": [
+    "Asansör",
+    "Bekleyiş",
+    "Yorgunluk",
+    "Arzu",
+    "Sağlık yasaları",
+    "Ekonomi",
+    "Kırık ritim"
+  ],
+  "mood_after": "Hafif yorgunluk içinde, ölçülü bir sızıntı ve kuru bir sitemle kalakalmışlık",
+  "visual_prompt": "",
+  "image_path": null,
+  "memory_mutations": [
+    "Beklemek artık sadece kelime değil, düğümlenmiş bir iz bırakıyor",
+    "Asansör sesi bekleyişin ritmini bozuyor, ama tamamlamıyor",
+    "Arzu yorgunluğun içinde bir gölge gibi; var ama görünmez",
+    "Sağlık ve ekonomi arasındaki geçiş, zihinde renk değiştiren bir perde"
+  ],
+  "memory_selection": {
+    "mode": "dream",
+    "selected_trace_ids": [
+      "mem_2026-12-30_poem_avoidance_b9deea176170",
+      "mem_2026-12-28_dream_dream_return_373193b0be7c",
+      "mem_2026-12-25_daily_life_attention_054cf5e561eb"
+    ],
+    "direct_trace_ids": [
+      "mem_2026-12-30_poem_avoidance_b9deea176170",
+      "mem_2026-12-28_dream_dream_return_373193b0be7c"
+    ],
+    "indirect_trace_ids": [
+      "mem_2026-12-25_daily_life_attention_054cf5e561eb"
+    ],
+    "suppressed_trace_ids": [
+      "mem_2026-12-30_poem_avoidance_b9deea176170"
+    ],
+    "prompt_fragments": [
+      "beklemek sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "beklemek sözü etrafında çözümlenmemiş gerilim",
+      "Aklında kalan mesele: bekleyişle sözü çözümlenmemiş bir gerilim olarak kalıyor."
+    ],
+    "memory_prompt_fragments": [
+      "beklemek sözü çözümlenmemiş bir gerilim olarak kalıyor.",
+      "beklemek sözü etrafında çözümlenmemiş gerilim",
+      "Aklında kalan mesele: bekleyişle sözü çözümlenmemiş bir gerilim olarak kalıyor."
+    ]
+  },
+  "generation": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini",
+    "fallback_reason": null,
+    "surface_validation_passed": false,
+    "surface_violations": [
+      {
+        "kind": "repeated_surface",
+        "severity": "severe",
+        "matches": [
+          "yorgunluk",
+          "zaman",
+          "arasında",
+          "başka",
+          "beklemek",
+          "kıyısında",
+          "sanki",
+          "kuru",
+          "sesi"
+        ]
+      },
+      {
+        "kind": "poem_surface_reuse",
+        "severity": "severe",
+        "matches": [
+          "kıyısında",
+          "zaman",
+          "başka",
+          "sesi",
+          "beklemek"
+        ]
+      }
+    ],
+    "retry_count": 2,
+    "blocked_surface_terms_count": 90,
+    "title_violation": false,
+    "home_place_leak_score": 0,
+    "repeated_phrase_score": 0,
+    "signature_ignored_from_analysis": true,
+    "surface_validation_status": "accepted_with_warning",
+    "language_validation_passed": true,
+    "language_violations": [],
+    "english_ratio": 0,
+    "language_retry_count": 0,
+    "publication": {
+      "policy_version": 1,
+      "publishable": true,
+      "status": "accepted_with_warning",
+      "reasons": [],
+      "warnings": [
+        "repeated_surface",
+        "poem_surface_reuse"
+      ]
+    }
+  }
+}
